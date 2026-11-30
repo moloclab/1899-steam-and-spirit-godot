@@ -1,0 +1,40 @@
+{
+    "inputs":  [
+                   "godot/assets/graphics/characters/churchill/churchill-back-2.png",
+                   "godot/assets/graphics/characters/churchill/churchill-back.png"
+               ],
+    "current":  "godot/assets/graphics/characters/churchill/churchill-up.png",
+    "prompt":  "Edit only the arms and hands of the first sprite. The second sprite is a reference for the straight rear view and matching appearance. Churchill faces directly away from the viewer, standing with both feet planted. Bend both elbows and raise his forearms along the sides of his head. Put both hands just above the top of his head, close together but clearly separate, fingers slightly curled as if adjusting a small unseen fitting directly in front of him overhead. The reach is short, with bent elbows and relaxed shoulders. Keep the first sprite\u0027s head, hair, torso, jacket, legs, shoes, proportions, and pixel shading exactly intact in their original relative positions. Only redraw the sleeves and hands where needed for the raised-arm silhouette. Keep the crown visible between the forearms and the face hidden. Maintain the same dark outer contour and hard pixel edges. Show Churchill alone.",
+    "requestId":  "req_5deecb8d-24da-4e7d-846e-186a4c813307",
+    "credits":  {
+                    "used":  15,
+                    "remaining":  10
+                },
+    "variants":  [
+                     {
+                         "file":  "churchill-up-edit-1.png",
+                         "assetId":  "eeb8ad0b-d63b-4778-bd88-51efa2b46e87",
+                         "canvas":  [
+                                        41,
+                                        120
+                                    ],
+                         "visibleSize":  [
+                                             41,
+                                             120
+                                         ]
+                     },
+                     {
+                         "file":  "churchill-up-edit-2.png",
+                         "assetId":  "814a38dd-da94-4959-9641-4bf205f14afa",
+                         "canvas":  [
+                                        51,
+                                        102
+                                    ],
+                         "visibleSize":  [
+                                             51,
+                                             102
+                                         ]
+                     }
+                 ],
+    "decision":  "Nessuna variante integrata. La prima allunga busto e gambe. La seconda e piu vicina alla posa richiesta, ma ridisegna anche le parti da conservare e allarga la sagoma. Entrambe hanno trasparenza binaria."
+}

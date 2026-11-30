@@ -16,6 +16,8 @@ func _ready() -> void:
 	z_index = 5
 	# Il pannello consuma il clic: scegliere la lente non deve anche spostare Churchill sul fondale.
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	# Mantiene la lente anche tra i pulsanti del pannello.
+	mouse_default_cursor_shape = Control.CURSOR_CROSS
 	picture = TextureRect.new()
 	# Le dimensioni dipendono dal pannello, senza vincoli minimi imposti dalla texture.
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -36,7 +38,8 @@ func _choice(at: Vector2, examine: bool) -> Button:
 	button.focus_mode = Control.FOCUS_NONE
 	button.position = at
 	button.size = Vector2(44, 44)
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	# Ogni pulsante usa la stessa lente del pannello.
+	button.mouse_default_cursor_shape = Control.CURSOR_CROSS
 	button.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 	# Il passaggio del cursore lascia visibile solo la grafica originale delle scelte.
 	button.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
@@ -47,13 +50,13 @@ func _choice(at: Vector2, examine: bool) -> Button:
 	add_child(button)
 	return button
 
-## Mostra il menu accanto al punto at, espresso nelle coordinate del genitore.
+## Allinea al punto at il cerchio del pannello o, nell'inventario, porta il bordo inferiore 4 px più in basso.
 ## kind seleziona il PNG hand/mouth/exit; le icone non mostrano tooltip.
-func open(at: Vector2, kind: String) -> void:
+func open(at: Vector2, kind: String, align_bottom: bool = false) -> void:
 	picture.texture = load("res://assets/graphics/ui/panel_%s.png" % kind)
 	# Il menu resta interamente dentro la finestra, anche vicino ai bordi e all'inventario.
-	# L'offset colloca il piccolo cerchio inferiore in prossimità del bersaglio selezionato.
 	var bounds: Vector2 = get_parent().size
-	# Il cerchio si trova a 30 pixel nell'originale; arrotonda anche i centri trasformati della stanza.
-	position = Vector2(clampf(at.x - size.x / 2.0, 12, bounds.x - size.x - 12), clampf(at.y - 60, 84, bounds.y - size.y - 12)).round()
+	# Il cerchio è a 30 pixel nel PNG, a 60 pixel nel pannello a scala 2×.
+	var offset_y := size.y - 4.0 if align_bottom else 60.0
+	position = Vector2(clampf(at.x - size.x / 2.0, 12, bounds.x - size.x - 12), clampf(at.y - offset_y, 84, bounds.y - size.y - 12)).round()
 	show()

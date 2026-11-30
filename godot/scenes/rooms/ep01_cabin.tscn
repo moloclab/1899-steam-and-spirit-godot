@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bahxas0nyxs3e"]
 
-[ext_resource type="Texture2D" uid="uid://dkllr3263gajg" path="res://assets/graphics/ep01_cabin/background-room-wall.png" id="background"]
+[ext_resource type="Texture2D" uid="uid://cy14jfd1nm7vy" path="res://assets/graphics/ep01_cabin/background-room-wall-2.png" id="background"]
 [ext_resource type="Texture2D" uid="uid://dpqfforgflm8g" path="res://assets/graphics/ep01_cabin/bed.png" id="bed_bed"]
 [ext_resource type="Texture2D" uid="uid://dbv1yvgispe0d" path="res://assets/graphics/ep01_cabin/bottle.png" id="bottle_bottle"]
 [ext_resource type="Texture2D" uid="uid://bxw2upn8y43dc" path="res://assets/graphics/ep01_cabin/inventory_bottle.png" id="bottle_inventory_icon"]
@@ -255,7 +255,7 @@ frame = 4
 centered = false
 
 [node name="interphone" type="Node2D" parent="." unique_id=1378675226]
-position = Vector2(374, 88.666664)
+position = Vector2(365, 88.666664)
 script = ExtResource("hotspot_script")
 hotspot_id = "interphone"
 speaker_key = "common.speaker.interphone"
@@ -269,7 +269,7 @@ texture = ExtResource("interphone_interphone")
 centered = false
 
 [node name="interphoneTube" type="Node2D" parent="." unique_id=1806298363]
-position = Vector2(374, -11.333333)
+position = Vector2(365, -2.333333)
 
 [node name="Visual" type="Sprite2D" parent="interphoneTube" unique_id=914625104]
 scale = Vector2(1, 0.9574468)
@@ -277,7 +277,7 @@ texture = ExtResource("interphoneTube_interphoneTube")
 centered = false
 
 [node name="door" type="Node2D" parent="." unique_id=563401759]
-position = Vector2(415, 72.666664)
+position = Vector2(419, 72.666664)
 script = ExtResource("exit_script")
 destination_room = "ep01_corridor"
 destination_entry = "from_cabin"

@@ -11,8 +11,9 @@ const Sequences = preload("res://scripts/actions/sequence_runner.gd")
 const Row = preload("res://scripts/actions/action_row.gd")
 const Saves = preload("res://scripts/save_store.gd")
 const Episodes = preload("res://scripts/data/episode_catalog.gd")
-const CURSOR_NORMAL = preload("res://assets/graphics/ui/cursors/cursor_normal_o.png")
-const CURSOR_MAGNIFIER = preload("res://assets/graphics/ui/cursors/cursor_magnifier_o.png")
+const CURSOR_NORMAL = preload("res://assets/graphics/ui/cursors/cursor_normal_x2.png")
+const CURSOR_MAGNIFIER = preload("res://assets/graphics/ui/cursors/cursor_magnifier_x2.png")
+## La schermata iniziale può consegnare uno stato già validato prima di _ready().
 var state: State
 var texts: Texts
 var rooms = Rooms.new()
@@ -25,16 +26,16 @@ var _active_episode := ""
 ## Selezioni temporanee: non appartengono al salvataggio e vengono scartate al cambio partita.
 var selected_item := ""
 var menu_hotspot: Hotspot
+var _menu_inventory_item := ""
 
 ## Prepara i componenti e collega le intenzioni della UI ai servizi del gioco.
 func _ready() -> void:
-	state = State.new(starting_episode)
-	texts = Texts.new(starting_episode)
-	var normal_cursor := _double_cursor_size(CURSOR_NORMAL)
-	var magnifier_cursor := _double_cursor_size(CURSOR_MAGNIFIER)
-	Input.set_custom_mouse_cursor(normal_cursor, Input.CURSOR_ARROW, Vector2.ZERO)
-	Input.set_custom_mouse_cursor(normal_cursor, Input.CURSOR_POINTING_HAND, Vector2.ZERO)
-	Input.set_custom_mouse_cursor(magnifier_cursor, Input.CURSOR_CROSS, Vector2.ZERO)
+	var is_new_game := state == null
+	if is_new_game:
+		state = State.new(starting_episode)
+	texts = Texts.new(state.episode_id)
+	get_viewport().size_changed.connect(_update_cursors)
+	_update_cursors()
 	ui = UI.new()
 	ui.texts = texts
 	add_child(ui)
@@ -56,16 +57,30 @@ func _ready() -> void:
 	sequences.state_changed.connect(_after_effect)
 	sequences.finished.connect(func(_cancelled: bool): ui.lock_interactions(false))
 	_load_room()
-	_show_intro()
+	if is_new_game:
+		_show_intro()
 
-## Raddoppia i cursori senza sfumare i pixel.
-func _double_cursor_size(texture: Texture2D) -> ImageTexture:
+## Mostra entrambi i cursori al doppio dei PNG e mantienili in scala con la UI.
+func _update_cursors() -> void:
+	var cursor_scale := get_viewport().get_stretch_transform().get_scale() * 2.0
+	var normal_cursor := _scale_cursor(CURSOR_NORMAL, cursor_scale)
+	var magnifier_cursor := _scale_cursor(CURSOR_MAGNIFIER, cursor_scale)
+	Input.set_custom_mouse_cursor(normal_cursor, Input.CURSOR_ARROW, Vector2.ZERO)
+	Input.set_custom_mouse_cursor(normal_cursor, Input.CURSOR_POINTING_HAND, Vector2.ZERO)
+	Input.set_custom_mouse_cursor(magnifier_cursor, Input.CURSOR_CROSS, Vector2.ZERO)
+
+## Mantiene netti i pixel quando la dimensione della finestra cambia.
+func _scale_cursor(texture: Texture2D, cursor_scale: Vector2) -> Texture2D:
+	var cursor_size := Vector2i((texture.get_size() * cursor_scale).round()).max(Vector2i.ONE)
+	if cursor_size == Vector2i(texture.get_size()):
+		return texture
 	var cursor_image := texture.get_image()
-	cursor_image.resize(cursor_image.get_width() * 2, cursor_image.get_height() * 2, Image.INTERPOLATE_NEAREST)
+	cursor_image.resize(cursor_size.x, cursor_size.y, Image.INTERPOLATE_NEAREST)
 	return ImageTexture.create_from_image(cursor_image)
 
 ## I cursori appartengono a Input: rilasciarli alla chiusura evita texture trattenute oltre il renderer.
 func _exit_tree() -> void:
+	get_viewport().size_changed.disconnect(_update_cursors)
 	# Rilascia il decoder del sottofondo prima della chiusura del server audio.
 	music.stop()
 	music.stream = null
@@ -191,6 +206,7 @@ func _close_action_menu() -> void:
 	if is_instance_valid(ui.action_menu):
 		ui.action_menu.hide()
 	menu_hotspot = null
+	_menu_inventory_item = ""
 
 ## Apre le due scelte su un oggetto della stanza, senza ancora eseguire alcuna azione.
 ## Il tipo esportato dell'hotspot sceglie la grafica mano, bocca oppure uscita.
@@ -205,10 +221,18 @@ func _open_hotspot_menu(hotspot: Node2D) -> void:
 	# passiamo prima al canvas globale, poi alle coordinate locali del genitore del pannello.
 	ui.action_menu.open(get_global_transform().affine_inverse() * center, kind)
 
-## Gestisce il clic sinistro su un oggetto posseduto.
-## Esamina e seleziona subito, oppure combina con l'oggetto già selezionato.
-func _inventory_click(item: String, _button: Button) -> void:
-	_select_item(item)
+## Combina al clic su un altro slot oppure apre il pannello al centro dello slot.
+func _inventory_click(item: String, button: Button) -> void:
+	if ui.help_panel.visible or sequences.busy or not state.has_item(item):
+		return
+	_close_action_menu()
+	interactions.cancel(rooms)
+	if not selected_item.is_empty() and selected_item != item:
+		_select_item(item)
+		return
+	_menu_inventory_item = item
+	var center := button.get_global_rect().get_center()
+	ui.action_menu.open(ui.get_global_transform().affine_inverse() * center, "hand", true)
 
 ## Riceve la scelta dal pannello: true indica la lente, false l'interazione.
 ## Gli oggetti della stanza richiedono avvicinamento.
@@ -216,8 +240,14 @@ func _choose_action(examine: bool) -> void:
 	ui.speech_label.hide()
 	# Copia il bersaglio prima di chiudere il menu; il clic sulla scelta non passa alla stanza.
 	var hotspot := menu_hotspot
+	var item := _menu_inventory_item
 	_close_action_menu()
-	if is_instance_valid(hotspot) and hotspot.visible:
+	if not item.is_empty() and state.has_item(item):
+		if examine:
+			_say(_item_description(item))
+		else:
+			_select_item(item)
+	elif is_instance_valid(hotspot) and hotspot.visible:
 		_request(hotspot, examine)
 
 ## Gestisce solo i clic ricevuti dall'area della stanza.
@@ -266,18 +296,13 @@ func _find_at_point(point: Vector2, hotspots: Array[Node2D]) -> Node2D:
 			return hotspot
 	return null
 
-## Seleziona un oggetto, lo deseleziona al secondo clic oppure combina due oggetti diversi.
+## La mano cambia la selezione; il clic su un altro oggetto tenta la combinazione.
 ## La combinazione è delegata a GameState; qui si aggiornano soltanto selezione e interfaccia.
 func _select_item(item: String) -> void:
-	ui.speech_label.hide()
-	_close_action_menu()
-	interactions.cancel(rooms)
-
 	if selected_item == item:
 		selected_item = ""
 	elif selected_item.is_empty():
 		selected_item = item
-		_say(_item_description(item))
 	else:
 		_say(_text(state.combine(selected_item, item)))
 		selected_item = ""

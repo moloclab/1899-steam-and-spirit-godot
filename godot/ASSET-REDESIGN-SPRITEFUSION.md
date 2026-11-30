@@ -148,7 +148,7 @@ Ogni nuovo asset approvato amplia i riferimenti disponibili nelle rispettive cat
 È sufficiente indicare il percorso dell'asset originale. Il riferimento stilistico predefinito è Churchill approvato; la destinazione deriva automaticamente dal percorso sorgente.
 
 ```text
-Fai il redesign di [percorso asset originale] seguendo godot/ASSET-REDESIGN.md.
+Fai il redesign di [percorso asset originale] seguendo godot/ASSET-REDESIGN-SPRITEFUSION.md.
 ```
 
 Eventuali vincoli specifici o riferimenti alternativi possono essere aggiunti alla richiesta.

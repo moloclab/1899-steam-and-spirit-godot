@@ -47,7 +47,7 @@ Leggibilità, tocchi e aree sicure di notch e fotocamere richiedono una prova su
 | Camminare | Clic sul pavimento, A/D o frecce | Levetta sinistra |
 | Scegliere un bersaglio | Tab / Maiusc+Tab | RB / LB |
 | Stanza ↔ inventario | I | Y |
-| Aprire le due scelte | Clic sinistro su oggetto della stanza, persona o uscita | — |
+| Aprire le due scelte | Clic sinistro su un oggetto, una persona o un'uscita | — |
 | Agire / selezionare | Mano, bocca o uscita; Invio o Spazio | A |
 | Esaminare | Lente; destro o E | X |
 | Annullare una selezione | Pavimento o Esc | B |
@@ -58,8 +58,8 @@ Leggibilità, tocchi e aree sicure di notch e fotocamere richiedono una prova su
 Nella stanza il tasto sinistro apre il pannello originale con **lente** e **mano/bocca/uscita**.
 L'azione parte dopo la scelta e dopo l'avvicinamento di Churchill.
 
-Un clic nell'inventario mostra subito la descrizione e seleziona l'oggetto per l'uso. Per usarlo nella stanza, clicca poi sul bersaglio.
-Per combinare: clicca sul primo oggetto e poi sul secondo nell'inventario.
+Un clic su un oggetto nell'inventario apre il pannello. La **lente** fa recitare la descrizione a Churchill e la **mano** seleziona l'oggetto. Per usarlo nella stanza, clicca poi sul bersaglio.
+Per combinare due oggetti dell'inventario, seleziona il primo con la mano e clicca direttamente sul secondo.
 Con tastiera e controller, conferma seleziona direttamente l'oggetto o esegue l'azione.
 La cornice dorata identifica il focus da tastiera/controller; il mouse usa il cursore a mano.
 

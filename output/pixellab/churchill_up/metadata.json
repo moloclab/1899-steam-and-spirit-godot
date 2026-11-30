@@ -1,0 +1,63 @@
+{
+  "tool": "inpaint_image_pro_flash",
+  "source": "godot/assets/graphics/characters/churchill/churchill-back-2.png",
+  "comparison_reference": "godot/assets/graphics/characters/churchill/churchill-up.png",
+  "inputs": {
+    "image": "base-40x100.png",
+    "mask": "maschera.png",
+    "padding_left_px": 1,
+    "padding_right_px": 1
+  },
+  "prompt": "Rear view of the same slim brown-waistcoated man, matching the existing 1899 pixel sprite. Replace only the two old downward arms with two bent arms raised beside the head, elbows out near shoulder height and small relaxed fists near the height of the upper head, one on each side with a clear gap from the hair. Both arms join naturally to the existing blue-grey rolled sleeves. Preserve the narrow build and original arm thickness, warm light skin and clean dark one-pixel outline. Clear the old hanging forearms and hands to transparency. Preserve the head, collar, waistcoat, belt, legs and shoes. Keep both arms within the narrow editable silhouette, without touching the hair. Transparent background, hard pixel edges, no extra objects.",
+  "seed": 0,
+  "job_id": "1939102d-713e-42d3-9cf7-3bcae8c046b3",
+  "asset_id": "d5f1f8ad-9704-5674-837a-eea22b10ef4f",
+  "charged_generations": 6,
+  "result": "pixellab-01.png",
+  "metrics": {
+    "original": {
+      "canvas": [
+        38,
+        100
+      ],
+      "bounds": [
+        0,
+        0,
+        38,
+        100
+      ],
+      "partial_alpha_pixels": 0
+    },
+    "current": {
+      "canvas": [
+        44,
+        100
+      ],
+      "bounds": [
+        0,
+        0,
+        44,
+        100
+      ],
+      "partial_alpha_pixels": 0
+    },
+    "candidate": {
+      "canvas": [
+        40,
+        100
+      ],
+      "bounds": [
+        1,
+        0,
+        38,
+        100
+      ],
+      "partial_alpha_pixels": 0
+    },
+    "copy_rgba_differences": 0,
+    "protected_pixels": 2984,
+    "protected_rgba_differences": 0,
+    "editable_rgba_differences": 608
+  },
+  "decision": "Candidato da valutare. Le braccia sono più raccolte e le mani più basse rispetto alla posa attuale."
+}

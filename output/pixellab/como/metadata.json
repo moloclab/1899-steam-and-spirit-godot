@@ -1,0 +1,508 @@
+{
+  "tool": "create_image_pro",
+  "job_id": "506573db-a5ff-4f60-82fe-64a0e383ea37",
+  "asset_id": "191cab82-fcfa-51e9-a8c4-d1c00dd05df3",
+  "seed": 0,
+  "charged_generations": 10,
+  "requested_canvas": [
+    48,
+    48
+  ],
+  "reference_subject": {
+    "legacy": "EP01/img/como.gif",
+    "used": "output/spritefusion/como/same-style-48/como-original.png",
+    "visible_pixel_differences": 0,
+    "sha256": "7B0EFE2123BB8F9EAAE13452E9B32F6A133F6675E313A8A5491CDD4C77F8C426"
+  },
+  "reference_style": "godot/assets/graphics/characters/churchill/churchill-stand.png",
+  "style_copy": [
+    "outline",
+    "detail",
+    "shading"
+  ],
+  "prompt": "A small low brown wooden bedside cabinet for a steampunk submarine cabin, matching the furniture in the first reference. Use the first reference for the subject, compact wide proportions, straight-on view, warm dark brown wood, original top surface, outer frame, drawer arrangement, handle placement and bottom contact edge. The cabinet is wider than it is tall and occupies most of the width but about three quarters of the height of the square composition, leaving modest empty space around it. Preserve the simple recognizable furniture design. Use the second reference, Churchill, only for its restrained fine pixel detail, deliberate small pixel clusters and shading treatment, without borrowing the character's anatomy, clothing or colors. Add subtle wood grain, clearer frame joints, restrained edge highlights and finer contours inside the original shapes. Keep broad readable wood surfaces and the existing dominant colors. The top is empty. Do not add drawers, ornaments, objects, writing or decorative hardware. Use a consistent dark one-pixel outer contour, crisp native pixels and a fully transparent background. Keep the bottom edge and the exact front-panel arrangement from the original.",
+  "acceptance": {
+    "width": [
+      38,
+      42
+    ],
+    "height": [
+      35,
+      37
+    ]
+  },
+  "measurements": [
+    {
+      "label": "Originale",
+      "file": "output/spritefusion/como/same-style-48/como-original.png",
+      "canvas": [
+        40,
+        36
+      ],
+      "bounds": [
+        0,
+        0,
+        40,
+        36
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 992,
+      "size_ok": true
+    },
+    {
+      "label": "Sprite Fusion",
+      "file": "godot/assets/graphics/ep01_cabin/como.png",
+      "canvas": [
+        40,
+        37
+      ],
+      "bounds": [
+        0,
+        0,
+        40,
+        37
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 1256,
+      "size_ok": true
+    },
+    {
+      "label": "PL-01",
+      "file": "output/pixellab/como/candidati/PL-01.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        26,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 543,
+      "size_ok": false
+    },
+    {
+      "label": "PL-02",
+      "file": "output/pixellab/como/candidati/PL-02.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        26,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 542,
+      "size_ok": false
+    },
+    {
+      "label": "PL-03",
+      "file": "output/pixellab/como/candidati/PL-03.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        27,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 565,
+      "size_ok": false
+    },
+    {
+      "label": "PL-04",
+      "file": "output/pixellab/como/candidati/PL-04.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        26,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 542,
+      "size_ok": false
+    },
+    {
+      "label": "PL-05",
+      "file": "output/pixellab/como/candidati/PL-05.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        27,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 565,
+      "size_ok": false
+    },
+    {
+      "label": "PL-06",
+      "file": "output/pixellab/como/candidati/PL-06.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        26,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 543,
+      "size_ok": false
+    },
+    {
+      "label": "PL-07",
+      "file": "output/pixellab/como/candidati/PL-07.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        26,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 544,
+      "size_ok": false
+    },
+    {
+      "label": "PL-08",
+      "file": "output/pixellab/como/candidati/PL-08.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        27,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 567,
+      "size_ok": false
+    },
+    {
+      "label": "PL-09",
+      "file": "output/pixellab/como/candidati/PL-09.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        26,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 542,
+      "size_ok": false
+    },
+    {
+      "label": "PL-10",
+      "file": "output/pixellab/como/candidati/PL-10.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        27,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 565,
+      "size_ok": false
+    },
+    {
+      "label": "PL-11",
+      "file": "output/pixellab/como/candidati/PL-11.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        26,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 543,
+      "size_ok": false
+    },
+    {
+      "label": "PL-12",
+      "file": "output/pixellab/como/candidati/PL-12.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        26,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 543,
+      "size_ok": false
+    },
+    {
+      "label": "PL-13",
+      "file": "output/pixellab/como/candidati/PL-13.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        27,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 566,
+      "size_ok": false
+    },
+    {
+      "label": "PL-14",
+      "file": "output/pixellab/como/candidati/PL-14.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        26,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 542,
+      "size_ok": false
+    },
+    {
+      "label": "PL-15",
+      "file": "output/pixellab/como/candidati/PL-15.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        27,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 565,
+      "size_ok": false
+    },
+    {
+      "label": "PL-16",
+      "file": "output/pixellab/como/candidati/PL-16.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        26,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 542,
+      "size_ok": false
+    },
+    {
+      "label": "PL-17",
+      "file": "output/pixellab/como/candidati/PL-17.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        26,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 541,
+      "size_ok": false
+    },
+    {
+      "label": "PL-18",
+      "file": "output/pixellab/como/candidati/PL-18.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        27,
+        25
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 564,
+      "size_ok": false
+    },
+    {
+      "label": "PL-19",
+      "file": "output/pixellab/como/candidati/PL-19.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        26,
+        24
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 535,
+      "size_ok": false
+    },
+    {
+      "label": "PL-20",
+      "file": "output/pixellab/como/candidati/PL-20.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        13,
+        27,
+        24
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 559,
+      "size_ok": false
+    },
+    {
+      "label": "PL-21",
+      "file": "output/pixellab/como/candidati/PL-21.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        12,
+        26,
+        26
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 568,
+      "size_ok": false
+    },
+    {
+      "label": "PL-22",
+      "file": "output/pixellab/como/candidati/PL-22.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        12,
+        26,
+        26
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 568,
+      "size_ok": false
+    },
+    {
+      "label": "PL-23",
+      "file": "output/pixellab/como/candidati/PL-23.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        12,
+        27,
+        26
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 591,
+      "size_ok": false
+    },
+    {
+      "label": "PL-24",
+      "file": "output/pixellab/como/candidati/PL-24.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        12,
+        26,
+        26
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 568,
+      "size_ok": false
+    },
+    {
+      "label": "PL-25",
+      "file": "output/pixellab/como/candidati/PL-25.png",
+      "canvas": [
+        48,
+        48
+      ],
+      "bounds": [
+        11,
+        12,
+        27,
+        26
+      ],
+      "partial_alpha_pixels": 0,
+      "visible_pixels": 594,
+      "size_ok": false
+    }
+  ],
+  "comparison": {
+    "scene": "godot/scenes/rooms/ep01_cabin.tscn",
+    "method": "Montaggio statico dei PNG allineati alla base del comò attuale, senza ridimensionare il disegno.",
+    "shown": [
+      "Originale",
+      "Sprite Fusion",
+      "PL-03",
+      "PL-12",
+      "PL-19",
+      "PL-25"
+    ]
+  },
+  "decision": "Mantenere il comò Sprite Fusion. I 25 candidati hanno alpha binario, ma sono fuori tolleranza e introducono due cassetti."
+}

@@ -103,15 +103,28 @@ func _finish_narrative() -> void:
 		await _click(Vector2(100, 400))
 	check(false, "Sequenza narrativa completata entro dieci clic")
 
-## Un solo clic mostra la descrizione e prepara l'oggetto per l'uso, senza pannello.
-func _select_inventory(id: String) -> void:
+## Apre il pannello dello slot con un clic reale e controlla che attenda la scelta.
+func _open_inventory(id: String) -> void:
 	var index: int = game.state.inventory.find(id)
-	check(index >= 0, "Oggetto presente per la selezione: " + id)
+	check(index >= 0, "Oggetto presente nell'inventario: " + id)
+	if index < 0:
+		return
+	var previous_selection: String = game.selected_item
 	var button: Button = game.ui.inventory_row.get_child(index)
 	await _click(button.get_global_rect().get_center())
-	check(not game.ui.action_menu.visible, "Inventario senza pannello contestuale: " + id)
-	check(game.ui.speech_label.text == game._item_description(id), "Descrizione immediata: " + id)
+	var texture: Texture2D = game.ui.action_menu.picture.texture
+	check(game.ui.action_menu.visible and texture != null and texture.resource_path.ends_with("/panel_hand.png"), "Pannello mano aperto: " + id)
+	var panel: Rect2 = game.ui.action_menu.get_global_rect()
+	var expected_bottom := button.get_global_rect().get_center().round() + Vector2(0, 4)
+	check(Vector2(panel.get_center().x, panel.end.y) == expected_bottom, "Bordo inferiore centrato e abbassato di 4 px: " + id)
+	check(game.selected_item == previous_selection and not game.ui.speech_label.visible, "Il pannello attende la scelta: " + id)
+
+## La mano prepara l'oggetto per l'uso senza recitare la descrizione.
+func _select_inventory(id: String) -> void:
+	await _open_inventory(id)
+	await _choose()
 	check(game.selected_item == id, "Oggetto selezionato: " + id)
+	check(not game.ui.action_menu.visible and not game.ui.speech_label.visible, "La mano chiude il pannello senza descrivere: " + id)
 
 ## Verifica chiavi dei testi, risorse e ingressi senza ripetere gli elenchi del catalogo nei test.
 func _test_catalogs() -> void:
@@ -269,10 +282,16 @@ func _test_cabin() -> void:
 	await _interact("feather")
 	await _interact("map")
 	check(game.state.inventory.size() == 3, "Raccolta dei tre oggetti")
+	await _open_inventory("ep01_cabin_feather")
+	await _choose(true)
+	check(game.selected_item.is_empty() and game.ui.speech_label.visible and game.ui.speech_label.text == game._item_description("ep01_cabin_feather"),
+		"La lente descrive l'oggetto senza selezionarlo")
 	await _select_inventory("ep01_cabin_feather")
+	# Il clic sul secondo slot deve completare la combinazione senza aprire il pannello.
 	var magnet_index: int = game.state.inventory.find("ep01_cabin_magnet")
 	await _click(game.ui.inventory_row.get_child(magnet_index).get_global_rect().get_center())
-	check(game.state.has_item("ep01_cabin_magnet_feather") and not game.state.has_item("ep01_cabin_feather"), "Combinazione tramite inventario")
+	check(game.state.has_item("ep01_cabin_magnet_feather") and not game.state.has_item("ep01_cabin_feather"), "Combinazione con un clic sul secondo oggetto")
+	check(not game.ui.action_menu.visible and game.selected_item.is_empty(), "Combinazione diretta senza pannello e con selezione azzerata")
 	await _select_inventory("ep01_cabin_bottle")
 	await _click(_hotspot_point("sink"))
 	_step()

@@ -1,0 +1,41 @@
+{
+  "character": {
+    "id": "6ff83d8c-181b-45b3-8ef4-d41d9dbfcd82",
+    "name": "One Knee Down",
+    "prompt": "Churchill from 1899, an adult human man in a steampunk submarine cabin. Eye-level pixel-art character standing at rest with both arms alongside his body. Slim build, dark swept-up hair, a blank stylized face, warm brown waistcoat over a pale shirt, rolled blue-gray sleeves, dark slim trousers and boots. Preserve the supplied front and rear views, their scale and foot baseline. Draw matching left and right side profiles with restrained shading, hard pixel edges and a thin dark outline.",
+    "size": {
+      "width": 48,
+      "height": 112
+    },
+    "directions": 4,
+    "view": "side"
+  },
+  "spritesheet": {
+    "path": "Churchill-One_Knee_Down.png",
+    "cell_size": {
+      "width": 48,
+      "height": 112
+    },
+    "sheet_size": {
+      "width": 192,
+      "height": 112
+    },
+    "columns": 4,
+    "pivot": "cell-center",
+    "rows": [
+      {
+        "row": 0,
+        "type": "rotations",
+        "frame_count": 4,
+        "directions": [
+          "south",
+          "west",
+          "east",
+          "north"
+        ]
+      }
+    ]
+  },
+  "export_version": "1.0",
+  "export_date": "2026-11-28T19:12:48.879275+00:00"
+}

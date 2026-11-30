@@ -1,0 +1,159 @@
+{
+  "tool": "create_character_state",
+  "source_character_id": "8ab2c700-2313-466e-a47b-e9f0f0749b17",
+  "state_character_id": "6ff83d8c-181b-45b3-8ef4-d41d9dbfcd82",
+  "state_name": "One Knee Down",
+  "seed": 0,
+  "edit_description": "Churchill in a static one-knee kneeling pose in every direction. His left knee rests on the floor, with his left lower leg folded behind him. His right knee is raised and bent, and his right boot is planted flat under it on the same floor line as the left knee. Lower his hips and clearly show the asymmetry of the two legs so the knee contact is readable, especially from the rear. Keep his torso upright and his arms relaxed close to the body. Preserve the same individual, unchanged swept-up dark hair, blank stylized face, brown waistcoat, pale shirt, rolled blue-grey sleeves, dark slim trousers and boots. Match the original character's proportions, pixel density, restrained shading and thin dark outline. Transparent background.",
+  "source_export": "idle.zip",
+  "state_export": "one-knee-down.zip",
+  "generation_balance_before": 1997,
+  "generation_balance_after": 1972,
+  "measurements": [
+    {
+      "state": "Churchill in piedi",
+      "direction": "north",
+      "canvas": [
+        48,
+        112
+      ],
+      "atlas_cell": [
+        144,
+        144
+      ],
+      "visible": [
+        38,
+        100
+      ],
+      "bottom_from_pivot": 50,
+      "partial_alpha_pixels": 0
+    },
+    {
+      "state": "Churchill in piedi",
+      "direction": "south",
+      "canvas": [
+        48,
+        112
+      ],
+      "atlas_cell": [
+        144,
+        144
+      ],
+      "visible": [
+        38,
+        100
+      ],
+      "bottom_from_pivot": 50,
+      "partial_alpha_pixels": 0
+    },
+    {
+      "state": "Churchill in piedi",
+      "direction": "west",
+      "canvas": [
+        48,
+        112
+      ],
+      "atlas_cell": [
+        144,
+        144
+      ],
+      "visible": [
+        22,
+        99
+      ],
+      "bottom_from_pivot": 50,
+      "partial_alpha_pixels": 0
+    },
+    {
+      "state": "Churchill in piedi",
+      "direction": "east",
+      "canvas": [
+        48,
+        112
+      ],
+      "atlas_cell": [
+        144,
+        144
+      ],
+      "visible": [
+        23,
+        99
+      ],
+      "bottom_from_pivot": 50,
+      "partial_alpha_pixels": 0
+    },
+    {
+      "state": "Churchill | One Knee Down",
+      "direction": "north",
+      "canvas": [
+        48,
+        112
+      ],
+      "atlas_cell": [
+        48,
+        112
+      ],
+      "visible": [
+        38,
+        100
+      ],
+      "bottom_from_pivot": 50,
+      "partial_alpha_pixels": 0
+    },
+    {
+      "state": "Churchill | One Knee Down",
+      "direction": "south",
+      "canvas": [
+        48,
+        112
+      ],
+      "atlas_cell": [
+        48,
+        112
+      ],
+      "visible": [
+        38,
+        82
+      ],
+      "bottom_from_pivot": 50,
+      "partial_alpha_pixels": 0
+    },
+    {
+      "state": "Churchill | One Knee Down",
+      "direction": "west",
+      "canvas": [
+        48,
+        112
+      ],
+      "atlas_cell": [
+        48,
+        112
+      ],
+      "visible": [
+        48,
+        83
+      ],
+      "bottom_from_pivot": 50,
+      "partial_alpha_pixels": 0
+    },
+    {
+      "state": "Churchill | One Knee Down",
+      "direction": "east",
+      "canvas": [
+        48,
+        112
+      ],
+      "atlas_cell": [
+        48,
+        112
+      ],
+      "visible": [
+        48,
+        83
+      ],
+      "bottom_from_pivot": 50,
+      "partial_alpha_pixels": 0
+    }
+  ],
+  "review": "The front and both profiles read as kneeling. The rear view remains full height and the knee does not read against the ground. Both profiles use the full width of the 48 px canvas."
+}

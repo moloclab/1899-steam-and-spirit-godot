@@ -1,0 +1,90 @@
+{
+  "tool": "edit_image",
+  "mode": "reference",
+  "job_id": "4eeaafa1-2e53-4eba-ae8e-7bae9985b46f",
+  "asset_id": "dbaf4c93-55ba-5816-a766-175ed3029d6f",
+  "seed": 0,
+  "charged_generations": 10,
+  "inputs": {
+    "pose": {
+      "source": "EP01/img/churchillDown.gif",
+      "png": "posa-originale.png"
+    },
+    "appearance": {
+      "source": "godot/assets/graphics/characters/churchill/churchill-back.png",
+      "png": "aspetto-schiena.png",
+      "horizontal_padding_px": 3
+    }
+  },
+  "comparison_reference": "godot/assets/graphics/characters/churchill/churchill-down.png",
+  "prompt": "Keep the input pose and framing: Churchill seen straight from behind, genuflecting with exactly one knee on the floor and the opposite foot planted; show the two legs distinctly, follow the original GIF pose, and keep their points of contact on the same bottom baseline. Apply the reference Churchill's identity: same dark swept hair silhouette, brown waistcoat, blue-gray rolled sleeves, dark slim trousers and boots, with no visible facial features. Maintain the input sprite's scale and proportions, centered on the transparent 44 by 100 canvas. Fine deliberate pixel clusters, restrained shading and a crisp dark one-pixel outer contour. Transparent background. Draw a single full-body sprite.",
+  "native_result": "pixellab-01.png",
+  "measurements": [
+    {
+      "label": "GIF originale",
+      "canvas": [
+        44,
+        100
+      ],
+      "bounds": [
+        4,
+        28,
+        36,
+        72
+      ],
+      "partial_alpha_pixels": 0,
+      "offset_y": 0,
+      "ground_gap_px": 0
+    },
+    {
+      "label": "Aspetto di riferimento",
+      "canvas": [
+        44,
+        100
+      ],
+      "bounds": [
+        3,
+        0,
+        38,
+        100
+      ],
+      "partial_alpha_pixels": 0,
+      "offset_y": 0,
+      "ground_gap_px": 0
+    },
+    {
+      "label": "PixelLab",
+      "canvas": [
+        44,
+        100
+      ],
+      "bounds": [
+        3,
+        13,
+        38,
+        74
+      ],
+      "partial_alpha_pixels": 0,
+      "offset_y": 0,
+      "ground_gap_px": 13
+    },
+    {
+      "label": "Sprite Fusion in gioco",
+      "canvas": [
+        38,
+        78
+      ],
+      "bounds": [
+        0,
+        0,
+        38,
+        78
+      ],
+      "partial_alpha_pixels": 0,
+      "offset_y": 22,
+      "ground_gap_px": 0
+    }
+  ],
+  "preview_alignment_y_px": 13,
+  "decision": "Candidato da valutare. La gamba piegata è sul lato del GIF. Il ginocchio non raggiunge il pavimento. Lo spostamento verticale del secondo confronto riguarda soltanto il montaggio."
+}
