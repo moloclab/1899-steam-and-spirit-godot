@@ -75,9 +75,9 @@
     "it": "La penna potrebbe tornarmi utile.",
     "en": "The quill might come in handy."
   },
-  "ep01.cabin.interphone.conversation": {
-    "it": "Kelvin: «Sottotenente Churchill! Il professore la attende in sala comandi… immediatamente!»  Winston: «Ehm sì, arrivo subito.»",
-    "en": "Kelvin: «Second Lieutenant Churchill! The professor is waiting for you in the control room… immediately!»  Winston: «Um, yes, I'll be right there.»"
+  "ep01.cabin.feather.empty": {
+    "it": "Un calamaio per sempre separato dalla sua penna.",
+    "en": "An inkwell forever parted from its quill."
   },
   "ep01.cabin.interphone.examine": {
     "it": "L'interfono. Così possono tormentarmi anche dalle altre parti del Leviathan.",

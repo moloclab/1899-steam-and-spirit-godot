@@ -322,7 +322,9 @@ func _test_cabin() -> void:
 	game._load_room()
 	await process_frame
 	check(game.state.get_progress("ep01_cabin", "sink_stage") == 1 and not game.state.has_item("ep01_cabin_key"), "Enigma ripristinato allo stadio salvato")
-	check(not game.rooms.current_room.get_node("feather").visible, "Componente combinato ancora nascosto dopo il caricamento")
+	check(not game.rooms.current_room.get_node("feather").visible
+		and game.rooms.current_room.get_node("calamaio").visible,
+		"Il calamaio senza penna resta visibile dopo combinazione e caricamento")
 
 ## Verifica battute reali, interlocutori, input bloccato e pausa/ripresa della conversazione.
 func _test_interphone() -> void:

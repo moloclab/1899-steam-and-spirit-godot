@@ -185,11 +185,13 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 					row([say("player", "ep01.cabin.interphone.reply")])
 				]
 
-	# Letto, penna e usi generici restano configurati nella scena.
+	# Letto, raccolta della penna e usi generici restano configurati nella scena.
 	return super.interact(state, hotspot_id, inventory_item_id_selected)
 
-## Ricostruisce mappa e comò dal progresso, anche al rientro o caricando una partita precedente.
+## Ricostruisce gli oggetti della cabina dal progresso, anche al rientro o dopo il caricamento.
 func sync_from_state(state: State) -> void:
 	super.sync_from_state(state)
 	$mapMagnet/Visual.texture = map_collected_texture if "ep01_cabin_magnet" in state.collected else map_complete_texture
 	$como/Visual.texture = nightstand_opened_texture if state.get_progress("ep01_cabin", "nightstand_opened") else nightstand_closed_texture
+	# La penna segue la raccolta standard; il calamaio separato compare solo dopo il prelievo.
+	$calamaio.visible = "ep01_cabin_feather" in state.collected

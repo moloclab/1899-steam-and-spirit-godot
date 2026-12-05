@@ -125,6 +125,13 @@ func _run() -> void:
 	check_centered_touch("sink", "back", "ep01.cabin.sink.wash")
 	check_centered_touch("bottle", "down", "ep01.cabin.bottle.pickup")
 	act("feather")
+	# Il calamaio resta selezionabile e risponde senza duplicare la penna raccolta.
+	check(not cabin.get_node("feather").visible and cabin.get_node("calamaio").visible,
+		"La raccolta della penna lascia visibile il calamaio vuoto")
+	for examining in [true, false]:
+		act("calamaio", "", examining)
+		check(game.ui.speech_label.text == game._text("ep01.cabin.feather.empty")
+			and game.state.inventory.count("ep01_cabin_feather") == 1, "Il calamaio offre solo una battuta dopo la raccolta")
 	act("sink", "ep01_cabin_bottle", true)
 	check(game.state.has_item("ep01_cabin_bottle") and game.state.get_progress("ep01_cabin", "sink_stage") == 0, "La lente precede l'uso dell'oggetto selezionato")
 	# Costruire la sequenza non anticipa consumo o progresso.
@@ -245,6 +252,8 @@ func _run() -> void:
 	game.state = State.new()
 	game._load_room()
 	check(game.rooms.current_room.get_node("mapMagnet/Visual").texture == complete_texture and game.rooms.find_hotspot("bottle") != null, "Nuova partita ripristina immagini e visibilità")
+	check(game.rooms.current_room.get_node("feather").visible and not game.rooms.current_room.get_node("calamaio").visible,
+		"Nuova partita ripristina la penna nel calamaio")
 	# Una richiesta perde il bersaglio se viene nascosto prima dell'arrivo del personaggio.
 	var bottle: Hotspot = game.rooms.find_hotspot("bottle")
 	game.interactions.request(bottle, "", false, game.rooms)
