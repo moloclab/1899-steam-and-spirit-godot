@@ -18,7 +18,7 @@ for($i=0;$i -lt 10;$i++) {
     $cg.DrawImageUnscaled($bg,-200,-104);$bg.Dispose()
     $sink=[System.Drawing.Image]::FromFile("$root/godot/assets/graphics/ep01_cabin/sink.png")
     $cg.DrawImageUnscaled($sink,72,40);$sink.Dispose()
-    if($i -eq 0){$path="$root/godot/assets/graphics/ep01_cabin/como.png";$bounds=@(0,0,40,36);$label='Precedente'}
+    if($i -eq 0){$path="$root/godot/assets/graphics/ep01_cabin/como-closed.png";$bounds=@(0,0,40,36);$label='Precedente'}
     else{$v=$validation[$i-1];$path=Join-Path $root $v.file;$bounds=$v.visible_bounds;$label="V$i"}
     $im=[System.Drawing.Image]::FromFile($path)
     # Allineamento alla quota del pavimento y=200, senza scalare i pixel del soggetto.

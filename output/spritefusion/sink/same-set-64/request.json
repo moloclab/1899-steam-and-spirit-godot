@@ -6,7 +6,7 @@
   "inputs": [
     "godot/assets/graphics/ep01_cabin/sink.png",
     "godot/assets/graphics/characters/churchill/churchill-stand.png",
-    "godot/assets/graphics/ep01_cabin/como.png",
+    "godot/assets/graphics/ep01_cabin/como-closed.png",
     "godot/palette/1899-base-128-swatches.png"
   ],
   "source_visible_bounds": [

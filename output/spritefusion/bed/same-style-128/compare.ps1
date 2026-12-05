@@ -40,7 +40,7 @@ for($i=0;$i -lt $files.Count;$i++) {
     $im.Dispose()
 }
 $g.DrawString('Riferimenti approvati (3x): Churchill e como', $font,[Drawing.Brushes]::White,660,15)
-foreach($ref in @(@('characters/churchill/churchill-stand.png',680),@('ep01_cabin/como.png',850))) {
+foreach($ref in @(@('characters/churchill/churchill-stand.png',680),@('ep01_cabin/como-closed.png',850))) {
     $im=[Drawing.Bitmap]::new((Join-Path $root "godot/assets/graphics/$($ref[0])"))
     Draw-Pixels $g $im $ref[1] 55 3 ([Drawing.Rectangle]::new(0,0,$im.Width,$im.Height)); $im.Dispose()
 }
@@ -54,7 +54,7 @@ $cg.PixelOffsetMode=[Drawing.Drawing2D.PixelOffsetMode]::Half
 for($i=0;$i -lt $files.Count;$i++) {
     $scene=[Drawing.Bitmap]::new((Join-Path $root 'godot/assets/graphics/ep01_cabin/cabin_background.png'))
     $sg=[Drawing.Graphics]::FromImage($scene)
-    foreach($obj in @(@('map_magnet.png',68,64),@('como.png',224,163),@('sink.png',272,138),@('feather.png',232,136))) {
+    foreach($obj in @(@('map_magnet.png',68,64),@('como-closed.png',224,163),@('sink.png',272,138),@('feather.png',232,136))) {
         $im=[Drawing.Bitmap]::new((Join-Path $root "godot/assets/graphics/ep01_cabin/$($obj[0])"));$sg.DrawImageUnscaled($im,$obj[1],$obj[2]);$im.Dispose()
     }
     $bed=[Drawing.Bitmap]::new((Join-Path $PSScriptRoot $files[$i]));$r=$records[$i]

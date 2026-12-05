@@ -20,7 +20,7 @@ Usare un tono molto scuro, vicino al nero o al marrone scuro dei riferimenti, co
 
 Per fondali e superfici continue, applicare questo linguaggio ai contorni degli elementi rappresentati e ai raccordi pertinenti, senza aggiungere una cornice artificiale intorno al canvas. I fotogrammi di un'animazione devono mantenere lo stesso trattamento del bordo.
 
-Per mobili coordinati usare il comò approvato attualmente integrato, `assets/graphics/ep01_cabin/como.png`, come riferimento del set.
+Per mobili coordinati usare il comò approvato attualmente integrato, `assets/graphics/ep01_cabin/como-closed.png`, come riferimento del set.
 
 ## Palette cromatica di riferimento
 

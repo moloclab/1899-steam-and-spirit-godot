@@ -116,8 +116,8 @@ Churchill approvato passa da 44 a 46 px di larghezza e rientra nella tolleranza.
 
 | Asset | Parametro | Risultato scelto e integrazione |
 | --- | --- | --- |
-| Comò | `size: 48` | Variante 5, soggetto 40×36 px nel canvas 48×48. Rimossi solo i margini trasparenti e sostituito `como.png`. Il bordo resta da uniformare alla nuova regola comune. |
-| Comò, palette flessibile 128 | `size: 48` | Variante 9 scelta dall'utente, inclusi i cambiamenti al frontale e alla ferramenta. Soggetto 40×37 px nel canvas 48×48; rimossi solo i margini trasparenti e sostituito `como.png`. Posizione y da 164 a 163 e hotspot 40×37 per mantenere la base a y=200. Nativo e copia precedente in `../output/spritefusion/como/palette-128/`; eliminate le altre otto varianti locali. |
+| Comò | `size: 48` | Variante 5, soggetto 40×36 px nel canvas 48×48. Rimossi solo i margini trasparenti e sostituito `como-closed.png`. Il bordo resta da uniformare alla nuova regola comune. |
+| Comò, palette flessibile 128 | `size: 48` | Variante 9 scelta dall'utente, inclusi i cambiamenti al frontale e alla ferramenta. Soggetto 40×37 px nel canvas 48×48; rimossi solo i margini trasparenti e sostituito `como-closed.png`. Posizione y da 164 a 163 e hotspot 40×37 per mantenere la base a y=200. Nativo e copia precedente in `../output/spritefusion/como/palette-128/`; eliminate le altre otto varianti locali. |
 | Calamaio con penna d'oca | `size: 32` | Variante 3, soggetto 20×28 px nel canvas 32×32. L'utente ha approvato esplicitamente la larghezza maggiore rispetto ai 16×28 px originali. Rimossi solo i margini trasparenti e sostituito `feather.png`. |
 | Lavabo abbinato al comò | `size: 64` | Variante 4 scelta dall'utente dopo la segnalazione delle dimensioni fuori tolleranza: soggetto 36×62 px nel canvas 64×64, rispetto ai 40×56 px originali. Rimossi solo i margini trasparenti e sostituito `sink.png`. Posizione (272, 138) e hotspot 36×62 mantengono la base a y=200. Originale e nativo in `../output/spritefusion/sink/same-set-64/`; eliminate le altre otto varianti locali. |
 

@@ -5,7 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dbv1yvgispe0d" path="res://assets/graphics/ep01_cabin/bottle.png" id="bottle_bottle"]
 [ext_resource type="Texture2D" uid="uid://bxw2upn8y43dc" path="res://assets/graphics/ep01_cabin/inventory_bottle.png" id="bottle_inventory_icon"]
 [ext_resource type="Script" uid="uid://c3isph10vv4u8" path="res://scripts/hotspots/collectible.gd" id="collectible_script"]
-[ext_resource type="Texture2D" uid="uid://d35smtoxv8hnr" path="res://assets/graphics/ep01_cabin/como.png" id="como_como"]
+[ext_resource type="Texture2D" uid="uid://d35smtoxv8hnr" path="res://assets/graphics/ep01_cabin/como-closed.png" id="como_como"]
+[ext_resource type="Texture2D" uid="uid://85c5arjr042h" path="res://assets/graphics/ep01_cabin/como-opened.png" id="como_opened"]
 [ext_resource type="Texture2D" uid="uid://o0hoblhat1ws" path="res://assets/graphics/ep01_cabin/door_sub.png" id="door_door"]
 [ext_resource type="Script" uid="uid://b27pflnsnkhwh" path="res://scripts/hotspots/room_exit.gd" id="exit_script"]
 [ext_resource type="Texture2D" uid="uid://dk5y3dholseyc" path="res://assets/graphics/ep01_cabin/feather.png" id="feather_feather"]
@@ -170,6 +171,8 @@ animations = [{
 script = ExtResource("room_script")
 map_complete_texture = ExtResource("mapMagnet_mapMagnet")
 map_collected_texture = ExtResource("mapMagnet_collected_texture")
+nightstand_closed_texture = ExtResource("como_como")
+nightstand_opened_texture = ExtResource("como_opened")
 definition = SubResource("room_definition")
 inventory_definitions = Array[ExtResource("inventory_definition")]([SubResource("feather_inventory"), SubResource("bottle_inventory"), SubResource("magnet_inventory"), SubResource("magnet_feather_inventory"), SubResource("key_inventory")])
 

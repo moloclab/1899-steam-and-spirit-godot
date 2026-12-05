@@ -1,4 +1,4 @@
-﻿{
+{
     "variant":  9,
     "asset_id":  "6d58f3b0-3f56-4cf5-a705-0f09f775c23f",
     "native":  "como-selected-native.png",
@@ -9,7 +9,7 @@
                  40,
                  37
              ],
-    "target":  "godot/assets/graphics/ep01_cabin/como.png",
+    "target":  "godot/assets/graphics/ep01_cabin/como-closed.png",
     "visible_pixels_verified":  true,
     "scene_position":  [
                            224,

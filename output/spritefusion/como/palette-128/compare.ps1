@@ -12,7 +12,7 @@ $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::NearestNeig
 $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::Half
 $g.DrawString('1899 / COMO / PALETTE FLESSIBILE 128',$font,[System.Drawing.Brushes]::White,16,12)
 # La prima riga contiene i riferimenti alle loro scale dichiarate.
-$refs=@(@{file="$PSScriptRoot/source.png";label='Originale GIF / 40x36 / 4x';scale=4},@{file="$root/godot/assets/graphics/ep01_cabin/como.png";label='Precedente / 40x36 / 4x';scale=4},@{file="$root/godot/assets/graphics/characters/churchill/churchill-stand.png";label='Churchill / 1x';scale=1})
+$refs=@(@{file="$PSScriptRoot/source.png";label='Originale GIF / 40x36 / 4x';scale=4},@{file="$root/godot/assets/graphics/ep01_cabin/como-closed.png";label='Precedente / 40x36 / 4x';scale=4},@{file="$root/godot/assets/graphics/characters/churchill/churchill-stand.png";label='Churchill / 1x';scale=1})
 for($i=0;$i -lt $refs.Count;$i++) {
     $im=[System.Drawing.Image]::FromFile($refs[$i].file)
     $g.DrawString($refs[$i].label,$font,[System.Drawing.Brushes]::White,($i*320+16),42)

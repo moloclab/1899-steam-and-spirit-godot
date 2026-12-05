@@ -1,4 +1,4 @@
-﻿{
+{
     "value":  [
                   {
                       "variant":  1,
@@ -213,7 +213,7 @@
                                        ],
                       "opaque_colors":  12,
                       "exact_palette_pixel_percent":  22.5,
-                      "decision":  "selected explicitly by user; cropped transparent margins and integrated as como.png",
+                      "decision":  "selected explicitly by user; cropped transparent margins and integrated as como-closed.png",
                       "outline":  "see visual review"
                   }
               ],

@@ -2,7 +2,7 @@
 
 Una chiamata `generate_sprites_in_style`, `size: 48`, costo 15 crediti, nove varianti. Sorgente richiesta: `godot/assets/graphics/ep01_cabin/como.gif`, 40×36 px visibili. I riferimenti sono elencati in ordine in `request.json`; il quinto è la tavola dei 128 colori, allegata come riferimento visivo senza parametro `palette`, che imporrebbe colori esatti.
 
-Gli output nativi sono salvati accanto alla sorgente come `como-redesign.png` e da `como-redesign-2.png` a `como-redesign-9.png`. Nessun output è stato ritagliato, ridimensionato o integrato. Il comò già usato dalla scena resta `como.png`.
+Gli output nativi sono salvati accanto alla sorgente come `como-redesign.png` e da `como-redesign-2.png` a `como-redesign-9.png`. Nessun output è stato ritagliato, ridimensionato o integrato. Il comò già usato dalla scena resta `como-closed.png`.
 
 ## Controlli
 
@@ -32,7 +32,7 @@ La palette fornisce una base cromatica utilizzabile; gli output restano nella ga
 
 L'utente ha scelto esplicitamente la variante 9 e richiesto la rimozione delle altre. La scelta approva per questo asset i cambiamenti al frontale e alla ferramenta segnalati sopra.
 
-Integrato il rettangolo visibile (4, 5, 40, 37) in `como.png`, verificando che ogni pixel corrisponda al nativo. Il canvas nativo è conservato come `como-selected-native.png` e il comò precedente come `como-before-selection.png` in questa cartella. Nella scena la posizione passa da (224, 164) a (224, 163), con hotspot 40×37: la base resta a y=200. Nessun cambio di scala.
+Integrato il rettangolo visibile (4, 5, 40, 37) in `como-closed.png`, verificando che ogni pixel corrisponda al nativo. Il canvas nativo è conservato come `como-selected-native.png` e il comò precedente come `como-before-selection.png` in questa cartella. Nella scena la posizione passa da (224, 164) a (224, 163), con hotspot 40×37: la base resta a y=200. Nessun cambio di scala.
 
 Eliminate le altre otto varianti e gli eventuali `.import` dopo aver verificato l'assenza di riferimenti Godot. Conservata la variante 9 anche accanto alla sorgente. `downloads.json`, i confronti e la prima valutazione descrivono la generazione iniziale; i file delle varianti scartate non sono più presenti. La libreria Sprite Fusion non è stata modificata. Il montaggio del contesto resta un'anteprima statica precedente all'integrazione, non una verifica del gioco avviato.
 

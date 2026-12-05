@@ -207,14 +207,19 @@ func _run() -> void:
 	var door: Hotspot = game.rooms.find_hotspot("door")
 	check(game.sequences.busy and game.state.room == "ep01_cabin" and game.rooms.actor.animation == &"back"
 		and is_equal_approx(game.rooms.actor.current_x, door.position.x + door.hit_size.x / 2.0)
-		and not game.state.has_item("ep01_cabin_key") and game.state.get_progress("ep01_cabin", "door_unlocked")
+		and game.state.has_item("ep01_cabin_key") and game.state.get_progress("ep01_cabin", "door_unlocked")
 		and game.ui.speech_label.text == game._text("ep01.cabin.door.exit"), "Finalmente viene pronunciato nella cabina prima del passaggio")
 	game.sequences.advance_dialogue()
-	check(game.state.room == "ep01_corridor" and not game.state.has_item("ep01_cabin_key"), "Chiave consumata e transizione al corridoio")
+	check(game.state.room == "ep01_corridor" and game.state.has_item("ep01_cabin_key"), "La chiave resta disponibile per il comodino dopo l'uscita")
 	check(not game.ui.speech_label.visible, "Il passaggio non ripete Finalmente nel corridoio")
 	check(Items.ITEMS.ep01_cabin_bottle != null, "Inventario della cabina accessibile dal corridoio")
 	act("return")
 	check(game.state.room == "ep01_cabin" and not game.rooms.find_hotspot("bottle"), "Rientro senza far riapparire gli oggetti raccolti")
+	# Porta prima del comodino: il secondo uso consuma la chiave e lascia il comodino aperto.
+	act("como", "ep01_cabin_key")
+	check(game.state.get_progress("ep01_cabin", "nightstand_opened") and not game.state.has_item("ep01_cabin_key"),
+		"Il comodino consuma la chiave quando la porta e gia aperta")
+	check_centered_touch("como", "down", "ep01.cabin.nightstand.opened")
 	act("door")
 	check(game.state.room == "ep01_corridor", "La porta sbloccata rimane attraversabile")
 	# Ricarica dal corridoio per ricreare la cabina e verificarne anche le varianti visive.
@@ -249,6 +254,25 @@ func _run() -> void:
 		and not game.state.has_item("ep01_cabin_bottle"), "Bersaglio nascosto durante l'avvicinamento non viene raccolto")
 	game.rooms.current_room.sync_from_state(game.state)
 	check(game.rooms.find_hotspot("bottle") == bottle, "Sincronizzazione ripristina il bersaglio senza ricostruire la lista")
+	# Comodino prima della porta: riaprirlo non consuma la chiave destinata alla porta.
+	game.state = State.new()
+	game.state.set_progress("ep01_cabin", "sink_stage", 2)
+	game.state.add_item("ep01_cabin_key")
+	game._load_room()
+	for repetition in range(2):
+		act("como", "ep01_cabin_key")
+		check(game.state.get_progress("ep01_cabin", "nightstand_opened") and game.state.has_item("ep01_cabin_key")
+			and not game.state.get_progress("ep01_cabin", "door_unlocked"), "Il comodino conserva la chiave per la porta")
+	# Il salvataggio conserva l'apertura del comodino e il possesso della chiave.
+	check(Saves.save_game(game.state, TEST_SAVE) == OK, "Salvataggio con comodino aperto")
+	game.state = State.new()
+	check(Saves.load_game(game.state, TEST_SAVE) == OK, "Caricamento con comodino aperto")
+	game._load_room()
+	check_centered_touch("como", "down", "ep01.cabin.nightstand.opened")
+	act("door", "ep01_cabin_key")
+	check(game.state.room == "ep01_corridor" and game.state.get_progress("ep01_cabin", "door_unlocked")
+		and game.state.get_progress("ep01_cabin", "nightstand_opened") and not game.state.has_item("ep01_cabin_key"),
+		"La porta consuma la chiave quando il comodino e gia aperto, anche dopo il caricamento")
 	game.queue_free()
 	await process_frame
 	# Attende che il mixer audio rilasci i decoder dopo la rimozione del player.

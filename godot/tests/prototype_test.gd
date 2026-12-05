@@ -314,7 +314,7 @@ func _test_cabin() -> void:
 	await process_frame
 	await _finish_narrative()
 	check(game.state.room == "ep01_corridor" and game.state.get_progress("ep01_cabin", "door_unlocked"), "Apertura della porta e uscita")
-	check(not game.state.has_item("ep01_cabin_key") and game.state.player_x == 94, "Chiave consumata e ingresso nominato")
+	check(game.state.has_item("ep01_cabin_key") and game.state.player_x == 94, "Chiave conservata per il comodino e ingresso nominato")
 	await _interact("return")
 	check(game.state.room == "ep01_cabin" and game.state.player_x == 435, "Ritorno alla cabina")
 	check(not game.rooms.current_room.get_node("bottle").visible, "Oggetti consumati assenti al ritorno")

@@ -183,7 +183,7 @@
   "size": 48,
   "inputs": [
     {
-      "path": "godot/assets/graphics/ep01_cabin/como.png",
+      "path": "godot/assets/graphics/ep01_cabin/como-closed.png",
       "width": 40,
       "height": 36,
       "bounds": [

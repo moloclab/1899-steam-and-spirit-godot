@@ -132,8 +132,12 @@
     "en": "An ordinary bedside cabinet."
   },
   "ep01.cabin.nightstand.interact": {
-    "it": "Nulla che mi possa servire.",
-    "en": "Nothing useful."
+    "it": "Uhm, chiuso a chiave.",
+    "en": "Hmm, it's locked."
+  },
+  "ep01.cabin.nightstand.opened": {
+    "it": "Aperto.",
+    "en": "It's open."
   },
   "ep01.cabin.porthole.examine": {
     "it": "Mare calmo e una costa desertica in lontananza.",

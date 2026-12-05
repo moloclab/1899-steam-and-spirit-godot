@@ -51,7 +51,7 @@
     },
     {
       "label": "Sprite Fusion",
-      "file": "godot/assets/graphics/ep01_cabin/como.png",
+      "file": "godot/assets/graphics/ep01_cabin/como-closed.png",
       "canvas": [
         40,
         37

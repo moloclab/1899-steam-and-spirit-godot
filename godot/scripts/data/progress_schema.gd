@@ -4,7 +4,9 @@ extends RefCounted
 const SCOPES := {
 	"ep01_cabin": {
 		"sink_stage": {"default": 0, "min": 0, "max": 2},
-		"door_unlocked": {"default": false}
+		"door_unlocked": {"default": false},
+		# Il comodino usa la stessa chiave, ma conserva uno stato di apertura indipendente.
+		"nightstand_opened": {"default": false}
 	}
 }
 

@@ -4,6 +4,9 @@ extends "res://scripts/world/room.gd"
 @export var map_complete_texture: Texture2D
 ## Mappa dopo la raccolta: cambia la grafica, ma rimane disponibile lo stesso hotspot.
 @export var map_collected_texture: Texture2D
+## Le due varianti del comò seguono lo stato persistente di apertura.
+@export var nightstand_closed_texture: Texture2D
+@export var nightstand_opened_texture: Texture2D
 
 ## Churchill resta seduto durante le battute iniziali e si rialza alla chiusura.
 func introduction(keys: Array[String]) -> Array[Row]:
@@ -91,16 +94,19 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 		"door":
 			# Lo sblocco richiede la chiave nell'inventario e il recupero completato.
 			if inventory_item_id_selected == "ep01_cabin_key" and state.has_item(inventory_item_id_selected) and state.get_progress("ep01_cabin", "sink_stage") == 2:
+				# La chiave resta disponibile finche non e stato aperto anche il comodino.
+				var unlock_actions: Array[Step] = [
+					changeStatus("ep01_cabin", "door_unlocked", true),
+					spriteTo("player", "back"),
+					say("player", "ep01.cabin.door.exit")
+				]
+				if state.get_progress("ep01_cabin", "nightstand_opened"):
+					unlock_actions.append(leaveObj("ep01_cabin_key"))
 				# «Finalmente...» resta nella cabina; soltanto il clic seguente attraversa la porta.
 				return [
 					# La chiave si usa al centro della porta, come le altre combinazioni riuscite.
 					row([walkTo("player", "door", true)]),
-					row([
-						leaveObj("ep01_cabin_key"),
-						changeStatus("ep01_cabin", "door_unlocked", true),
-						spriteTo("player", "back"),
-						say("player", "ep01.cabin.door.exit")
-					]),
+					row(unlock_actions),
 					# Il passaggio usa la destinazione della porta senza ripetere la battuta nella nuova stanza.
 					row([changeRoom($door.destination_room, $door.destination_entry)])
 				]
@@ -138,10 +144,23 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 			]
 
 		"como":
+			# La stessa chiave apre il comodino e viene consumata solo se la porta e gia sbloccata.
+			if inventory_item_id_selected == "ep01_cabin_key" and state.has_item(inventory_item_id_selected):
+				var open_actions: Array[Step] = [
+					changeStatus("ep01_cabin", "nightstand_opened", true),
+					spriteTo("player", "down"),
+					say("player", "ep01.cabin.nightstand.opened")
+				]
+				if state.get_progress("ep01_cabin", "door_unlocked"):
+					open_actions.append(leaveObj("ep01_cabin_key"))
+				return [row([walkTo("player", hotspot_id, true)]), row(open_actions, false)]
+
 			if inventory_item_id_selected.is_empty():
+				# Dopo l'apertura non ripete la risposta del comodino chiuso, anche al rientro.
+				var response := "ep01.cabin.nightstand.opened" if state.get_progress("ep01_cabin", "nightstand_opened") else hotspot.interaction_response
 				return [
 					row([walkTo("player", hotspot_id, true)]),
-					row([spriteTo("player", "down"), say("player", hotspot.interaction_response)], false)
+					row([spriteTo("player", "down"), say("player", response)], false)
 				]
 		"oblo1", "oblo2":
 			if inventory_item_id_selected.is_empty():
@@ -169,7 +188,8 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 	# Letto, penna e usi generici restano configurati nella scena.
 	return super.interact(state, hotspot_id, inventory_item_id_selected)
 
-## Ricostruisce la mappa dal progresso, anche al rientro o caricando una partita precedente.
+## Ricostruisce mappa e comò dal progresso, anche al rientro o caricando una partita precedente.
 func sync_from_state(state: State) -> void:
 	super.sync_from_state(state)
 	$mapMagnet/Visual.texture = map_collected_texture if "ep01_cabin_magnet" in state.collected else map_complete_texture
+	$como/Visual.texture = nightstand_opened_texture if state.get_progress("ep01_cabin", "nightstand_opened") else nightstand_closed_texture

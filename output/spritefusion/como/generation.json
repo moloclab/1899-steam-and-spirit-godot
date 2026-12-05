@@ -48,7 +48,7 @@
   },
   "inputs": [
     {
-      "path": "godot/assets/graphics/ep01_cabin/como.png",
+      "path": "godot/assets/graphics/ep01_cabin/como-closed.png",
       "width": 40,
       "height": 36,
       "sha256": "7B0EFE2123BB8F9EAAE13452E9B32F6A133F6675E313A8A5491CDD4C77F8C426"

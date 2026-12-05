@@ -10,7 +10,7 @@ $g.Clear([System.Drawing.Color]::FromArgb(32,34,37))
 $g.InterpolationMode=[System.Drawing.Drawing2D.InterpolationMode]::NearestNeighbor
 $g.PixelOffsetMode=[System.Drawing.Drawing2D.PixelOffsetMode]::Half
 $g.DrawString('1899 / LAVABO / STESSO SET DEL COMO',$font,[System.Drawing.Brushes]::White,16,12)
-$refs=@(@{file="$PSScriptRoot/sink-original.png";label='Lavabo originale / 40x56 / 4x';scale=4},@{file="$root/godot/assets/graphics/ep01_cabin/como.png";label='Como del set / 40x37 / 4x';scale=4},@{file="$root/godot/assets/graphics/characters/churchill/churchill-stand.png";label='Churchill / 1x';scale=1})
+$refs=@(@{file="$PSScriptRoot/sink-original.png";label='Lavabo originale / 40x56 / 4x';scale=4},@{file="$root/godot/assets/graphics/ep01_cabin/como-closed.png";label='Como del set / 40x37 / 4x';scale=4},@{file="$root/godot/assets/graphics/characters/churchill/churchill-stand.png";label='Churchill / 1x';scale=1})
 for($i=0;$i -lt $refs.Count;$i++) {
     $im=[System.Drawing.Image]::FromFile($refs[$i].file)
     $g.DrawString($refs[$i].label,$font,[System.Drawing.Brushes]::White,($i*320+8),42)
@@ -44,7 +44,7 @@ $g.DrawString('Contesto statico / stesso set / 2x / non e una cattura Godot',$fo
 for($i=0;$i -lt ($manifest.Count+1);$i++) {
     $tile=New-Object System.Drawing.Bitmap 136,112;$tg=[System.Drawing.Graphics]::FromImage($tile)
     $bg=[System.Drawing.Image]::FromFile("$root/godot/assets/graphics/ep01_cabin/cabin_background.png");$tg.DrawImageUnscaled($bg,-200,-104);$bg.Dispose()
-    $como=[System.Drawing.Image]::FromFile("$root/godot/assets/graphics/ep01_cabin/como.png");$tg.DrawImageUnscaled($como,24,59);$como.Dispose()
+    $como=[System.Drawing.Image]::FromFile("$root/godot/assets/graphics/ep01_cabin/como-closed.png");$tg.DrawImageUnscaled($como,24,59);$como.Dispose()
     $quill=[System.Drawing.Image]::FromFile("$root/godot/assets/graphics/ep01_cabin/feather.png");$tg.DrawImageUnscaled($quill,32,32);$quill.Dispose()
     if($i -eq 0){$path="$PSScriptRoot/sink-original.png";$bounds=@(0,0,40,56);$label='Originale'}
     else{$v=$validation[$i-1];$path=Join-Path $root $v.file;$bounds=$v.visible_bounds;$label="V$i"}
