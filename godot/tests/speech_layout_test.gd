@@ -26,6 +26,9 @@ func _run() -> void:
 	# Le prove seguenti riguardano battute libere, dopo la conclusione dell'apertura.
 	while game.sequences.busy:
 		game.sequences.advance_dialogue()
+		# Lascia avanzare anche le animazioni bloccanti dell'introduzione.
+		await process_frame
+		game._process(1.0 / 60.0)
 	var label: Label = game.ui.speech_label
 	game._say("Test")
 	check(label.size == UI.SPEECH_SIZE, "Dimensioni base del riquadro configurate nella UI")

@@ -101,6 +101,10 @@ func _finish_narrative() -> void:
 		if not game.sequences.busy:
 			return
 		await _click(Vector2(100, 400))
+		# I clic non saltano l'alzata: lascia trascorrere la riproduzione reale dello spritesheet.
+		if game.rooms.actor.animation == &"standing_up":
+			await create_timer(1.9).timeout
+			game._process(0.1)
 	check(false, "Sequenza narrativa completata entro dieci clic")
 
 ## Apre il pannello dello slot con un clic reale e controlla che attenda la scelta.

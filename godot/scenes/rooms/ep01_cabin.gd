@@ -12,6 +12,8 @@ func introduction(keys: Array[String]) -> Array[Row]:
 	var rows: Array[Row] = [row([spriteTo("player", "sit"), say("player", keys[0])])]
 	for key in keys.slice(1):
 		rows.append(row([say("player", key)]))
+	# Completa l'alzata prima di restituire il controllo e la posa ferma al giocatore.
+	rows.append(row([spriteTo("player", "standing_up", true)]))
 	rows.append(row([spriteTo("player", "idle")]))
 	return rows
 

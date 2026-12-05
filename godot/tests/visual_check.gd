@@ -35,6 +35,9 @@ func _run() -> void:
 	# Verifica anche la posa seduta iniziale prima di preparare l'inventario.
 	while game.sequences.busy:
 		game.sequences.advance_dialogue()
+		# Lascia avanzare anche le animazioni bloccanti dell'introduzione.
+		await process_frame
+		game._process(1.0 / 60.0)
 	game.state.add_item("ep01_cabin_bottle")
 	game.state.add_item("ep01_cabin_feather")
 	game.state.add_item("ep01_cabin_magnet")
@@ -45,6 +48,9 @@ func _run() -> void:
 	await _capture("pouring-bourbon")
 	while game.sequences.busy:
 		game.sequences.advance_dialogue()
+		# Lascia avanzare anche le animazioni bloccanti dell'introduzione.
+		await process_frame
+		game._process(1.0 / 60.0)
 	# La stanza compone il dialogo; le catture mostrano il cambio speaker e la pausa della UI.
 	game._start_actions(game.rooms.current_room.interact(game.state, "interphone"))
 	game.sequences.advance_dialogue()

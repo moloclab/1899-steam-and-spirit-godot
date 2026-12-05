@@ -62,6 +62,12 @@ func test_introduction() -> void:
 		check(game.sequences.busy and game.rooms.actor.animation == &"sit"
 			and game.ui.speech_label.text == game._text(key), "Introduzione seduta, battuta: " + key)
 		game.sequences.advance_dialogue()
+	check(game.sequences.busy and game.rooms.actor.animation == &"standing_up", "Alzata animata dopo l'ultima battuta")
+	game.sequences.advance_dialogue()
+	check(game.sequences.busy, "Un clic non salta l'alzata")
+	# Il personaggio avanza con il motore; il coordinatore del test viene aggiornato manualmente.
+	await create_timer(1.9).timeout
+	game._process(0.1)
 	check(not game.sequences.busy and game.rooms.actor.animation == &"idle", "Chiusura dell'introduzione in piedi")
 
 ## Le ricette dell'episodio funzionano senza nodi di stanza e mantengono i controlli sul possesso.
@@ -95,7 +101,7 @@ func _run() -> void:
 	root.add_child(game)
 	game.set_process(false)
 	await process_frame
-	test_introduction()
+	await test_introduction()
 	var cabin = game.rooms.current_room
 	var map_visual = cabin.get_node("mapMagnet/Visual")
 	var complete_texture = map_visual.texture

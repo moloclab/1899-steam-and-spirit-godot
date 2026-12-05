@@ -41,6 +41,9 @@ func _run() -> void:
 	game.set_process(false)
 	while game.sequences.busy:
 		game.sequences.advance_dialogue()
+		# Lascia avanzare anche le animazioni bloccanti dell'introduzione.
+		await process_frame
+		game._process(1.0 / 60.0)
 	# Un inventario lungo verifica che la bussola resti raggiungibile anche scorrendo gli oggetti.
 	var many: Array[String] = []
 	for i in 30:
