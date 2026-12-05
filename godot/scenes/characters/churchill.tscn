@@ -1,9 +1,11 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 ; Camminata: 8 fotogrammi da 50x100 pixel a 12 fps, per seguire meglio lo spostamento.
 [ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-walk.png" id="walk_sheet"]
 [ext_resource type="Script" path="res://scripts/world/character.gd" id="character"]
 [ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-stand.png" id="idle"]
+; Seconda variante della posa ferma, scelta casualmente a ogni ingresso in idle.
+[ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-stand-2.png" id="idle_2"]
 ; Pose statiche di Churchill.
 [ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-sit.png" id="sit"]
 [ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-back.png" id="back"]
@@ -45,7 +47,7 @@ region = Rect2(350, 0, 50, 100)
 [sub_resource type="SpriteFrames" id="frames"]
 animations = [
 {"frames": [{"duration": 1.0, "texture": SubResource("walk_0")}, {"duration": 1.0, "texture": SubResource("walk_1")}, {"duration": 1.0, "texture": SubResource("walk_2")}, {"duration": 1.0, "texture": SubResource("walk_3")}, {"duration": 1.0, "texture": SubResource("walk_4")}, {"duration": 1.0, "texture": SubResource("walk_5")}, {"duration": 1.0, "texture": SubResource("walk_6")}, {"duration": 1.0, "texture": SubResource("walk_7")}], "loop": true, "name": &"walk", "speed": 16},
-{"frames": [{"duration": 1.0, "texture": ExtResource("idle")}], "loop": true, "name": &"idle", "speed": 1.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("idle")}, {"duration": 1.0, "texture": ExtResource("idle_2")}], "loop": true, "name": &"idle", "speed": 0.0},
 {"frames": [{"duration": 1.0, "texture": ExtResource("sit")}], "loop": true, "name": &"sit", "speed": 1.0},
 {"frames": [{"duration": 1.0, "texture": ExtResource("back")}], "loop": true, "name": &"back", "speed": 1.0},
 {"frames": [{"duration": 1.0, "texture": ExtResource("up")}], "loop": true, "name": &"up", "speed": 1.0},
@@ -55,6 +57,7 @@ animations = [
 [node name="Churchill" type="AnimatedSprite2D"]
 script = ExtResource("character")
 speaker_key = "common.speaker.churchill"
+random_idle_frame = true
 speed = 80.0
 ; Abbassa la posa seduta di 6 pixel logici (18 pixel alla scala 3 della stanza).
 ; Centra la posa di schiena da 38 pixel sullo stesso asse della posa precedente.
