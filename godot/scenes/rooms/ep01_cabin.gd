@@ -4,9 +4,6 @@ extends "res://scripts/world/room.gd"
 @export var map_complete_texture: Texture2D
 ## Mappa dopo la raccolta: cambia la grafica, ma rimane disponibile lo stesso hotspot.
 @export var map_collected_texture: Texture2D
-## Le due varianti del comò seguono lo stato persistente di apertura.
-@export var nightstand_closed_texture: Texture2D
-@export var nightstand_opened_texture: Texture2D
 
 ## Churchill resta seduto durante le battute iniziali e si rialza alla chiusura.
 func introduction(keys: Array[String]) -> Array[Row]:
@@ -143,9 +140,10 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 				], false)
 			]
 
-		"como":
+		"como", "como_opened":
+			var using_key := inventory_item_id_selected == "ep01_cabin_key" and state.has_item(inventory_item_id_selected)
 			# La stessa chiave apre il comodino e viene consumata solo se la porta e gia sbloccata.
-			if inventory_item_id_selected == "ep01_cabin_key" and state.has_item(inventory_item_id_selected):
+			if hotspot_id == "como" and using_key:
 				var open_actions: Array[Step] = [
 					changeStatus("ep01_cabin", "como", "opened"),
 					spriteTo("player", "down"),
@@ -155,12 +153,11 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 					open_actions.append(leaveObj("ep01_cabin_key"))
 				return [row([walkTo("player", hotspot_id, true)]), row(open_actions, false)]
 
-			if inventory_item_id_selected.is_empty():
-				# Dopo l'apertura non ripete la risposta del comodino chiuso, anche al rientro.
-				var response := "ep01.cabin.nightstand.opened" if state.get_progress("ep01_cabin", "nightstand_opened") else hotspot.interaction_response
+			# Sul comodino già aperto la chiave ottiene la stessa risposta delle mani libere.
+			if inventory_item_id_selected.is_empty() or (hotspot_id == "como_opened" and using_key):
 				return [
 					row([walkTo("player", hotspot_id, true)]),
-					row([spriteTo("player", "down"), say("player", response)], false)
+					row([spriteTo("player", "down"), say("player", hotspot.interaction_response)], false)
 				]
 		"oblo1", "oblo2":
 			if inventory_item_id_selected.is_empty():
@@ -192,6 +189,9 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 func sync_from_state(state: State) -> void:
 	super.sync_from_state(state)
 	$mapMagnet/Visual.texture = map_collected_texture if "ep01_cabin_magnet" in state.collected else map_complete_texture
-	$como/Visual.texture = nightstand_opened_texture if state.get_progress("ep01_cabin", "nightstand_opened") else nightstand_closed_texture
+	# Il progresso rende selezionabile una sola delle due varianti del comodino.
+	var nightstand_opened: bool = state.get_progress("ep01_cabin", "nightstand_opened")
+	$como.visible = not nightstand_opened
+	$como_opened.visible = nightstand_opened
 	# La penna segue la raccolta standard; il calamaio separato compare solo dopo il prelievo.
 	$calamaio.visible = "ep01_cabin_feather" in state.collected

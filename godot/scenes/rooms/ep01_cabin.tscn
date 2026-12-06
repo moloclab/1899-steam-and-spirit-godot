@@ -172,8 +172,6 @@ animations = [{
 script = ExtResource("room_script")
 map_complete_texture = ExtResource("mapMagnet_mapMagnet")
 map_collected_texture = ExtResource("mapMagnet_collected_texture")
-nightstand_closed_texture = ExtResource("como_como")
-nightstand_opened_texture = ExtResource("como_opened")
 definition = SubResource("room_definition")
 inventory_definitions = Array[ExtResource("inventory_definition")]([SubResource("feather_inventory"), SubResource("bottle_inventory"), SubResource("magnet_inventory"), SubResource("magnet_feather_inventory"), SubResource("key_inventory")])
 
@@ -204,6 +202,19 @@ interaction_response = "ep01.cabin.nightstand.interact"
 
 [node name="Visual" type="Sprite2D" parent="como" unique_id=1032228689]
 texture = ExtResource("como_como")
+centered = false
+
+[node name="como_opened" type="Node2D" parent="."]
+visible = false
+position = Vector2(177, 151.66667)
+script = ExtResource("hotspot_script")
+hotspot_id = "como_opened"
+hit_size = Vector2(40, 37)
+examine_response = "ep01.cabin.nightstand.examine"
+interaction_response = "ep01.cabin.nightstand.opened"
+
+[node name="Visual" type="Sprite2D" parent="como_opened"]
+texture = ExtResource("como_opened")
 centered = false
 
 [node name="sinkNormal" type="Node2D" parent="." unique_id=942851978]

@@ -103,6 +103,8 @@ func _run() -> void:
 	await process_frame
 	await test_introduction()
 	var cabin = game.rooms.current_room
+	check(game.rooms.find_hotspot("como") != null and game.rooms.find_hotspot("como_opened") == null,
+		"All'avvio è selezionabile solo il comodino chiuso")
 	var map_visual = cabin.get_node("mapMagnet/Visual")
 	var complete_texture = map_visual.texture
 	# Separa pianificazione ed esecuzione per accertare che la sola richiesta non raccolga la calamita.
@@ -226,7 +228,9 @@ func _run() -> void:
 	act("como", "ep01_cabin_key")
 	check(game.state.get_progress("ep01_cabin", "nightstand_opened") and not game.state.has_item("ep01_cabin_key"),
 		"Il comodino consuma la chiave quando la porta e gia aperta")
-	check_centered_touch("como", "down", "ep01.cabin.nightstand.opened")
+	check(game.rooms.find_hotspot("como") == null and game.rooms.find_hotspot("como_opened") != null,
+		"Il comodino aperto sostituisce quello chiuso anche come bersaglio")
+	check_centered_touch("como_opened", "down", "ep01.cabin.nightstand.opened")
 	act("door")
 	check(game.state.room == "ep01_corridor", "La porta sbloccata rimane attraversabile")
 	# Ricarica dal corridoio per ricreare la cabina e verificarne anche le varianti visive.
@@ -254,6 +258,8 @@ func _run() -> void:
 	check(game.rooms.current_room.get_node("mapMagnet/Visual").texture == complete_texture and game.rooms.find_hotspot("bottle") != null, "Nuova partita ripristina immagini e visibilità")
 	check(game.rooms.current_room.get_node("feather").visible and not game.rooms.current_room.get_node("calamaio").visible,
 		"Nuova partita ripristina la penna nel calamaio")
+	check(game.rooms.find_hotspot("como") != null and game.rooms.find_hotspot("como_opened") == null,
+		"Nuova partita ripristina il comodino chiuso")
 	# Una richiesta perde il bersaglio se viene nascosto prima dell'arrivo del personaggio.
 	var bottle: Hotspot = game.rooms.find_hotspot("bottle")
 	game.interactions.request(bottle, "", false, game.rooms)
@@ -263,13 +269,13 @@ func _run() -> void:
 		and not game.state.has_item("ep01_cabin_bottle"), "Bersaglio nascosto durante l'avvicinamento non viene raccolto")
 	game.rooms.current_room.sync_from_state(game.state)
 	check(game.rooms.find_hotspot("bottle") == bottle, "Sincronizzazione ripristina il bersaglio senza ricostruire la lista")
-	# Comodino prima della porta: riaprirlo non consuma la chiave destinata alla porta.
+	# Usare la chiave prima sul comodino e poi sulla variante aperta la conserva per la porta.
 	game.state = State.new()
 	game.state.set_progress("ep01_cabin", "sink_stage", 2)
 	game.state.add_item("ep01_cabin_key")
 	game._load_room()
-	for repetition in range(2):
-		act("como", "ep01_cabin_key")
+	for target in ["como", "como_opened"]:
+		act(target, "ep01_cabin_key")
 		check(game.state.get_progress("ep01_cabin", "nightstand_opened") and game.state.has_item("ep01_cabin_key")
 			and not game.state.get_progress("ep01_cabin", "door_unlocked"), "Il comodino conserva la chiave per la porta")
 	# Il salvataggio conserva l'apertura del comodino e il possesso della chiave.
@@ -277,7 +283,8 @@ func _run() -> void:
 	game.state = State.new()
 	check(Saves.load_game(game.state, TEST_SAVE) == OK, "Caricamento con comodino aperto")
 	game._load_room()
-	check_centered_touch("como", "down", "ep01.cabin.nightstand.opened")
+	check(game.rooms.find_hotspot("como") == null, "Il caricamento lascia nascosto il comodino chiuso")
+	check_centered_touch("como_opened", "down", "ep01.cabin.nightstand.opened")
 	act("door", "ep01_cabin_key")
 	check(game.state.room == "ep01_corridor" and game.state.get_progress("ep01_cabin", "door_unlocked")
 		and game.state.get_progress("ep01_cabin", "nightstand_opened") and not game.state.has_item("ep01_cabin_key"),
