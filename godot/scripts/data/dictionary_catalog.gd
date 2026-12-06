@@ -1,6 +1,6 @@
 extends RefCounted
 ## Risolve testi e traduzioni indipendentemente dalla UI e dalle regole degli oggetti.
-const Episodes = preload("res://scripts/data/episode_catalog.gd")
+const WorldCatalog = preload("res://scripts/data/world_catalog.gd")
 ## La stessa lingua aggiorna dialoghi e controlli già costruiti.
 signal language_changed
 ## Il gioco parte in inglese; il pannello aiuti consente di passare all'italiano.
@@ -14,7 +14,7 @@ var episode_id := ""
 var _loaded_episodes: Dictionary = {}
 
 ## Un catalogo illeggibile produce un errore esplicito e conserva il ripiego per le risposte.
-func _init(starting_episode: String = Episodes.DEFAULT_EPISODE) -> void:
+func _init(starting_episode: String = WorldCatalog.DEFAULT_EPISODE) -> void:
 	load_episode(starting_episode)
 
 ## Conserva i cataloghi precedenti: gli oggetti portati da altri episodi mantengono nome e descrizione.
@@ -27,20 +27,20 @@ func load_episode(next_episode: String) -> bool:
 func _ensure_episode(next_episode: String) -> bool:
 	if _loaded_episodes.has(next_episode):
 		return true
-	var episode = Episodes.get_episode(next_episode)
+	var episode = WorldCatalog.get_episode(next_episode)
 	if episode == null:
 		return false
 	var merged := entries.duplicate()
 	var catalog_paths: Array[String] = [episode.dictionary_path]
 	if _loaded_episodes.is_empty():
-		catalog_paths.push_front(Episodes.COMMON_DICTIONARY)
+		catalog_paths.push_front(WorldCatalog.COMMON_DICTIONARY)
 	for catalog_path in catalog_paths:
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(catalog_path))
 		if not parsed is Dictionary:
 			push_error("Vocabolario non leggibile: " + catalog_path)
 			return false
 		for key in parsed:
-			var prefix := "common." if catalog_path == Episodes.COMMON_DICTIONARY else next_episode + "."
+			var prefix := "common." if catalog_path == WorldCatalog.COMMON_DICTIONARY else next_episode + "."
 			if not key is String or not key.begins_with(prefix) or merged.has(key) or not parsed[key] is Dictionary:
 				push_error("Chiave del vocabolario duplicata o non valida: " + str(key))
 				return false
@@ -54,7 +54,7 @@ func text(key: String) -> String:
 	# Un salvataggio può contenere oggetti di un episodio non ancora visitato in questa esecuzione.
 	if not entries.has(key):
 		var origin_episode := key.get_slice(".", 0)
-		if Episodes.EPISODES.has(origin_episode):
+		if WorldCatalog.EPISODES.has(origin_episode):
 			_ensure_episode(origin_episode)
 	var entry: Variant = entries.get(key)
 	if not entry is Dictionary:

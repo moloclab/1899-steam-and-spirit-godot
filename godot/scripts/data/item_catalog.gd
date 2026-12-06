@@ -1,8 +1,7 @@
 extends RefCounted
 ## Legge l'inventario dalle stanze e le ricette dagli episodi senza istanziare nodi.
 const Definitions = preload("res://scripts/data/scene_definitions.gd")
-const Rooms = preload("res://scripts/data/room_catalog.gd")
-const Episodes = preload("res://scripts/data/episode_catalog.gd")
+const WorldCatalog = preload("res://scripts/data/world_catalog.gd")
 ## Cache condivisa fra UI, stato e validazione dei salvataggi; conserva le risorse delle scene.
 static var _items: Dictionary = {}
 static var _recipes: Array = []
@@ -24,7 +23,7 @@ static func _load_definitions() -> void:
 	if _loaded:
 		return
 	# Si leggono le proprietà serializzate della radice, senza creare nodi o eseguire _ready.
-	for scene_path in Rooms.SCENES.values():
+	for scene_path in WorldCatalog.ROOM_SCENES.values():
 		var items: Array = Definitions.property(scene_path, "inventory_definitions")
 		for item in items:
 			# Una definizione duplicata è un errore di contenuto: non sovrascrive quella già registrata.
@@ -33,8 +32,8 @@ static func _load_definitions() -> void:
 				continue
 			_items[item.item_id] = item
 	# Ogni episodio indica la propria scena combo; anche qui si leggono soltanto risorse.
-	for episode_id in Episodes.EPISODES:
-		var episode = Episodes.get_episode(episode_id)
+	for episode_id in WorldCatalog.EPISODES:
+		var episode = WorldCatalog.get_episode(episode_id)
 		if episode == null or episode.combo_scene_path.is_empty():
 			continue
 		var recipes: Array = Definitions.property(episode.combo_scene_path, "combination_definitions")

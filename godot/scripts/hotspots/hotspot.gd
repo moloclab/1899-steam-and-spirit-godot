@@ -21,13 +21,6 @@ const Sequence = preload("res://scripts/actions/action_sequence.gd")
 ## Una conversazione configurata sostituisce la sola risposta a mani libere.
 ## Esame e uso di oggetti continuano a passare dalle regole specifiche dell'hotspot.
 @export var conversation: Sequence
-var highlighted := false:
-	set(value):
-		if highlighted == value:
-			return
-		highlighted = value
-		# Il disegno personalizzato viene invalidato solo quando il coordinatore assegna il valore.
-		queue_redraw()
 
 ## Prepara la descrizione senza applicare effetti; la lente ignora l'oggetto selezionato.
 func examine(_state: State) -> Array[Row]:
@@ -73,8 +66,3 @@ func sync_from_state(_state: State) -> void:
 ## Usa esattamente hit_size: un margine locale verrebbe ingrandito dalla scala della stanza.
 func contains(point: Vector2) -> bool:
 	return is_visible_in_tree() and Rect2(Vector2.ZERO, hit_size).has_point(to_local(point))
-
-## Disegna soltanto la cornice di selezione; l'immagine dell'oggetto è nel figlio Visual.
-func _draw() -> void:
-	if highlighted:
-		draw_rect(Rect2(Vector2.ZERO, hit_size).grow(3), Color("e5bf73"), false, 1.0)

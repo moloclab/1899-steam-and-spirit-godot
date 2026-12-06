@@ -1,9 +1,8 @@
 extends RefCounted
 ## Stato persistente indipendente dalle scene e dal formato dei salvataggi.
 const Items = preload("res://scripts/data/item_catalog.gd")
-const Rooms = preload("res://scripts/data/room_catalog.gd")
+const WorldCatalog = preload("res://scripts/data/world_catalog.gd")
 const Progress = preload("res://scripts/data/progress_schema.gd")
-const Episodes = preload("res://scripts/data/episode_catalog.gd")
 
 ## collected registra la raccolta definitiva; un oggetto consumato non riappare nella stanza.
 var inventory: Array[String] = []
@@ -13,16 +12,16 @@ var room := ""
 var player_x := 0.0
 var episode_id: String:
 	get:
-		var definition = Rooms.get_room(room)
+		var definition = WorldCatalog.get_room(room)
 		return definition.episode_id if definition != null else ""
 
 ## La posizione iniziale appartiene all'ingresso della stanza configurata nell'episodio.
-func _init(starting_episode: String = Episodes.DEFAULT_EPISODE) -> void:
-	var episode = Episodes.get_episode(starting_episode)
+func _init(starting_episode: String = WorldCatalog.DEFAULT_EPISODE) -> void:
+	var episode = WorldCatalog.get_episode(starting_episode)
 	if episode == null:
 		push_error("Episodio iniziale sconosciuto: " + starting_episode)
 		return
-	var definition = Rooms.get_room(episode.initial_room)
+	var definition = WorldCatalog.get_room(episode.initial_room)
 	if definition == null or definition.episode_id != starting_episode:
 		push_error("Stanza iniziale non valida per l'episodio: " + starting_episode)
 		return
@@ -69,7 +68,7 @@ func combine(first: String, second: String) -> String:
 
 ## Gli ingressi hanno nomi stabili: le uscite non devono conoscere coordinate di altre stanze.
 func enter_room(room_id: String, entry_id: String) -> bool:
-	var definition = Rooms.get_room(room_id)
+	var definition = WorldCatalog.get_room(room_id)
 	if definition == null or not definition.entries.has(entry_id):
 		push_error("Ingresso sconosciuto: %s/%s" % [room_id, entry_id])
 		return false

@@ -4,12 +4,11 @@ const Main = preload("res://scenes/main.tscn")
 const State = preload("res://scripts/game_state.gd")
 const Saves = preload("res://scripts/save_store.gd")
 const Items = preload("res://scripts/data/item_catalog.gd")
-const Rooms = preload("res://scripts/data/room_catalog.gd")
+const WorldCatalog = preload("res://scripts/data/world_catalog.gd")
 const Texts = preload("res://scripts/data/dictionary_catalog.gd")
 const Step = preload("res://scripts/actions/action_step.gd")
 const Runner = preload("res://scripts/actions/sequence_runner.gd")
 const Row = preload("res://scripts/actions/action_row.gd")
-const Episodes = preload("res://scripts/data/episode_catalog.gd")
 const TEST_SAVE := "user://ep01_refactor_test.json"
 var game: Control
 var failures := 0
@@ -133,17 +132,17 @@ func _select_inventory(id: String) -> void:
 ## Verifica chiavi dei testi, risorse e ingressi senza ripetere gli elenchi del catalogo nei test.
 func _test_catalogs() -> void:
 	var texts := Texts.new()
-	for episode_id in Episodes.EPISODES:
-		var episode = Episodes.get_episode(episode_id)
-		var packed: PackedScene = load(Episodes.EPISODES[episode_id])
+	for episode_id in WorldCatalog.EPISODES:
+		var episode = WorldCatalog.get_episode(episode_id)
+		var packed: PackedScene = load(WorldCatalog.EPISODES[episode_id])
 		check(packed != null, "Scena autonoma dell'episodio caricabile: " + episode_id)
 		if packed != null:
 			var node := packed.instantiate()
 			check(node.definition == episode, "Scena e catalogo condividono la definizione incorporata: " + episode_id)
 			var script: Script = node.get_script()
-			check(script != null and script.resource_path == Episodes.EPISODES[episode_id].replace(".tscn", ".gd"), "Script nella cartella dell'episodio: " + episode_id)
+			check(script != null and script.resource_path == WorldCatalog.EPISODES[episode_id].replace(".tscn", ".gd"), "Script nella cartella dell'episodio: " + episode_id)
 			node.free()
-		var initial = Rooms.get_room(episode.initial_room)
+		var initial = WorldCatalog.get_room(episode.initial_room)
 		check(initial != null and initial.episode_id == episode_id and initial.entries.has(episode.initial_entry), "Ingresso iniziale dell'episodio: " + episode_id)
 		check(episode.music != null, "Musica configurata: " + episode_id)
 		for key in episode.intro_keys:
@@ -153,10 +152,10 @@ func _test_catalogs() -> void:
 		check(definition.item_id == id and definition.icon != null, "Definizione oggetto: " + id)
 		for key in [definition.name_key, definition.description_key]:
 			check(texts.entries.has(key) and texts.entries[key].has("it") and texts.entries[key].has("en"), "Testo IT/EN: " + key)
-	for id in Rooms.ROOMS:
-		var definition: Resource = Rooms.ROOMS[id]
+	for id in WorldCatalog.ROOMS:
+		var definition: Resource = WorldCatalog.ROOMS[id]
 		check(definition.room_id == id and ResourceLoader.exists(definition.scene_path), "Definizione stanza: " + id)
-		check(Episodes.EPISODES.has(definition.episode_id) and id.begins_with(definition.episode_id + "_"), "Stanza associata a un episodio: " + id)
+		check(WorldCatalog.EPISODES.has(definition.episode_id) and id.begins_with(definition.episode_id + "_"), "Stanza associata a un episodio: " + id)
 		for entry in definition.entries:
 			check(definition.clamp_x(definition.entries[entry]) == definition.entries[entry], "Ingresso percorribile: " + entry)
 	for recipe in Items.RECIPES:
@@ -173,7 +172,7 @@ func _test_catalogs() -> void:
 
 ## Cambiare la risorsa iniziale modifica nuova partita e introduzione senza modificare main.gd.
 func _test_episode_configuration() -> void:
-	var episode = Episodes.get_episode("ep01")
+	var episode = WorldCatalog.get_episode("ep01")
 	var initial_room: String = episode.initial_room
 	var initial_entry: String = episode.initial_entry
 	var intro: Array[String] = episode.intro_keys.duplicate()
@@ -557,10 +556,10 @@ func _test_keyboard_controller() -> void:
 
 ## Le stanze contengono direttamente gli oggetti e condividono i dati con il catalogo.
 func _test_room_scenes() -> void:
-	for room_id in Rooms.SCENES:
-		var packed: PackedScene = load(Rooms.SCENES[room_id])
+	for room_id in WorldCatalog.ROOM_SCENES:
+		var packed: PackedScene = load(WorldCatalog.ROOM_SCENES[room_id])
 		var room := packed.instantiate()
-		check(room.get_script().resource_path == Rooms.SCENES[room_id].replace(".tscn", ".gd"),
+		check(room.get_script().resource_path == WorldCatalog.ROOM_SCENES[room_id].replace(".tscn", ".gd"),
 			"Script specifico della stanza: " + room_id)
 		# Anche gli oggetti nascosti devono appartenere direttamente alla scena della stanza.
 		for hotspot in room.hotspots(false):

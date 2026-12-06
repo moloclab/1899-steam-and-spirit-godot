@@ -1,4 +1,4 @@
-extends "res://scripts/hotspot.gd"
+extends "res://scripts/hotspots/hotspot.gd"
 ## Passaggio senza enigma: stanza e ingresso nominato si impostano nell'Inspector.
 ## Le coordinate appartengono alla definizione della destinazione e possono cambiare senza aggiornare le uscite.
 @export var destination_room := ""

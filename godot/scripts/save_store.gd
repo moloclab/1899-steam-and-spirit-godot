@@ -2,9 +2,8 @@ extends RefCounted
 ## Serializzazione e validazione separate dallo stato e dalle regole narrative.
 const State = preload("res://scripts/game_state.gd")
 const Items = preload("res://scripts/data/item_catalog.gd")
-const Rooms = preload("res://scripts/data/room_catalog.gd")
+const WorldCatalog = preload("res://scripts/data/world_catalog.gd")
 const Progress = preload("res://scripts/data/progress_schema.gd")
-const Episodes = preload("res://scripts/data/episode_catalog.gd")
 const SAVE_PATH := "user://game_save.json"
 const VERSION := 3
 
@@ -47,10 +46,10 @@ static func load_game(state: State, path: String = SAVE_PATH) -> Error:
 	var data: Dictionary = parser.data
 	if data.get("version") != VERSION or not data.get("inventory") is Array or not data.get("collected") is Array:
 		return ERR_FILE_CORRUPT
-	if not data.get("room") is String or Rooms.get_room(data.room) == null:
+	if not data.get("room") is String or WorldCatalog.get_room(data.room) == null:
 		return ERR_FILE_CORRUPT
-	if not data.get("episode") is String or Episodes.get_episode(data.episode) == null \
-		or Rooms.get_room(data.room).episode_id != data.episode:
+	if not data.get("episode") is String or WorldCatalog.get_episode(data.episode) == null \
+		or WorldCatalog.get_room(data.room).episode_id != data.episode:
 		return ERR_FILE_CORRUPT
 	if not (data.get("player_x") is float or data.get("player_x") is int) or not is_finite(float(data.player_x)):
 		return ERR_FILE_CORRUPT
@@ -71,5 +70,5 @@ static func load_game(state: State, path: String = SAVE_PATH) -> Error:
 	state.collected = loaded_collected
 	state.progress = loaded_progress
 	state.room = data.room
-	state.player_x = Rooms.get_room(state.room).clamp_x(float(data.player_x))
+	state.player_x = WorldCatalog.get_room(state.room).clamp_x(float(data.player_x))
 	return OK

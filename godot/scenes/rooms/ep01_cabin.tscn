@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dk5y3dholseyc" path="res://assets/graphics/ep01_cabin/feather.png" id="feather_feather"]
 [ext_resource type="Texture2D" uid="uid://coto81xh8asas" path="res://assets/graphics/ep01_cabin/feather-empty.png" id="feather_empty"]
 [ext_resource type="Texture2D" uid="uid://bi5gq61taq8sg" path="res://assets/graphics/ep01_cabin/inventory_feather.png" id="feather_inventory_icon"]
-[ext_resource type="Script" uid="uid://w7eiw2cnacww" path="res://scripts/hotspot.gd" id="hotspot_script"]
+[ext_resource type="Script" uid="uid://w7eiw2cnacww" path="res://scripts/hotspots/hotspot.gd" id="hotspot_script"]
 [ext_resource type="Texture2D" uid="uid://b3v4ql43gbt4e" path="res://assets/graphics/ep01_cabin/interphone_tube.png" id="interphoneTube_interphoneTube"]
 [ext_resource type="Texture2D" uid="uid://bnosilemb58xx" path="res://assets/graphics/ep01_cabin/interphone.png" id="interphone_interphone"]
 [ext_resource type="Script" uid="uid://b28eidk5p4g5p" path="res://scripts/data/item_definition.gd" id="inventory_definition"]
@@ -238,7 +238,6 @@ script = ExtResource("hotspot_script")
 hotspot_id = "calamaio"
 hit_size = Vector2(12, 12)
 examine_response = "ep01.cabin.feather.empty"
-interaction_response = "ep01.cabin.feather.empty"
 
 [node name="Visual" type="Sprite2D" parent="calamaio"]
 texture = ExtResource("feather_empty")

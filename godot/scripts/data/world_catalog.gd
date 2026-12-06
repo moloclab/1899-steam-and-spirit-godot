@@ -1,5 +1,5 @@
 extends RefCounted
-## Le definizioni appartengono alle scene degli episodi, senza file dati paralleli.
+## Indicizza stanze ed episodi e legge le definizioni dalle rispettive scene.
 const Definition = preload("res://scripts/data/episode_definition.gd")
 const Definitions = preload("res://scripts/data/scene_definitions.gd")
 const DEFAULT_EPISODE := "ep01"
@@ -7,7 +7,23 @@ const COMMON_DICTIONARY := "res://assets/dictionaries/common/dictionary.json"
 const EPISODES := {
 	"ep01": "res://scenes/episodes/ep01/ep01.tscn"
 }
+const ROOM_SCENES := {
+	"ep01_cabin": "res://scenes/rooms/ep01_cabin.tscn",
+	"ep01_corridor": "res://scenes/rooms/ep01_corridor.tscn"
+}
 static var _episodes: Dictionary = {}
+
+static var _rooms: Dictionary = {}
+static var ROOMS: Dictionary:
+	get:
+		if _rooms.is_empty():
+			for id in ROOM_SCENES:
+				_rooms[id] = Definitions.property(ROOM_SCENES[id], "definition")
+		return _rooms
+
+## Restituisce null per un ID sconosciuto, prima di tentare caricamenti o transizioni.
+static func get_room(room_id: String):
+	return ROOMS.get(room_id)
 
 static func get_episode(episode_id: String) -> Definition:
 	if not EPISODES.has(episode_id):

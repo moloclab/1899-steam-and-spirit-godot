@@ -1,4 +1,4 @@
-extends "res://scripts/hotspot.gd"
+extends "res://scripts/hotspots/hotspot.gd"
 ## Comportamento condiviso: l'ID rimanda all'inventario della stanza di origine.
 @export var item_id := ""
 ## Chiave della battuta mostrata soltanto quando la raccolta viene registrata con successo.

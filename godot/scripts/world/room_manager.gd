@@ -1,6 +1,6 @@
 extends RefCounted
 ## Carica una stanza alla volta e applica camera e configurazione senza regole specifiche della cabina.
-const Catalog = preload("res://scripts/data/room_catalog.gd")
+const WorldCatalog = preload("res://scripts/data/world_catalog.gd")
 const Room = preload("res://scripts/world/room.gd")
 const Character = preload("res://scripts/world/character.gd")
 const PLAYER = preload("res://scenes/characters/churchill.tscn")
@@ -10,7 +10,7 @@ var _paused_speeds: Dictionary = {}
 
 ## Il caricamento resta sincrono. La vecchia scena viene sostituita solo dopo aver preparato la nuova.
 func load_room(state, host: Control) -> bool:
-	var definition = Catalog.get_room(state.room)
+	var definition = WorldCatalog.get_room(state.room)
 	if definition == null:
 		return false
 	var scene: PackedScene = load(definition.scene_path)

@@ -84,13 +84,13 @@ disabilitati fino alla fine della sequenza, per evitare salvataggi a metà di un
 | `scripts/world/character.gd` | Movimento e animazioni riutilizzabili per Churchill e altri personaggi |
 | `scripts/actions/interaction_controller.gd` | Richiesta di avvicinamento e rivalutazione del bersaglio all'arrivo |
 | `scripts/actions/sequence_runner.gd` | Esecuzione ordinata dei passi e attese di conferma/completamento |
-| `scripts/hotspot.gd`, `scripts/hotspots/` | Interfaccia comune e comportamenti condivisi: raccolta, uscita e interazione con personaggi |
+| `scripts/hotspots/` | Interfaccia comune e comportamenti condivisi: raccolta, uscita e interazione con personaggi |
 | `scenes/rooms/epNN_<stanza>.tscn` | Fondale, oggetti, animazioni, interazioni base e definizioni inventario incorporate |
 | `scenes/rooms/epNN_<stanza>.gd` | Azioni narrative, conversazioni e aggiornamenti visivi della stanza |
 | `scenes/episodes/epNN/` | Scena e script dell'episodio, con configurazione incorporata |
 | `scripts/data/` | Tipi di risorsa, cataloghi e schema dei progressi |
 | `assets/dictionaries/common/`, `assets/dictionaries/epNN/` | Vocabolario comune (UI inclusa) e testi IT/EN degli episodi |
-| `scripts/data/episode_catalog.gd` | Registro degli episodi disponibili |
+| `scripts/data/world_catalog.gd` | Registro delle stanze e degli episodi disponibili |
 | `scenes/characters/churchill.tscn` | Personaggio giocante riutilizzabile con animazioni già configurate |
 
 I componenti ricevono stato e dipendenze esplicitamente, senza singleton.
@@ -105,7 +105,7 @@ Ogni episodio ha una cartella `scenes/episodes/epNN/`, con scena `epNN.tscn` e s
 `epNN.gd`, come le stanze. Apri la scena, seleziona la radice ed espandi `definition`
 nell'Inspector: la risorsa incorporata, basata su `scripts/data/episode_definition.gd`,
 contiene ID, stanza e ingresso iniziali, sottofondo, chiavi dell'introduzione e percorso
-dei dialoghi. Registra il percorso della scena in `EpisodeCatalog.EPISODES`.
+dei dialoghi. Registra il percorso della scena in `WorldCatalog.EPISODES`.
 Il catalogo legge la definizione senza istanziare la scena dell'episodio; le stanze
 restano indipendenti e vengono istanziate una alla volta dal gestore delle stanze.
 La proprietà `starting_episode` di `main.tscn` sceglie l'episodio per avvio e nuova partita.
@@ -151,7 +151,7 @@ Churchill conserva la propria scena riutilizzabile.
 
 La radice contiene `definition` e `inventory_definitions`. L'elenco delle definizioni
 inventario include anche oggetti ottenuti da enigmi o combinazioni, come chiave e
-penna magnetica. Il catalogo lo legge dalle scene registrate in `RoomCatalog.SCENES`
+penna magnetica. Il catalogo lo legge dalle scene registrate in `WorldCatalog.ROOM_SCENES`
 senza istanziarle. Serializza l'elenco anche quando è vuoto.
 Il raccoglibile usa `item_id` per riferirsi alla definizione.
 
@@ -168,7 +168,7 @@ Per aggiungere una stanza:
 1. Crea scena e script omonimi; lo script estende `scripts/world/room.gd`.
 2. Configura la risorsa incorporata `definition`: ID, episodio, percorso, larghezza,
    margine percorribile, quota dei piedi, scala e ingressi nominati.
-3. Registra il percorso della scena in `RoomCatalog.SCENES`.
+3. Registra il percorso della scena in `WorldCatalog.ROOM_SCENES`.
 4. Aggiungi i nodi degli oggetti con ID univoci, area e risposte nell'Inspector.
    Churchill si avvicina al bordo dell'area dal proprio lato. Le azioni specifiche possono poi raggiungere il centro con una riga `row([walkTo("player", "sink", true)])`: il Bourbon sul lavandino usa questo movimento prima della posa di spalle e delle battute, senza clic intermedi.
 5. Inserisci le definizioni inventario nell'elenco della radice e le eventuali

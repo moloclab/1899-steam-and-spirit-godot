@@ -4,7 +4,7 @@ const Main = preload("res://scenes/main.tscn")
 const State = preload("res://scripts/game_state.gd")
 const Saves = preload("res://scripts/save_store.gd")
 const Items = preload("res://scripts/data/item_catalog.gd")
-const Episodes = preload("res://scripts/data/episode_catalog.gd")
+const WorldCatalog = preload("res://scripts/data/world_catalog.gd")
 const Definitions = preload("res://scripts/data/scene_definitions.gd")
 const TEST_SAVE := "user://room_flow_test.json"
 var game: Control
@@ -72,7 +72,7 @@ func test_introduction() -> void:
 
 ## Le ricette dell'episodio funzionano senza nodi di stanza e mantengono i controlli sul possesso.
 func _test_combinations() -> void:
-	var episode = Episodes.get_episode("ep01")
+	var episode = WorldCatalog.get_episode("ep01")
 	var recipes: Array = Definitions.property(episode.combo_scene_path, "combination_definitions")
 	check(recipes.size() == 1 and recipes[0] == Items.RECIPES[0], "Il catalogo condivide la ricetta della scena combo dell'episodio")
 	for room_id in ["ep01_cabin", "ep01_corridor"]:

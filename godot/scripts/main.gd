@@ -10,7 +10,7 @@ const Interactions = preload("res://scripts/actions/interaction_controller.gd")
 const Sequences = preload("res://scripts/actions/sequence_runner.gd")
 const Row = preload("res://scripts/actions/action_row.gd")
 const Saves = preload("res://scripts/save_store.gd")
-const Episodes = preload("res://scripts/data/episode_catalog.gd")
+const WorldCatalog = preload("res://scripts/data/world_catalog.gd")
 const CURSOR_NORMAL = preload("res://assets/graphics/ui/cursors/cursor_normal_x2.png")
 const CURSOR_MAGNIFIER = preload("res://assets/graphics/ui/cursors/cursor_magnifier_x2.png")
 ## La schermata iniziale può consegnare uno stato già validato prima di _ready().
@@ -21,7 +21,7 @@ var interactions = Interactions.new()
 var sequences = Sequences.new()
 var ui: UI
 var music := AudioStreamPlayer.new()
-@export var starting_episode := Episodes.DEFAULT_EPISODE
+@export var starting_episode := WorldCatalog.DEFAULT_EPISODE
 var _active_episode := ""
 ## Selezioni temporanee: non appartengono al salvataggio e vengono scartate al cambio partita.
 var selected_item := ""
@@ -98,7 +98,7 @@ func _new_game() -> void:
 
 ## Introduzione e musica provengono dalla definizione dell'episodio corrente.
 func _show_intro() -> void:
-	var episode = Episodes.get_episode(state.episode_id)
+	var episode = WorldCatalog.get_episode(state.episode_id)
 	if episode == null:
 		return
 	# La stanza raggruppa battute e pose nelle righe della propria introduzione.
@@ -110,7 +110,7 @@ func _show_intro() -> void:
 func _sync_episode() -> void:
 	if _active_episode == state.episode_id:
 		return
-	var episode = Episodes.get_episode(state.episode_id)
+	var episode = WorldCatalog.get_episode(state.episode_id)
 	if episode == null or not texts.load_episode(state.episode_id):
 		return
 	music.stop()
@@ -277,10 +277,6 @@ func _world_input(event: InputEvent) -> void:
 			selected_item = ""
 			interactions.cancel(rooms)
 			rooms.actor.target_x = rooms.current_room.definition.clamp_x(rooms.current_room.to_local(point).x)
-
-## Trova l'hotspot sotto il puntatore attuale, usato per l'evidenziazione durante il movimento del mouse.
-func _at_mouse() -> Node2D:
-	return _at_point(get_global_mouse_position())
 
 ## Cerca un oggetto cliccabile a partire da un punto in coordinate globali del canvas.
 ## In caso di sovrapposizione viene provato prima l'ultimo hotspot nell'ordine dei figli.
