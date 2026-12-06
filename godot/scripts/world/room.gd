@@ -42,8 +42,8 @@ func changeRoom(room_id: String, entry_id: String = "default") -> Step:
 	return Step.changeRoom(room_id, entry_id)
 
 ## Cambia un progresso soltanto quando viene eseguita la riga, usando lo schema dello stato.
-func changeStatus(scope: String, key: String, value: Variant) -> Step:
-	return Step.changeStatus(scope, key, value)
+func changeStatus(scope: String, object_id: String, object_status: String) -> Step:
+	return Step.changeStatus(scope, object_id, object_status)
 
 ## Le battute iniziali usano lo stesso motore delle interazioni; la stanza può aggiungere pose.
 func introduction(keys: Array[String]) -> Array[Row]:

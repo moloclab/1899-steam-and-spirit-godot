@@ -187,7 +187,9 @@ nel ramo dell'oggetto. Battute, pose ed effetti si leggono insieme nella sequenz
 Tutte le stanze ereditano i comandi `row(azioni, confirm, condition)`,
 `say(subject, chiave)`, `spriteTo(subject, animazione, wait = false)`,
 `walkTo(subject, hotspot, center = false)`, `leaveObj(oggetto)`,
-`addObj(oggetto)`, `changeStatus(ambito, chiave, valore)` ed `effect(callback)`.
+`addObj(oggetto)`, `changeStatus(ambito, id_oggetto, stato)` ed `effect(callback)`.
+Per esempio, `changeStatus("ep01_cabin", "como", "opened")` apre il comodino.
+Gli stati nominati sono dichiarati in `scripts/data/progress_schema.gd`.
 Costruiscono risorse, senza eseguire subito azioni né modificare la partita:
 
 ```gdscript

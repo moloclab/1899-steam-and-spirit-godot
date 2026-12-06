@@ -1,6 +1,7 @@
 extends Resource
 class_name ActionStep
 ## Un passo di sequenza esplicito, configurabile nell'Inspector e privo di codice testuale da eseguire.
+const Progress = preload("res://scripts/data/progress_schema.gd")
 enum Kind { SAY = 0, WALK = 1, ANIMATE = 2, WAIT = 3, CHANGE_ROOM = 5, HIDE = 6, LEAVE = 7, ADD = 8, CHANGE_STATUS = 9 }
 @export var kind: Kind = Kind.SAY
 ## Soggetto: character_id di un personaggio oppure hotspot_id di un oggetto.
@@ -71,11 +72,15 @@ static func changeRoom(room_id: String, entry_id: String = "default") -> ActionS
 	step.destination_entry = entry_id
 	return step
 
-## Accoda un cambio di progresso senza modificare subito la partita.
-static func changeStatus(scope: String, key: String, value: Variant) -> ActionStep:
+## Accoda lo stato di un oggetto senza modificare subito la partita.
+static func changeStatus(scope: String, object_id: String, object_status: String) -> ActionStep:
+	var progress := Progress.resolve_object_status(scope, object_id, object_status)
+	if progress.is_empty():
+		push_error("Stato oggetto sconosciuto: %s.%s → %s" % [scope, object_id, object_status])
+		return null
 	var step := ActionStep.new()
 	step.kind = Kind.CHANGE_STATUS
 	step.progress_scope = scope
-	step.progress_key = key
-	step.progress_value = value
+	step.progress_key = progress.key
+	step.progress_value = progress.value
 	return step

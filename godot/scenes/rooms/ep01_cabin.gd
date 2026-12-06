@@ -55,7 +55,7 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 						say("player", "ep01.cabin.sink.surprise")
 					]),
 					row([
-						changeStatus("ep01_cabin", "sink_stage", 1),
+						changeStatus("ep01_cabin", "sink", "key_revealed"),
 						say("player", "ep01.cabin.sink.key_found")
 					], false)
 				]
@@ -68,7 +68,7 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 					row([
 						spriteTo("player", "back"),
 						addObj("ep01_cabin_key"),
-						changeStatus("ep01_cabin", "sink_stage", 2),
+						changeStatus("ep01_cabin", "sink", "key_retrieved"),
 						say("player", "ep01.cabin.sink.key_pickup")
 					], false)
 				]
@@ -96,7 +96,7 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 			if inventory_item_id_selected == "ep01_cabin_key" and state.has_item(inventory_item_id_selected) and state.get_progress("ep01_cabin", "sink_stage") == 2:
 				# La chiave resta disponibile finche non e stato aperto anche il comodino.
 				var unlock_actions: Array[Step] = [
-					changeStatus("ep01_cabin", "door_unlocked", true),
+					changeStatus("ep01_cabin", "door", "unlocked"),
 					spriteTo("player", "back"),
 					say("player", "ep01.cabin.door.exit")
 				]
@@ -147,7 +147,7 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 			# La stessa chiave apre il comodino e viene consumata solo se la porta e gia sbloccata.
 			if inventory_item_id_selected == "ep01_cabin_key" and state.has_item(inventory_item_id_selected):
 				var open_actions: Array[Step] = [
-					changeStatus("ep01_cabin", "nightstand_opened", true),
+					changeStatus("ep01_cabin", "como", "opened"),
 					spriteTo("player", "down"),
 					say("player", "ep01.cabin.nightstand.opened")
 				]

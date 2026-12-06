@@ -90,11 +90,11 @@ func _run() -> void:
 	var updates := {"count": 0}
 	# Conta le sincronizzazioni prodotte da modifiche esplicite dello stato.
 	game.sequences.state_changed.connect(func(): updates.count += 1)
-	var status_step := Step.changeStatus("ep01_cabin", "door_unlocked", false)
+	var status_step := Step.changeStatus("ep01_cabin", "door", "locked")
 	var hide := Step.new()
 	hide.kind = Step.Kind.HIDE
 	hide.subject_id = "interphone"
-	start([Row.of([first]), Row.of([hide, status_step, Step.changeStatus("ep01_cabin", "sink_stage", 1)]), Row.of([status_step])])
+	start([Row.of([first]), Row.of([hide, status_step, Step.changeStatus("ep01_cabin", "sink", "key_revealed")]), Row.of([status_step])])
 	click()
 	check(game.rooms.find_hotspot("interphone") == null and updates.count == 1, "Un clic nasconde il soggetto e aggiorna due progressi con una sincronizzazione")
 	click()
@@ -161,7 +161,7 @@ func _run() -> void:
 		check(game.state.get_progress("ep01_cabin", "sink_stage") == 2 and not game.state.get_progress("ep01_cabin", "door_unlocked"),
 			"La sincronizzazione osserva entrambi i progressi aggiornati nella stessa riga")
 	game.sequences.state_changed.connect(observer)
-	start([Row.of([status_step, Step.changeStatus("ep01_cabin", "sink_stage", 2)])])
+	start([Row.of([status_step, Step.changeStatus("ep01_cabin", "sink", "key_retrieved")])])
 	check(observed == [9], "La scena osserva tutti gli effetti della riga insieme, con una sola sincronizzazione")
 	game.sequences.state_changed.disconnect(observer)
 	var reusable: Array[Row] = [Row.of([wait(0.25), wait(0.25)]), Row.of([status_step])]
@@ -190,7 +190,7 @@ func _run() -> void:
 		return gate.allowed
 	# Anche le righe condizionate usano un cambio di progresso esplicito.
 	game.sequences.state_changed.connect(func(): gate.updates += 1)
-	var guarded_status := Step.changeStatus("ep01_cabin", "door_unlocked", true)
+	var guarded_status := Step.changeStatus("ep01_cabin", "door", "unlocked")
 	var guarded := Row.of([guarded_status, first], requirement)
 	var guarded_rows: Array[Row] = [Row.of([first], requirement), guarded, Row.of([guarded_status])]
 	check(gate.checks == 0 and gate.updates == 0, "Costruire righe condizionate non esegue requisiti né effetti")

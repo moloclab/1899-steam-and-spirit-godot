@@ -10,6 +10,23 @@ const SCOPES := {
 	}
 }
 
+## Traduce gli stati usati nelle sequenze nelle chiavi e nei valori dei salvataggi.
+const OBJECT_STATUSES := {
+	"ep01_cabin": {
+		"sink": {"key": "sink_stage", "values": {"key_hidden": 0, "key_revealed": 1, "key_retrieved": 2}},
+		"door": {"key": "door_unlocked", "values": {"locked": false, "unlocked": true}},
+		"como": {"key": "nightstand_opened", "values": {"closed": false, "opened": true}}
+	}
+}
+
+## Un oggetto o uno stato sconosciuto non produce un cambio di progresso.
+static func resolve_object_status(scope: String, object_id: String, object_status: String) -> Dictionary:
+	var objects: Dictionary = OBJECT_STATUSES.get(scope, {})
+	var rule: Dictionary = objects.get(object_id, {})
+	if rule.is_empty() or not rule.values.has(object_status):
+		return {}
+	return {"key": rule.key, "value": rule.values[object_status]}
+
 ## Crea dizionari indipendenti per ogni partita, senza modificare lo schema condiviso.
 static func defaults() -> Dictionary:
 	var result := {}

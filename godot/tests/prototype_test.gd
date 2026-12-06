@@ -410,7 +410,7 @@ func _test_sequence_steps() -> void:
 	animation.wait_for_completion = false
 	# Conta i cambi di stato per verificare ordine e cancellazione delle azioni esplicite.
 	runner.state_changed.connect(func(): updates.count += 1)
-	var status_step := Step.changeStatus("ep01_cabin", "door_unlocked", true)
+	var status_step := Step.changeStatus("ep01_cabin", "door", "unlocked")
 	var steps: Array[Row] = [Row.of([wait]), Row.of([walk]), Row.of([animation]), Row.of([status_step])]
 	runner.start(steps, game.state, game.rooms)
 	runner.advance_dialogue()
