@@ -5,7 +5,7 @@ const Items = preload("res://scripts/data/item_catalog.gd")
 const WorldCatalog = preload("res://scripts/data/world_catalog.gd")
 const Progress = preload("res://scripts/data/progress_schema.gd")
 const SAVE_PATH := "user://game_save.json"
-const VERSION := 3
+const VERSION := 4
 
 ## Salva esclusivamente dati persistenti; le sequenze in corso appartengono al runtime.
 static func snapshot(state: State) -> Dictionary:

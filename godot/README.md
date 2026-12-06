@@ -78,7 +78,7 @@ disabilitati fino alla fine della sequenza, per evitare salvataggi a metà di un
 | `scripts/main.gd` | Collega i componenti, inoltra input e conserva la selezione temporanea |
 | `scripts/game_ui.gd` | Controlli, inventario scorrevole, speaker, dialoghi e menu; emette segnali |
 | `scripts/game_state.gd` | Inventario, raccolte definitive e progressi per ambito; nessun accesso al disco |
-| `scripts/save_store.gd` | Salvataggi versione 3, con episodio, ID univoci e validazione |
+| `scripts/save_store.gd` | Salvataggi versione 4, con episodio, ID univoci e validazione |
 | `scripts/world/room_manager.gd` | Sostituzione delle stanze, personaggi, centratura/scorrimento e pausa delle animazioni |
 | `scripts/world/room.gd` | Cache degli hotspot, inoltro delle azioni e sincronizzazione dello stato |
 | `scripts/world/character.gd` | Movimento e animazioni riutilizzabili per Churchill e altri personaggi |
@@ -174,7 +174,8 @@ Per aggiungere una stanza:
 5. Inserisci le definizioni inventario nell'elenco della radice e le eventuali
    ricette nella scena combo dell'episodio.
 6. Dichiara i progressi in `ProgressSchema.SCOPES` e usa
-   `get_progress(ambito, chiave)` / `set_progress(ambito, chiave, valore)`.
+   `get_progress(ambito, id_oggetto)` restituisce lo stato nominato, per esempio `"opened"`.
+   `set_progress(ambito, id_oggetto, stato)` aggiorna il progresso.
 
 Lo script della stanza riceve `examine(state, hotspot_id)` per la lente e
 `interact(state, hotspot_id, item_id)` per mano, bocca e porta, dopo l'avvicinamento.
@@ -288,9 +289,11 @@ Il percorso è `user://game_save.json`, normalmente sotto
 `%APPDATA%\Godot\app_userdata\1899 — Steam & Spirit\` su Windows.
 Il gioco non carica automaticamente. Ricomincia azzera la partita corrente e conserva il file.
 
-Il formato versione 3 contiene episodio, inventario, raccolte, progressi per ambito, stanza e posizione.
-I precedenti formati 1 e 2 non sono supportati: avvia una nuova partita.
-Prima di applicare i dati vengono controllati ID, tipi, duplicati, ambiti e intervalli.
+Il formato versione 4 contiene episodio, inventario, raccolte, progressi, stanza e posizione.
+I progressi salvano lo stato nominato di ciascun oggetto per ambito, per esempio
+`"progress": {"ep01_cabin": {"sink": "key_revealed", "door": "locked", "como": "closed"}}`.
+Per i file delle versioni precedenti serve una nuova partita.
+Prima di applicare i dati vengono controllati ID, tipi, duplicati, ambiti e stati ammessi.
 I progressi assenti ricevono i valori iniziali, permettendo l'aggiunta di nuovi enigmi.
 Il servizio scrive un temporaneo e sostituisce il file solo dopo la scrittura riuscita.
 

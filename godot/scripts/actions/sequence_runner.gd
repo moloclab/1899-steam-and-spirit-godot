@@ -168,8 +168,8 @@ func _next() -> void:
 					_state.add_item(step.item_id)
 					changed = true
 				Step.Kind.CHANGE_STATUS:
-					_state.set_progress(step.progress_scope, step.progress_key, step.progress_value)
-					changed = true
+					if _state.set_progress(step.progress_scope, step.progress_object_id, step.progress_object_status):
+						changed = true
 				Step.Kind.CHANGE_ROOM:
 					if not _state.enter_room(step.destination_room, step.destination_entry):
 						cancel()

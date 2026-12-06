@@ -1,53 +1,30 @@
 extends RefCounted
-## Ogni enigma dichiara qui valori iniziali e tipi accettati nei salvataggi.
-## Le chiavi stabili appartengono a un ambito, evitando una lista di variabili globali per tutto EP01.
+## Elenca gli stati ammessi per ogni oggetto della stanza. Il primo è quello iniziale.
 const SCOPES := {
 	"ep01_cabin": {
-		"sink_stage": {"default": 0, "min": 0, "max": 2},
-		"door_unlocked": {"default": false},
-		# Il comodino usa la stessa chiave, ma conserva uno stato di apertura indipendente.
-		"nightstand_opened": {"default": false}
+		"sink": ["key_hidden", "key_revealed", "key_retrieved"],
+		"door": ["locked", "unlocked"],
+		"como": ["closed", "opened"]
 	}
 }
 
-## Traduce gli stati usati nelle sequenze nelle chiavi e nei valori dei salvataggi.
-const OBJECT_STATUSES := {
-	"ep01_cabin": {
-		"sink": {"key": "sink_stage", "values": {"key_hidden": 0, "key_revealed": 1, "key_retrieved": 2}},
-		"door": {"key": "door_unlocked", "values": {"locked": false, "unlocked": true}},
-		"como": {"key": "nightstand_opened", "values": {"closed": false, "opened": true}}
-	}
-}
-
-## Un oggetto o uno stato sconosciuto non produce un cambio di progresso.
-static func resolve_object_status(scope: String, object_id: String, object_status: String) -> Dictionary:
-	var objects: Dictionary = OBJECT_STATUSES.get(scope, {})
-	var rule: Dictionary = objects.get(object_id, {})
-	if rule.is_empty() or not rule.values.has(object_status):
-		return {}
-	return {"key": rule.key, "value": rule.values[object_status]}
-
-## Crea dizionari indipendenti per ogni partita, senza modificare lo schema condiviso.
+## Crea dizionari indipendenti per ogni partita.
 static func defaults() -> Dictionary:
 	var result := {}
 	for scope in SCOPES:
 		result[scope] = {}
-		for key in SCOPES[scope]:
-			result[scope][key] = SCOPES[scope][key].default
+		for object_id in SCOPES[scope]:
+			result[scope][object_id] = SCOPES[scope][object_id][0]
 	return result
 
-## JSON rappresenta i numeri come float: accettiamo interi matematici nel relativo intervallo.
-static func accepts(scope: String, key: String, value: Variant) -> bool:
-	if not SCOPES.has(scope) or not SCOPES[scope].has(key):
+## Gioco e salvataggi accettano solo gli stati nominati per l'oggetto.
+static func accepts(scope: String, object_id: String, object_status: Variant) -> bool:
+	if not object_status is String:
 		return false
-	var rule: Dictionary = SCOPES[scope][key]
-	if rule.default is bool:
-		return value is bool
-	return (value is int or value is float) and is_finite(float(value)) \
-		and value == floor(value) and value >= rule.min and value <= rule.max
+	var objects: Dictionary = SCOPES.get(scope, {})
+	return object_status in objects.get(object_id, [])
 
-## Valida anche chiavi sconosciute; gli ambiti assenti ricevono invece i valori iniziali.
-## Questo consente di aggiungere enigmi senza invalidare i salvataggi della stessa versione.
+## Scarta progressi non validi e assegna lo stato iniziale agli oggetti assenti.
 static func normalize(data: Variant) -> Dictionary:
 	if not data is Dictionary:
 		return {}
@@ -55,8 +32,10 @@ static func normalize(data: Variant) -> Dictionary:
 	for scope in data:
 		if not scope is String or not SCOPES.has(scope) or not data[scope] is Dictionary:
 			return {}
-		for key in data[scope]:
-			if not key is String or not accepts(scope, key, data[scope][key]):
+		var saved_objects: Dictionary = data[scope]
+		for object_id in saved_objects:
+			var object_status: Variant = saved_objects[object_id]
+			if not object_id is String or not accepts(scope, object_id, object_status):
 				return {}
-			result[scope][key] = data[scope][key] if data[scope][key] is bool else int(data[scope][key])
+			result[scope][object_id] = object_status
 	return result

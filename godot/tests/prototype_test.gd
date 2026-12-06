@@ -222,11 +222,15 @@ func _test_saves() -> void:
 		"L'aggiunta dei raccoglibili registra anche la raccolta persistente")
 	check(state.combine("ep01_cabin_magnet", "ep01_cabin_feather") == "ep01.inventory.magnet_feather.combine", "Ricetta simmetrica")
 	check(not state.add_item("ep01_cabin_magnet"), "Un componente consumato non è raccoglibile due volte")
-	state.set_progress("ep01_cabin", "sink_stage", 1)
-	check(Saves.save_game(state, TEST_SAVE) == OK, "Scrittura versione 3")
+	state.set_progress("ep01_cabin", "sink", "key_revealed")
+	check(Saves.save_game(state, TEST_SAVE) == OK, "Scrittura versione 4")
 	check(Saves.save_game(state, TEST_SAVE) == OK, "Sovrascrittura del salvataggio esistente")
+	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TEST_SAVE))
+	check(saved.version == 4 and saved.progress.ep01_cabin == {
+		"sink": "key_revealed", "door": "locked", "como": "closed"
+	}, "Il JSON salva gli stati nominati per oggetto e ambito")
 	var restored := State.new()
-	check(Saves.load_game(restored, TEST_SAVE) == OK, "Caricamento versione 3")
+	check(Saves.load_game(restored, TEST_SAVE) == OK, "Caricamento versione 4")
 	check(Saves.snapshot(restored) == Saves.snapshot(state), "Ripresa completa dello stato")
 	var valid := Saves.snapshot(restored)
 	var bad_files: Array[Dictionary] = []
@@ -234,7 +238,7 @@ func _test_saves() -> void:
 		var invalid := valid.duplicate(true)
 		invalid[field] = null
 		bad_files.append(invalid)
-	for old_version in [1, 2]:
+	for old_version in [1, 2, 3]:
 		var legacy := valid.duplicate(true)
 		legacy.version = old_version
 		bad_files.append(legacy)
@@ -247,12 +251,13 @@ func _test_saves() -> void:
 	var duplicate := valid.duplicate(true)
 	duplicate.inventory = ["ep01_cabin_key", "ep01_cabin_key"]
 	bad_files.append(duplicate)
-	var invalid_stage := valid.duplicate(true)
-	invalid_stage.progress.ep01_cabin.sink_stage = 1.5
-	bad_files.append(invalid_stage)
-	var unknown_flag := valid.duplicate(true)
-	unknown_flag.progress.ep01_cabin.unknown = true
-	bad_files.append(unknown_flag)
+	for invalid_status in [1, "opened"]:
+		var invalid := valid.duplicate(true)
+		invalid.progress.ep01_cabin.sink = invalid_status
+		bad_files.append(invalid)
+	var unknown_object := valid.duplicate(true)
+	unknown_object.progress.ep01_cabin.unknown = "opened"
+	bad_files.append(unknown_object)
 	for invalid in bad_files:
 		_write_json(invalid)
 		check(Saves.load_game(restored, TEST_SAVE) == ERR_FILE_CORRUPT, "Rifiuto di un campo non valido")
@@ -264,7 +269,7 @@ func _test_saves() -> void:
 	var defaults := valid.duplicate(true)
 	defaults.progress = {}
 	_write_json(defaults)
-	check(Saves.load_game(restored, TEST_SAVE) == OK and restored.get_progress("ep01_cabin", "sink_stage") == 0, "Valori iniziali per progressi assenti")
+	check(Saves.load_game(restored, TEST_SAVE) == OK and restored.get_progress("ep01_cabin", "sink") == "key_hidden", "Valori iniziali per progressi assenti")
 	var outside_room := valid.duplicate(true)
 	outside_room.room = "ep01_corridor"
 	outside_room.player_x = 9999
@@ -300,19 +305,19 @@ func _test_cabin() -> void:
 	_step()
 	await process_frame
 	await _finish_narrative()
-	check(game.state.get_progress("ep01_cabin", "sink_stage") == 1 and not game.state.has_item("ep01_cabin_bottle"), "Bourbon consumato e chiave nello scarico")
+	check(game.state.get_progress("ep01_cabin", "sink") == "key_revealed" and not game.state.has_item("ep01_cabin_bottle"), "Bourbon consumato e chiave nello scarico")
 	check(Saves.save_game(game.state, TEST_SAVE) == OK, "Salvataggio a metà enigma")
 	await _select_inventory("ep01_cabin_magnet_feather")
 	await _click(_hotspot_point("sink"))
 	_step()
 	await process_frame
-	check(game.state.has_item("ep01_cabin_key") and game.state.get_progress("ep01_cabin", "sink_stage") == 2, "Recupero della chiave")
+	check(game.state.has_item("ep01_cabin_key") and game.state.get_progress("ep01_cabin", "sink") == "key_retrieved", "Recupero della chiave")
 	await _select_inventory("ep01_cabin_key")
 	await _click(_hotspot_point("door"))
 	_step()
 	await process_frame
 	await _finish_narrative()
-	check(game.state.room == "ep01_corridor" and game.state.get_progress("ep01_cabin", "door_unlocked"), "Apertura della porta e uscita")
+	check(game.state.room == "ep01_corridor" and game.state.get_progress("ep01_cabin", "door") == "unlocked", "Apertura della porta e uscita")
 	check(game.state.has_item("ep01_cabin_key") and game.state.player_x == 94, "Chiave conservata per il comodino e ingresso nominato")
 	await _interact("return")
 	check(game.state.room == "ep01_cabin" and game.state.player_x == 435, "Ritorno alla cabina")
@@ -320,7 +325,7 @@ func _test_cabin() -> void:
 	check(Saves.load_game(game.state, TEST_SAVE) == OK, "Ripresa del salvataggio intermedio")
 	game._load_room()
 	await process_frame
-	check(game.state.get_progress("ep01_cabin", "sink_stage") == 1 and not game.state.has_item("ep01_cabin_key"), "Enigma ripristinato allo stadio salvato")
+	check(game.state.get_progress("ep01_cabin", "sink") == "key_revealed" and not game.state.has_item("ep01_cabin_key"), "Enigma ripristinato allo stadio salvato")
 	check(not game.rooms.current_room.get_node("feather").visible
 		and game.rooms.current_room.get_node("calamaio").visible,
 		"Il calamaio senza penna resta visibile dopo combinazione e caricamento")

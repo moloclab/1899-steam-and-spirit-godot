@@ -27,8 +27,8 @@ func examine(state: State, hotspot_id: String) -> Array[Row]:
 	if hotspot_id == "map" and "ep01_cabin_magnet" in state.collected:
 		return [row([say("player", "ep01.cabin.map.examine_without_magnet")], false)]
 
-	# Allo stadio 1 la chiave è visibile nello scarico, ma non ancora raggiungibile.
-	if hotspot_id == "sink" and state.get_progress("ep01_cabin", "sink_stage") == 1:
+	# In key_revealed la chiave è visibile nello scarico, ma non ancora raggiungibile.
+	if hotspot_id == "sink" and state.get_progress("ep01_cabin", "sink") == "key_revealed":
 		return [row([say("player", "ep01.cabin.sink.key_unreachable")], false)]
 
 	# Azione standard
@@ -41,8 +41,8 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 		return []
 	match hotspot_id:
 		"sink":
-			# Il versamento richiede il Bourbon nell'inventario e il lavandino allo stadio iniziale.
-			if inventory_item_id_selected == "ep01_cabin_bottle" and state.has_item(inventory_item_id_selected) and state.get_progress("ep01_cabin", "sink_stage") == 0:
+			# Il versamento richiede il Bourbon nell'inventario e lo stato key_hidden.
+			if inventory_item_id_selected == "ep01_cabin_bottle" and state.has_item(inventory_item_id_selected) and state.get_progress("ep01_cabin", "sink") == "key_hidden":
 				# Raggiunge il centro del lavandino, parla, consuma il Bourbon e rivela la chiave nello scarico.
 				return [
 					row([walkTo("player", "sink", true)]),
@@ -58,7 +58,7 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 				]
 
 			# Il recupero richiede l'attrezzo completo nell'inventario e la chiave nello scarico.
-			if inventory_item_id_selected == "ep01_cabin_magnet_feather" and state.has_item(inventory_item_id_selected) and state.get_progress("ep01_cabin", "sink_stage") == 1:
+			if inventory_item_id_selected == "ep01_cabin_magnet_feather" and state.has_item(inventory_item_id_selected) and state.get_progress("ep01_cabin", "sink") == "key_revealed":
 				# Churchill recupera la chiave di spalle, al centro del lavandino.
 				return [
 					row([walkTo("player", "sink", true)]),
@@ -73,7 +73,7 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 			# A mani libere descrive la chiave nello scarico oppure usa la risposta della scena.
 			if inventory_item_id_selected.is_empty():
 				var response := hotspot.interaction_response
-				if state.get_progress("ep01_cabin", "sink_stage") == 1:
+				if state.get_progress("ep01_cabin", "sink") == "key_revealed":
 					response = "ep01.cabin.sink.key_unreachable"
 				return [
 					row([walkTo("player", "sink", true)]),
@@ -81,7 +81,7 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 				]
 
 			# La penna semplice non riesce a recuperare la chiave e non viene consumata.
-			if inventory_item_id_selected == "ep01_cabin_feather" and state.has_item(inventory_item_id_selected) and state.get_progress("ep01_cabin", "sink_stage") == 1:
+			if inventory_item_id_selected == "ep01_cabin_feather" and state.has_item(inventory_item_id_selected) and state.get_progress("ep01_cabin", "sink") == "key_revealed":
 				return [
 					row([walkTo("player", "sink", true)]),
 					row([spriteTo("player", "back"), say("player", "ep01.cabin.sink.feather_failed")]),
@@ -90,14 +90,14 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 			return [row([say("player", "common.cannot_use")], false)]
 		"door":
 			# Lo sblocco richiede la chiave nell'inventario e il recupero completato.
-			if inventory_item_id_selected == "ep01_cabin_key" and state.has_item(inventory_item_id_selected) and state.get_progress("ep01_cabin", "sink_stage") == 2:
+			if inventory_item_id_selected == "ep01_cabin_key" and state.has_item(inventory_item_id_selected) and state.get_progress("ep01_cabin", "sink") == "key_retrieved":
 				# La chiave resta disponibile finche non e stato aperto anche il comodino.
 				var unlock_actions: Array[Step] = [
 					changeStatus("ep01_cabin", "door", "unlocked"),
 					spriteTo("player", "back"),
 					say("player", "ep01.cabin.door.exit")
 				]
-				if state.get_progress("ep01_cabin", "nightstand_opened"):
+				if state.get_progress("ep01_cabin", "como") == "opened":
 					unlock_actions.append(leaveObj("ep01_cabin_key"))
 				# «Finalmente...» resta nella cabina; soltanto il clic seguente attraversa la porta.
 				return [
@@ -113,13 +113,13 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 				return [row([say("player", "common.cannot_use")], false)]
 
 			# Dopo lo sblocco il passaggio usa la destinazione configurata nell'hotspot.
-			if state.get_progress("ep01_cabin", "door_unlocked"):
+			if state.get_progress("ep01_cabin", "door") == "unlocked":
 				return super.interact(state, hotspot_id)
 
 			# Prima dello sblocco la risposta segue il progresso dell'enigma.
-			match state.get_progress("ep01_cabin", "sink_stage"):
-				1: return [row([say("player", "ep01.cabin.door.key_needed")], false)]
-				2: return [row([say("player", "ep01.cabin.door.ready_to_leave")], false)]
+			match state.get_progress("ep01_cabin", "sink"):
+				"key_revealed": return [row([say("player", "ep01.cabin.door.key_needed")], false)]
+				"key_retrieved": return [row([say("player", "ep01.cabin.door.ready_to_leave")], false)]
 
 			return [row([say("player", "ep01.cabin.door.locked")], false)]
 		"map":
@@ -149,7 +149,7 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 					spriteTo("player", "down"),
 					say("player", "ep01.cabin.nightstand.opened")
 				]
-				if state.get_progress("ep01_cabin", "door_unlocked"):
+				if state.get_progress("ep01_cabin", "door") == "unlocked":
 					open_actions.append(leaveObj("ep01_cabin_key"))
 				return [row([walkTo("player", hotspot_id, true)]), row(open_actions, false)]
 
@@ -190,7 +190,7 @@ func sync_from_state(state: State) -> void:
 	super.sync_from_state(state)
 	$mapMagnet/Visual.texture = map_collected_texture if "ep01_cabin_magnet" in state.collected else map_complete_texture
 	# Il progresso rende selezionabile una sola delle due varianti del comodino.
-	var nightstand_opened: bool = state.get_progress("ep01_cabin", "nightstand_opened")
+	var nightstand_opened: bool = state.get_progress("ep01_cabin", "como") == "opened"
 	$como.visible = not nightstand_opened
 	$como_opened.visible = nightstand_opened
 	# La penna segue la raccolta standard; il calamaio separato compare solo dopo il prelievo.

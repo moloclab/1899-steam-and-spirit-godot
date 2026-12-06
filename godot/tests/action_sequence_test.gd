@@ -158,7 +158,7 @@ func _run() -> void:
 	var observed: Array[int] = []
 	var observer := func():
 		observed.append(updates.count)
-		check(game.state.get_progress("ep01_cabin", "sink_stage") == 2 and not game.state.get_progress("ep01_cabin", "door_unlocked"),
+		check(game.state.get_progress("ep01_cabin", "sink") == "key_retrieved" and game.state.get_progress("ep01_cabin", "door") == "locked",
 			"La sincronizzazione osserva entrambi i progressi aggiornati nella stessa riga")
 	game.sequences.state_changed.connect(observer)
 	start([Row.of([status_step, Step.changeStatus("ep01_cabin", "sink", "key_retrieved")])])

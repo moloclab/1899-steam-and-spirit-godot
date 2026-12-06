@@ -20,10 +20,10 @@ enum Kind { SAY = 0, WALK = 1, ANIMATE = 2, WAIT = 3, CHANGE_ROOM = 5, HIDE = 6,
 @export var seconds := 0.0
 @export var destination_room := ""
 @export var destination_entry := "default"
-## CHANGE_STATUS: progresso costruito da script; il valore conserva il proprio tipo.
+## CHANGE_STATUS: identifica l'oggetto e lo stato nominato da applicare.
 var progress_scope := ""
-var progress_key := ""
-var progress_value: Variant
+var progress_object_id := ""
+var progress_object_status := ""
 
 ## Cammino bloccante del soggetto esplicito verso il bordo o il centro di un hotspot della stanza.
 static func walkTo(subject: String, hotspot_id: String, center: bool = false) -> ActionStep:
@@ -74,13 +74,12 @@ static func changeRoom(room_id: String, entry_id: String = "default") -> ActionS
 
 ## Accoda lo stato di un oggetto senza modificare subito la partita.
 static func changeStatus(scope: String, object_id: String, object_status: String) -> ActionStep:
-	var progress := Progress.resolve_object_status(scope, object_id, object_status)
-	if progress.is_empty():
+	if not Progress.accepts(scope, object_id, object_status):
 		push_error("Stato oggetto sconosciuto: %s.%s → %s" % [scope, object_id, object_status])
 		return null
 	var step := ActionStep.new()
 	step.kind = Kind.CHANGE_STATUS
 	step.progress_scope = scope
-	step.progress_key = progress.key
-	step.progress_value = progress.value
+	step.progress_object_id = object_id
+	step.progress_object_status = object_status
 	return step

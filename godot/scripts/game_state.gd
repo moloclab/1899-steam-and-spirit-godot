@@ -27,16 +27,17 @@ func _init(starting_episode: String = WorldCatalog.DEFAULT_EPISODE) -> void:
 		return
 	enter_room(episode.initial_room, episode.initial_entry)
 
-## L'accesso ai progressi è circoscritto all'enigma, con i valori iniziali dello schema.
-func get_progress(scope: String, key: String) -> Variant:
-	return progress[scope][key]
+## Legge lo stato nominato dell'oggetto. Un oggetto sconosciuto restituisce una stringa vuota.
+func get_progress(scope: String, object_id: String) -> String:
+	var objects: Dictionary = progress.get(scope, {})
+	return objects.get(object_id, "")
 
-## Le stesse regole di validazione vengono usate durante il gioco e il caricamento.
-func set_progress(scope: String, key: String, value: Variant) -> bool:
-	if not Progress.accepts(scope, key, value):
-		push_error("Progresso non valido: %s.%s" % [scope, key])
+## Registra lo stato nominato se è previsto per l'oggetto.
+func set_progress(scope: String, object_id: String, object_status: String) -> bool:
+	if not Progress.accepts(scope, object_id, object_status):
+		push_error("Stato oggetto non valido: %s.%s → %s" % [scope, object_id, object_status])
 		return false
-	progress[scope][key] = value
+	progress[scope][object_id] = object_status
 	return true
 
 ## Tutte le aggiunte passano dal catalogo: nessun ID sconosciuto entra nell'inventario.
