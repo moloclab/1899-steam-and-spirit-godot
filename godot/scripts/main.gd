@@ -24,7 +24,13 @@ var music := AudioStreamPlayer.new()
 @export var starting_episode := WorldCatalog.DEFAULT_EPISODE
 var _active_episode := ""
 ## Selezioni temporanee: non appartengono al salvataggio e vengono scartate al cambio partita.
-var selected_item := ""
+var selected_item := "":
+	set(value):
+		if selected_item == value:
+			return
+		selected_item = value
+		if is_instance_valid(ui):
+			ui.highlight_inventory(selected_item)
 var menu_hotspot: Hotspot
 var _menu_inventory_item := ""
 
@@ -139,7 +145,9 @@ func _refresh() -> void:
 	rooms.current_room.sync_from_state(state)
 	if not state.has_item(selected_item):
 		selected_item = ""
-	ui.refresh_inventory(state.inventory, selected_item, texts)
+	ui.refresh_inventory(state.inventory)
+	# I pulsanti ricreati devono ricevere anche una selezione rimasta identica.
+	ui.highlight_inventory(selected_item)
 	ui.lock_interactions(sequences.busy)
 
 ## Gli effetti possono chiedere una transizione modificando lo stato, senza conoscere il gestore scene.
@@ -181,11 +189,11 @@ func _say(value: String, speaker: String = "common.speaker.churchill") -> void:
 	ui.say(speaker, value)
 	# Una sequenza può emettere la battuta nello stesso frame dell'arrivo: aggiorna prima lo scorrimento.
 	rooms.position_world(ui.world_panel.size.x)
-	_position_speech()
+	_position_speech(speaker)
 
 ## Personaggi e oggetti espongono un punto sopra la propria sagoma nelle coordinate locali.
-func _position_speech() -> void:
-	var target := rooms.speech_target(ui._speaker_key)
+func _position_speech(speaker: String) -> void:
+	var target := rooms.speech_target(speaker)
 	var anchor := Vector2.ZERO
 	if target is Hotspot:
 		anchor.x = target.hit_size.x / 2.0
@@ -331,14 +339,13 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 
-## Il cursore mostra la lente sugli oggetti; la selezione resta visibile nell'inventario.
-func _update_highlight() -> void:
+## Il cursore mostra la lente quando il puntatore si trova sopra un hotspot.
+func _update_cursor_shape() -> void:
 	var hotspots := _hotspots()
 	var mouse_target: Node2D = null
 	if not ui.help_panel.visible and ui.world_panel.get_global_rect().has_point(get_global_mouse_position()):
 		mouse_target = _find_at_point(get_global_mouse_position(), hotspots)
 	ui.world_panel.mouse_default_cursor_shape = Control.CURSOR_CROSS if mouse_target != null else Control.CURSOR_ARROW
-	ui.highlight_inventory(selected_item, -1, false)
 
 ## Aggiorna il movimento libero oppure tutte le colonne della riga attiva, mai entrambi.
 func _process(delta: float) -> void:
@@ -358,7 +365,7 @@ func _process(delta: float) -> void:
 				_start_actions(actions)
 	state.player_x = rooms.actor.current_x
 	rooms.position_world(ui.world_panel.size.x)
-	_update_highlight()
+	_update_cursor_shape()
 
 ## I salvataggi manuali sono disponibili ai confini delle sequenze, quando lo stato è stabile.
 func _save() -> void:
@@ -368,7 +375,7 @@ func _save() -> void:
 	var error: Error = Saves.save_game(state)
 	_say(_text("common.game_saved") if error == OK else _text("common.save_failed") % error_string(error))
 
-## Il servizio valida e migra i dati prima di sostituire la partita corrente.
+## Il servizio valida il salvataggio prima di sostituire la partita corrente.
 func _load() -> void:
 	if sequences.busy:
 		return

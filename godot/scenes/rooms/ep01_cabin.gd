@@ -1,5 +1,6 @@
 extends "res://scripts/world/room.gd"
 ## Azioni e varianti della cabina; disposizione e risposte statiche sono nella scena.
+const Collectible = preload("res://scripts/hotspots/collectible.gd")
 ## Mappa con calamita ancora presente; la scena fornisce entrambe le varianti grafiche.
 @export var map_complete_texture: Texture2D
 ## Mappa dopo la raccolta: cambia la grafica, ma rimane disponibile lo stesso hotspot.
@@ -166,12 +167,12 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 					row([spriteTo("player", "back"), say("player", hotspot.interaction_response)], false)
 				]
 		"bottle":
-			# La raccolta standard decide se aggiungere il Bourbon; solo la riuscita richiede la posa.
-			var pickup := super.interact(state, hotspot_id, inventory_item_id_selected)
-			if pickup[0].actions[0].kind == Step.Kind.ADD:
-				pickup[0].actions.push_front(spriteTo("player", "down"))
-				pickup.push_front(row([walkTo("player", hotspot_id, true)]))
-			return pickup
+			# La raccolta standard aggiunge cammino e posa solo quando il Bourbon è raccoglibile.
+			var bottle := hotspot as Collectible
+			if bottle != null:
+				var before_pickup: Array[Row] = [row([walkTo("player", hotspot_id, true)])]
+				var during_pickup: Array[Step] = [spriteTo("player", "down")]
+				return bottle.interact_with_pickup(state, inventory_item_id_selected, before_pickup, during_pickup)
 		"interphone":
 			if inventory_item_id_selected.is_empty():
 				# Le quattro battute conservano ordine e interlocutori a ogni conversazione.

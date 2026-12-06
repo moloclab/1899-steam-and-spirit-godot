@@ -486,22 +486,29 @@ func _test_sequence_steps() -> void:
 ## Gli aggiornamenti senza variazioni conservano i controlli dell'inventario.
 func _test_inventory_reuse() -> void:
 	var empty: Array[String] = []
-	game.ui.refresh_inventory(empty, "", game.texts)
+	game.ui.refresh_inventory(empty)
 	check(game.ui.inventory_row.get_child_count() == 0, "Inventario vuoto senza segnaposto")
-	game.ui.refresh_inventory(empty, "", game.texts)
+	game.ui.refresh_inventory(empty)
 	check(game.ui.inventory_row.get_child_count() == 0, "Aggiornamento vuoto senza nuovi controlli")
 	var items: Array[String] = ["ep01_cabin_bottle", "ep01_cabin_feather"]
-	game.ui.refresh_inventory(items, "", game.texts)
+	game.ui.refresh_inventory(items)
 	var button = game.ui._inventory_buttons[0]
-	game.ui.refresh_inventory(items.duplicate(), items[0], game.texts)
+	# Il cambio selezione deve aggiornare la cornice anche a gioco fermo.
+	game.selected_item = items[0]
+	check(button.get_node("InventoryFrame").texture == game.ui.INVENTORY_FRAME_SELECTED,
+		"La selezione aggiorna la cornice senza attendere un fotogramma")
+	game.ui.refresh_inventory(items.duplicate())
 	check(game.ui._inventory_buttons[0] == button and button.focus_mode == Control.FOCUS_NONE, "Selezione conserva i pulsanti senza focus da tastiera")
 	game.ui.lock_interactions(true)
-	game.ui.refresh_inventory(items, "", game.texts)
+	game.ui.refresh_inventory(items)
 	check(button.disabled, "Aggiornamento invariato conserva il blocco delle interazioni")
 	game.ui.lock_interactions(false)
 	items.reverse()
-	game.ui.refresh_inventory(items, "", game.texts)
+	game.ui.refresh_inventory(items)
 	check(game.ui._inventory_ids == items and game.ui._inventory_buttons[0] != button, "Cambio ordine ricostruisce l'inventario")
+	check(game.ui._inventory_buttons[1].get_node("InventoryFrame").texture == game.ui.INVENTORY_FRAME_SELECTED,
+		"La cornice selezionata segue l'oggetto quando cambiano gli slot")
+	game.selected_item = ""
 	game._refresh()
 	await process_frame
 
@@ -510,7 +517,7 @@ func _test_inventory_scroll() -> void:
 	var many: Array[String] = []
 	for i in 30:
 		many.append("ep01_cabin_bottle")
-	game.ui.refresh_inventory(many, "", game.texts)
+	game.ui.refresh_inventory(many)
 	await process_frame
 	await process_frame
 	game.ui.highlight_inventory("", many.size() - 1, true)

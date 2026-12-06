@@ -132,8 +132,10 @@ func _run() -> void:
 		"La raccolta della penna lascia visibile il calamaio vuoto")
 	for examining in [true, false]:
 		act("calamaio", "", examining)
-		check(game.ui.speech_label.text == game._text("ep01.cabin.feather.empty")
-			and game.state.inventory.count("ep01_cabin_feather") == 1, "Il calamaio offre solo una battuta dopo la raccolta")
+		# La descrizione specifica è configurata per l'esame; l'interazione usa la risposta standard.
+		var response := "ep01.cabin.feather.empty" if examining else "common.prototype_boundary"
+		check(game.ui.speech_label.text == game._text(response)
+			and game.state.inventory.count("ep01_cabin_feather") == 1, "Il calamaio risponde al comando senza duplicare la penna")
 	act("sink", "ep01_cabin_bottle", true)
 	check(game.state.has_item("ep01_cabin_bottle") and game.state.get_progress("ep01_cabin", "sink") == "key_hidden", "La lente precede l'uso dell'oggetto selezionato")
 	# Costruire la sequenza non anticipa consumo o progresso.

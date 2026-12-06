@@ -300,7 +300,7 @@ func position_speech(target: Node2D, local_anchor: Vector2) -> void:
 	speech_label.position.x = clampf(speech_label.position.x, 8.0, world_panel.size.x - speech_label.size.x - 8.0)
 
 ## Ricrea i pulsanti solo se cambiano gli ID o il loro ordine; conserva focus e scorrimento altrimenti.
-func refresh_inventory(inventory: Array[String], _selected: String, _texts) -> void:
+func refresh_inventory(inventory: Array[String]) -> void:
 	if _inventory_built and _inventory_ids == inventory:
 		return
 	_inventory_built = true
@@ -319,7 +319,7 @@ func refresh_inventory(inventory: Array[String], _selected: String, _texts) -> v
 		var frame := TextureRect.new()
 		frame.name = "InventoryFrame"
 		frame.show_behind_parent = true
-		frame.texture = INVENTORY_FRAME_SELECTED if item == _selected else _inventory_frame_gray
+		frame.texture = INVENTORY_FRAME_SELECTED if item == _highlight_selected else _inventory_frame_gray
 		frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		frame.stretch_mode = TextureRect.STRETCH_SCALE
 		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -333,7 +333,7 @@ func refresh_inventory(inventory: Array[String], _selected: String, _texts) -> v
 		_inventory_buttons.append(button)
 
 ## Aggiorna cornice, colore del focus e scorrimento quando cambiano selezione o pulsanti.
-func highlight_inventory(selected: String, focus_index: int, focused: bool) -> void:
+func highlight_inventory(selected: String, focus_index: int = -1, focused: bool = false) -> void:
 	var active_index := posmod(focus_index, _inventory_ids.size()) if focused and not _inventory_ids.is_empty() else -1
 	if _highlight_valid and _highlight_selected == selected and _highlight_index == active_index:
 		return

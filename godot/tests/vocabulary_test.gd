@@ -32,9 +32,9 @@ func _run() -> void:
 	game.set_process(false)
 	await process_frame
 	check(not DirAccess.dir_exists_absolute("res://assets/dialogue"), "Cartella originale rinominata")
-	check(game.ui.save_buttons[0].text == "Save", "UI iniziale inglese")
-	check(game.texts.language == "en" and game.ui.language_button.text == "Language: English", "Lingua predefinita inglese")
-	check(has_label(game.ui.help_panel, "CONTROLS"), "Titolo aiuti inglese")
+	check(game.ui.save_buttons[0].text == "Salva", "UI iniziale italiana")
+	check(game.texts.language == "it" and game.ui.language_button.text == "Lingua: Italiano", "Lingua predefinita italiana")
+	check(has_label(game.ui.help_panel, "COMANDI"), "Titolo aiuti italiano")
 	for key in game.texts.entries:
 		var entry: Dictionary = game.texts.entries[key]
 		check(not str(entry.get("it", "")).is_empty() and not str(entry.get("en", "")).is_empty(), "Voce IT/EN completa: " + key)
@@ -43,9 +43,7 @@ func _run() -> void:
 	game.ui._toggle_music()
 	# Il pulsante alterna entrambe le lingue senza cambiare pausa e stato musicale.
 	game.ui.language_button.pressed.emit()
-	check(game.texts.language == "it" and game.ui.language_button.text == "Lingua: Italiano", "Pulsante lingua italiana")
-	game.ui.language_button.pressed.emit()
-	check(game.texts.language == "en" and game.ui.language_button.text == "Language: English", "Pulsante ritorna all'inglese")
+	check(game.texts.language == "en" and game.ui.language_button.text == "Language: English", "Pulsante passa all'inglese")
 	check(game.ui.help_panel.visible, "Cambio lingua conserva il pannello aperto")
 	check(game.ui.save_buttons[0].text == "Save" and game.ui.save_buttons[1].text == "Load", "Pulsanti aiuti inglesi")
 	check(game.ui.help_button.text.is_empty() and game.ui.help_button.tooltip_text.is_empty() and game.ui.help_close.text == "Back to game", "Bussola senza etichetta e tooltip, chiusura aiuti inglese")
@@ -53,6 +51,9 @@ func _run() -> void:
 	check(has_label(game.ui.help_panel, "CONTROLS"), "Titolo aiuti inglese")
 	check(has_label(game.ui.help_panel, game.texts.entries["common.ui.help_commands"].en), "Istruzioni complete inglesi")
 	check(game.ui.music_button.text == "Music: OFF" and game.music.stream_paused, "Cambio lingua conserva musica spenta")
+	game.ui.language_button.pressed.emit()
+	check(game.texts.language == "it" and game.ui.language_button.text == "Lingua: Italiano", "Pulsante ritorna all'italiano")
+	game.ui.language_button.pressed.emit()
 	game.ui._toggle_help()
 	for hotspot_id in ["sink", "interphone", "door"]:
 		game._open_hotspot_menu(game.rooms.find_hotspot(hotspot_id))

@@ -3,7 +3,7 @@ extends RefCounted
 const WorldCatalog = preload("res://scripts/data/world_catalog.gd")
 ## La stessa lingua aggiorna dialoghi e controlli già costruiti.
 signal language_changed
-## Il gioco parte in inglese; il pannello aiuti consente di passare all'italiano.
+## Il gioco parte in italiano; il pannello aiuti consente di passare all'inglese.
 var language := "it":
 	set(value):
 		if language != value:

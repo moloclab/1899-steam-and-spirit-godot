@@ -26,7 +26,7 @@ Non richiede .NET, Docker o un server web. L'originale in `../EP01` resta il rif
 
 Gli altri accessi del corridoio sono segnaposto; la battuta del marinaio resta semplificata.
 Effetti, conversazioni a scelta e altre stanze di EP01 devono ancora essere portati.
-La lingua predefinita è l'inglese; il pulsante Lingua nel pannello aiuti alterna italiano e inglese.
+La lingua predefinita è l'italiano; il pulsante Lingua nel pannello aiuti alterna italiano e inglese.
 Le stanze vengono caricate in modo **sincrono**.
 
 ## Schermo e mobile landscape
@@ -188,7 +188,7 @@ nel ramo dell'oggetto. Battute, pose ed effetti si leggono insieme nella sequenz
 Tutte le stanze ereditano i comandi `row(azioni, confirm, condition)`,
 `say(subject, chiave)`, `spriteTo(subject, animazione, wait = false)`,
 `walkTo(subject, hotspot, center = false)`, `leaveObj(oggetto)`,
-`addObj(oggetto)`, `changeStatus(ambito, id_oggetto, stato)` ed `effect(callback)`.
+`addObj(oggetto)` e `changeStatus(ambito, id_oggetto, stato)`.
 Per esempio, `changeStatus("ep01_cabin", "como", "opened")` apre il comodino.
 Gli stati nominati sono dichiarati in `scripts/data/progress_schema.gd`.
 Costruiscono risorse, senza eseguire subito azioni né modificare la partita:

@@ -48,7 +48,7 @@ func _run() -> void:
 	var many: Array[String] = []
 	for i in 30:
 		many.append("ep01_cabin_bottle")
-	game.ui.refresh_inventory(many, "", game.texts)
+	game.ui.refresh_inventory(many)
 	for resolution in [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(2400, 1080), Vector2i(1440, 1080)]:
 		root.size = resolution
 		await process_frame
