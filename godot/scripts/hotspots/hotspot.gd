@@ -16,8 +16,9 @@ const Sequence = preload("res://scripts/actions/action_sequence.gd")
 @export_enum("hand", "mouth", "exit") var interaction_kind := "hand"
 ## Risposte dei semplici oggetti statici, modificabili senza creare una sottoclasse.
 ## Gli ID vengono tradotti in testo dal coordinatore; qui non si costruiscono dialoghi UI.
-@export var examine_response := "common.prototype_boundary"
-@export var interaction_response := "common.prototype_boundary"
+## Le risposte predefinite hanno tre alternative, scelte dal catalogo dei testi.
+@export var examine_response := "common.nothing_interesting"
+@export var interaction_response := "common.missing_response"
 ## Una conversazione configurata sostituisce la sola risposta a mani libere.
 ## Esame e uso di oggetti continuano a passare dalle regole specifiche dell'hotspot.
 @export var conversation: Sequence

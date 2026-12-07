@@ -104,6 +104,12 @@ i passaggi `hotspots/room_exit.gd`; non occorrono scene o script per singolo ogg
 Gli oblò condividono i fotogrammi, ma rimangono nodi distinti con ID propri.
 Churchill conserva la propria scena riutilizzabile.
 
+Le risposte predefinite di `Hotspot` sono `common.nothing_interesting` per l'esame
+e `common.missing_response` per l'interazione. Ciascuna contiene tre frasi generiche
+IT/EN separate da `|`: il catalogo ne sceglie una casualmente a ogni richiesta.
+Per una risposta specifica imposta la relativa chiave nella scena; una stringa vuota
+non mostra battute.
+
 La radice contiene `definition` e `inventory_definitions`. L'elenco delle definizioni
 inventario include anche oggetti ottenuti da enigmi o combinazioni, come chiave e
 penna magnetica. Il catalogo lo legge dalle scene registrate in `WorldCatalog.ROOM_SCENES`

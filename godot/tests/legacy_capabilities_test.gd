@@ -171,7 +171,8 @@ func test_movement() -> void:
 	game._request(game.rooms.find_hotspot("remote"), true)
 	check(game.rooms.actor.target_x == 160, "Avvicinamento dedicato a un bersaglio remoto")
 	game._process(10)
-	check(game.ui.speech_label.text == game._text("common.nothing_interesting"), "Esame eseguito dal punto raggiungibile")
+	# La descrizione generica viene estratta casualmente fra le alternative del dizionario.
+	check(game.ui.speech_label.text in game.texts.entries["common.nothing_interesting"].it.split("|"), "Esame eseguito dal punto raggiungibile")
 	room.movement_allowed = false
 	var origin: float = game.rooms.actor.current_x
 	game._request(game.rooms.find_hotspot("remote"), false)

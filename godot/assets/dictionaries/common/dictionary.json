@@ -16,12 +16,12 @@
     "en": "Game saved."
   },
   "common.missing_response": {
-    "it": "Non saprei cosa farci.",
-    "en": "I don't know what to do with it."
+    "it": "Non saprei cosa farci.|Meglio lasciar perdere.|Non mi viene in mente nulla.",
+    "en": "I don't know what to do with it.|Better leave it alone.|Nothing comes to mind."
   },
   "common.nothing_interesting": {
-    "it": "Niente di interessante.",
-    "en": "Nothing interesting."
+    "it": "Niente di interessante.|Non noto nulla di particolare.|Nulla che attiri la mia attenzione.",
+    "en": "Nothing interesting.|I don't notice anything unusual.|Nothing catches my attention."
   },
   "common.prototype_boundary": {
     "it": "Questa parte del Leviathan arriverà dopo. Per ora posso tornare nella mia cabina.",
