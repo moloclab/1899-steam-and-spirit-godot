@@ -170,8 +170,6 @@ animations = [{
 
 [node name="CABIN" type="Node2D" unique_id=124935942]
 script = ExtResource("room_script")
-map_complete_texture = ExtResource("mapMagnet_mapMagnet")
-map_collected_texture = ExtResource("mapMagnet_collected_texture")
 definition = SubResource("room_definition")
 inventory_definitions = Array[ExtResource("inventory_definition")]([SubResource("feather_inventory"), SubResource("bottle_inventory"), SubResource("magnet_inventory"), SubResource("magnet_feather_inventory"), SubResource("key_inventory")])
 
@@ -183,13 +181,28 @@ region_rect = Rect2(218, 0, 500, 192)
 
 [node name="mapMagnet" type="Node2D" parent="." unique_id=9763528]
 position = Vector2(116, 39.666668)
-script = ExtResource("hotspot_script")
+script = ExtResource("collectible_script")
+item_id = "ep01_cabin_magnet"
+pickup_response = "ep01.cabin.magnet.pickup"
 hotspot_id = "map"
 hit_size = Vector2(61, 79)
 examine_response = "ep01.cabin.map.examine"
 
 [node name="Visual" type="Sprite2D" parent="mapMagnet" unique_id=667163389]
 texture = ExtResource("mapMagnet_mapMagnet")
+centered = false
+
+[node name="map_without_magnet" type="Node2D" parent="."]
+visible = false
+position = Vector2(116, 39.666668)
+script = ExtResource("hotspot_script")
+hotspot_id = "map_without_magnet"
+hit_size = Vector2(61, 79)
+examine_response = "ep01.cabin.map.examine_without_magnet"
+interaction_response = "ep01.cabin.map.examine_without_magnet"
+
+[node name="Visual" type="Sprite2D" parent="map_without_magnet"]
+texture = ExtResource("mapMagnet_collected_texture")
 centered = false
 
 [node name="como" type="Node2D" parent="." unique_id=1283005312]

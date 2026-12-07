@@ -1,10 +1,6 @@
 extends "res://scripts/world/room.gd"
 ## Azioni e varianti della cabina; disposizione e risposte statiche sono nella scena.
 const Collectible = preload("res://scripts/hotspots/collectible.gd")
-## Mappa con calamita ancora presente; la scena fornisce entrambe le varianti grafiche.
-@export var map_complete_texture: Texture2D
-## Mappa dopo la raccolta: cambia la grafica, ma rimane disponibile lo stesso hotspot.
-@export var map_collected_texture: Texture2D
 
 ## Churchill resta seduto durante le battute iniziali e si rialza alla chiusura.
 func introduction(keys: Array[String]) -> Array[Row]:
@@ -23,10 +19,6 @@ func examine(state: State, hotspot_id: String) -> Array[Row]:
 	var hotspot := find_hotspot(hotspot_id)
 	if hotspot == null:
 		return []
-
-	# La mappa descrive l'assenza della calamita dopo la raccolta.
-	if hotspot_id == "map" and "ep01_cabin_magnet" in state.collected:
-		return [row([say("player", "ep01.cabin.map.examine_without_magnet")], false)]
 
 	# In key_revealed la chiave è visibile nello scarico, ma non ancora raggiungibile.
 	if hotspot_id == "sink" and state.get_progress("ep01_cabin", "sink") == "key_revealed":
@@ -124,22 +116,12 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 
 			return [row([say("player", "ep01.cabin.door.locked")], false)]
 		"map":
-			# Le risposte restano visibili senza richiedere un clic di chiusura.
-			# Gli oggetti usati sulla mappa non hanno effetto.
-			if not inventory_item_id_selected.is_empty():
-				return [row([say("player", "common.cannot_use")], false)]
-
-			# La calamita viene raccolta una volta sola; la mappa rimane esaminabile.
-			if "ep01_cabin_magnet" in state.collected or state.has_item("ep01_cabin_magnet"):
-				return [row([say("player", "ep01.cabin.map.examine_without_magnet")], false)]
-			return [
-				row([walkTo("player", "map", true)]),
-				row([
-					spriteTo("player", "up"),
-					addObj("ep01_cabin_magnet"),
-					say("player", "ep01.cabin.magnet.pickup")
-				], false)
-			]
+			# Alla raccolta standard della calamita si aggiungono centraggio e posa.
+			var map_with_magnet := hotspot as Collectible
+			if map_with_magnet != null:
+				var before_pickup: Array[Row] = [row([walkTo("player", hotspot_id, true)])]
+				var during_pickup: Array[Step] = [spriteTo("player", "up")]
+				return map_with_magnet.interact_with_pickup(state, inventory_item_id_selected, before_pickup, during_pickup)
 
 		"como", "como_opened":
 			var using_key := inventory_item_id_selected == "ep01_cabin_key" and state.has_item(inventory_item_id_selected)
@@ -189,7 +171,8 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 ## Ricostruisce gli oggetti della cabina dal progresso, anche al rientro o dopo il caricamento.
 func sync_from_state(state: State) -> void:
 	super.sync_from_state(state)
-	$mapMagnet/Visual.texture = map_collected_texture if "ep01_cabin_magnet" in state.collected else map_complete_texture
+	# La versione con calamita segue la raccolta standard; quella senza diventa selezionabile.
+	$map_without_magnet.visible = "ep01_cabin_magnet" in state.collected
 	# Il progresso rende selezionabile una sola delle due varianti del comodino.
 	var nightstand_opened: bool = state.get_progress("ep01_cabin", "como") == "opened"
 	$como.visible = not nightstand_opened

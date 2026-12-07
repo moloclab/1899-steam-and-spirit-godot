@@ -105,18 +105,20 @@ func _run() -> void:
 	var cabin = game.rooms.current_room
 	check(game.rooms.find_hotspot("como") != null and game.rooms.find_hotspot("como_opened") == null,
 		"All'avvio è selezionabile solo il comodino chiuso")
-	var map_visual = cabin.get_node("mapMagnet/Visual")
-	var complete_texture = map_visual.texture
+	check(game.rooms.find_hotspot("map") != null and game.rooms.find_hotspot("map_without_magnet") == null,
+		"All'avvio è selezionabile solo la mappa con la calamita")
 	# Separa pianificazione ed esecuzione per accertare che la sola richiesta non raccolga la calamita.
 	var pending = cabin.interact(game.state, "map")
-	check(game.state.inventory.is_empty(), "Pianificare la raccolta non modifica lo stato")
+	check(not pending.is_empty() and game.state.inventory.is_empty(), "Pianificare la raccolta non modifica lo stato")
 	check_centered_touch("map", "up", "ep01.cabin.magnet.pickup")
-	check(game.state.has_item("ep01_cabin_magnet") and map_visual.texture != complete_texture, "Raccolta dalla mappa e aggiornamento della texture")
+	check(game.state.has_item("ep01_cabin_magnet")
+		and game.rooms.find_hotspot("map") == null and game.rooms.find_hotspot("map_without_magnet") != null,
+		"La raccolta sostituisce la mappa con calamita anche come bersaglio")
 	check(not game.sequences.busy, "La raccolta della calamita non richiede un clic di chiusura")
-	act("map")
-	check(game.state.inventory.size() == 1, "La mappa non duplica la calamita")
-	act("map", "", true)
-	check(game.ui.speech_label.text == game._text("ep01.cabin.map.examine_without_magnet"), "Esame della mappa dopo la raccolta")
+	for examining in [false, true]:
+		act("map_without_magnet", "", examining)
+		check(game.ui.speech_label.text == game._text("ep01.cabin.map.examine_without_magnet")
+			and game.state.inventory.count("ep01_cabin_magnet") == 1, "La mappa senza calamita risponde senza duplicare la raccolta")
 	act("door")
 	check(game.state.room == "ep01_cabin", "La porta chiusa impedisce il passaggio")
 	act("sink", "ep01_cabin_bottle")
@@ -238,6 +240,8 @@ func _run() -> void:
 	# Ricarica dal corridoio per ricreare la cabina e verificarne anche le varianti visive.
 	check(Saves.load_game(game.state, TEST_SAVE) == OK, "Caricamento della partita intermedia")
 	game._load_room()
+	check(game.rooms.find_hotspot("map") == null and game.rooms.find_hotspot("map_without_magnet") != null,
+		"Il caricamento ripristina la mappa senza calamita")
 	check(game.state.get_progress("ep01_cabin", "sink") == "key_revealed" and not game.state.has_item("ep01_cabin_key"), "Ripristino dell'enigma precedente al recupero della chiave")
 	act("door")
 	check(game.state.room == "ep01_cabin", "Il caricamento ripristina la porta chiusa")
@@ -254,10 +258,11 @@ func _run() -> void:
 				and game.ui._speaker_key == speaker, "Battuta e interlocutore: %s, dialogo %d" % [line, repetition + 1])
 			game.sequences.advance_dialogue()
 		check(not game.sequences.busy, "Ultimo clic conclude il dialogo")
-	# Il nuovo stato deve ripristinare sia il fondale della mappa sia gli oggetti già nascosti.
+	# Il nuovo stato ripristina gli hotspot iniziali degli oggetti raccoglibili.
 	game.state = State.new()
 	game._load_room()
-	check(game.rooms.current_room.get_node("mapMagnet/Visual").texture == complete_texture and game.rooms.find_hotspot("bottle") != null, "Nuova partita ripristina immagini e visibilità")
+	check(game.rooms.find_hotspot("map") != null and game.rooms.find_hotspot("map_without_magnet") == null
+		and game.rooms.find_hotspot("bottle") != null, "Nuova partita ripristina mappa con calamita e bottiglia")
 	check(game.rooms.current_room.get_node("feather").visible and not game.rooms.current_room.get_node("calamaio").visible,
 		"Nuova partita ripristina la penna nel calamaio")
 	check(game.rooms.find_hotspot("como") != null and game.rooms.find_hotspot("como_opened") == null,

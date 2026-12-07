@@ -122,7 +122,8 @@ Convenzioni per i contenuti persistenti:
 Gli oggetti riutilizzati mantengono gli ID di origine anche negli episodi successivi.
 Il servizio dei testi carica `assets/dictionaries/common/dictionary.json` e il catalogo dell'episodio;
 i cataloghi già caricati restano disponibili. I testi della UI usano chiavi `common.ui.*`,
-i nomi degli interlocutori `common.speaker.*` (anche nel campo `speaker` dei passi).
+i nomi degli interlocutori `common.speaker.*` nel campo `speaker_key` dei personaggi e degli hotspot.
+Un passo `SAY` indica chi parla tramite `subject_id`.
 Pulsanti e aiuti condividono `texts.language` con i dialoghi e si aggiornano al cambio lingua.
 Per un oggetto proveniente da un altro episodio,
 la sua chiave carica su richiesta anche il catalogo di origine, senza cambiare episodio attivo.
@@ -142,6 +143,11 @@ Ogni stanza ha due file in `scenes/rooms/`:
   grafica, animazioni, area cliccabile e risposte statiche di esame e interazione.
 - **`epNN_<stanza>.gd`**: estende `scripts/world/room.gd` e raccoglie azioni specifiche,
   conversazioni, risposte dipendenti dal progresso e sincronizzazione delle varianti grafiche.
+
+Usa [la scena della cabina](scenes/rooms/ep01_cabin.tscn) e
+[il suo script](scenes/rooms/ep01_cabin.gd) come modello. Una nuova stanza usa
+il coordinatore e il motore delle sequenze già presenti. Le regole dei suoi
+enigmi restano nello script della stanza.
 
 Apri la scena della stanza e modifica direttamente i nodi nell'editor.
 Gli oggetti semplici usano `Hotspot`, i raccoglibili `hotspots/collectible.gd`,
@@ -169,13 +175,20 @@ Per aggiungere una stanza:
 2. Configura la risorsa incorporata `definition`: ID, episodio, percorso, larghezza,
    margine percorribile, quota dei piedi, scala e ingressi nominati.
 3. Registra il percorso della scena in `WorldCatalog.ROOM_SCENES`.
-4. Aggiungi i nodi degli oggetti con ID univoci, area e risposte nell'Inspector.
-   Churchill si avvicina al bordo dell'area dal proprio lato. Le azioni specifiche possono poi raggiungere il centro con una riga `row([walkTo("player", "sink", true)])`: il Bourbon sul lavandino usa questo movimento prima della posa di spalle e delle battute, senza clic intermedi.
+4. Aggiungi i nodi degli oggetti con `hotspot_id` univoco nella stanza, posizione,
+   area cliccabile (`hit_size`), grafica nel figlio `Visual` e risposte base.
+   Inserisci le chiavi dei testi nel dizionario IT/EN dell'episodio. Per ogni
+   uscita, configura la stanza di destinazione e il nome di un suo ingresso.
 5. Inserisci le definizioni inventario nell'elenco della radice e le eventuali
    ricette nella scena combo dell'episodio.
-6. Dichiara i progressi in `ProgressSchema.SCOPES` e usa
-   `get_progress(ambito, id_oggetto)` restituisce lo stato nominato, per esempio `"opened"`.
-   `set_progress(ambito, id_oggetto, stato)` aggiorna il progresso.
+6. Se un enigma ha uno stato persistente, dichiaralo in
+   [`progress_schema.gd`](scripts/data/progress_schema.gd), dentro `SCOPES`.
+   Usa l'ID della stanza come ambito, poi l'ID dell'oggetto e la lista degli
+   stati ammessi. Il primo stato della lista è quello iniziale.
+7. Prova la stanza entrando da un passaggio reale. Verifica esame,
+   interazione a mani libere, tentativo con l'oggetto sbagliato e soluzione
+   corretta. Se l'enigma è persistente, verifica anche il rientro, il
+   caricamento e il ripristino dello stato iniziale in una nuova partita.
 
 Lo script della stanza riceve `examine(state, hotspot_id)` per la lente e
 `interact(state, hotspot_id, item_id)` per mano, bocca e porta, dopo l'avvicinamento.
@@ -184,23 +197,19 @@ Delega i casi semplici a `super.examine(...)` e `super.interact(...)` e restitui
 durante l'esecuzione, rivalutando il possesso degli oggetti.
 Nella cabina, `interact()` restituisce la sequenza di ogni azione direttamente
 nel ramo dell'oggetto. Battute, pose ed effetti si leggono insieme nella sequenza.
+Controlla il possesso dell'oggetto richiesto e il progresso corrente prima
+di costruire il ramo che risolve l'enigma. Churchill si avvicina al bordo
+dell'hotspot per l'interazione. Se serve centrarlo, aggiungi una riga
+`row([walkTo("player", hotspot_id, true)])` prima della posa.
 
 Tutte le stanze ereditano i comandi `row(azioni, confirm, condition)`,
 `say(subject, chiave)`, `spriteTo(subject, animazione, wait = false)`,
 `walkTo(subject, hotspot, center = false)`, `leaveObj(oggetto)`,
 `addObj(oggetto)` e `changeStatus(ambito, id_oggetto, stato)`.
-Per esempio, `changeStatus("ep01_cabin", "como", "opened")` apre il comodino.
-Gli stati nominati sono dichiarati in `scripts/data/progress_schema.gd`.
-Costruiscono risorse, senza eseguire subito azioni né modificare la partita:
-
-```gdscript
-## Raggiunge il centro del lavandino, poi parla di spalle.
-func act_approach_sink() -> Array[Row]:
-    return [
-        row([walkTo("player", "sink", true)]),
-        row([spriteTo("player", "back"), say("player", "ep01.cabin.sink.pour_bourbon")])
-    ]
-```
+Questi comandi preparano le azioni. La partita cambia quando il motore
+esegue la riga. `state.get_progress(ambito, id_oggetto)` restituisce
+lo stato nominato, mentre `changeStatus(ambito, id_oggetto, stato)`
+lo fa applicare tramite `GameState.set_progress()`.
 
 Il requisito opzionale `condition` è un `Callable` senza effetti che restituisce
 un booleano; il motore lo controlla prima di eseguire qualsiasi azione della riga.
@@ -223,6 +232,43 @@ Gli hotspot vengono registrati una sola volta al caricamento della stanza, anche
 se annidati: definiscili nella scena e usa la visibilità per mostrarli o nasconderli.
 Gli hotspot creati a runtime non vengono registrati.
 
+#### Esempio completo: il comodino della cabina
+
+1. Nella scena, crea due hotspot distinti: `como` con lo sprite chiuso
+   e `como_opened` con lo sprite aperto. Imposta il secondo come nascosto
+   nell'Inspector e configura la sua risposta di interazione.
+2. Nello schema, registra `"como": ["closed", "opened"]` sotto `"ep01_cabin"`.
+   Il progresso riguarda il comodino, quindi entrambe le varianti leggono
+   lo stesso stato tramite `get_progress("ep01_cabin", "como")`.
+3. In `interact()`, quando Churchill usa una chiave che possiede sul
+   comodino chiuso, prepara il cammino al centro e, nella riga successiva,
+   `changeStatus("ep01_cabin", "como", "opened")` insieme alla posa e
+   alla battuta. Nella cabina la chiave viene consumata solo se ha già
+   sbloccato anche la porta.
+4. In `sync_from_state()`, chiama prima `super` e usa il progresso per
+   rendere selezionabile una sola variante. Lo stesso passaggio si esegue
+   dopo l'apertura, al rientro nella stanza e dopo un caricamento.
+
+```gdscript
+## Mostra l'hotspot che corrisponde allo stato salvato del comodino.
+func sync_from_state(state: State) -> void:
+    super.sync_from_state(state)
+    var opened := state.get_progress("ep01_cabin", "como") == "opened"
+    $como.visible = not opened
+    $como_opened.visible = opened
+```
+
+Il calamaio e la mappa senza calamita usano lo stesso schema di visibilità,
+ma leggono la raccolta della penna o della calamita da `state.collected`.
+Un oggetto raccolto e poi consumato
+resta registrato in `collected`, anche se non è più nell'inventario.
+
+Per una **raccolta con cammino o posa propri**, vedi il ramo `"bottle"`
+dello script della cabina. `Collectible.interact_with_pickup()` riceve
+le righe da eseguire prima della raccolta e le azioni da eseguire nella
+stessa riga della raccolta riuscita. Il controllo della disponibilità e
+l'aggiunta all'inventario restano nel raccoglibile condiviso.
+
 ### Personaggi e sequenze
 
 Il componente `world/character.gd` gestisce centro orizzontale, altezza, velocità,
@@ -242,13 +288,12 @@ di colonne variabile per riga. Nelle room si usa `row([...])`; l'API
 - `WALK`: il soggetto cammina fino al bordo di `target_hotspot_id`; con `center_on_hotspot = true` raggiunge invece il centro orizzontale. Se l'ID è vuoto usa `target_x`. Da codice: `Step.walkTo("player", "sink", true)` centra il personaggio sul lavandino, mentre `Step.walkTo("player", "sink")` lo porta al bordo.
 - `ANIMATE`: personaggio, animazione e attesa facoltativa della sua conclusione.
 - `WAIT`: durata in secondi.
-- `EFFECT`: Callable creato dallo script, per applicare una regola al momento corretto.
 - `LEAVE`: rimuove `item_id` dall'inventario, conservando la memoria della raccolta.
 - `ADD`: aggiunge `item_id` all'inventario, usando i controlli sul catalogo e sui duplicati di `GameState`.
 - `CHANGE_STATUS`: applica un progresso costruito da script con `changeStatus()`, usando la validazione di `GameState.set_progress()`.
 - `CHANGE_ROOM`: stanza e ingresso nominato.
 - `HIDE`: nasconde il soggetto nella stanza corrente. Per una scomparsa salvata nei progressi
-  usa invece `EFFECT` e la sincronizzazione della stanza in `sync_from_state()`.
+  usa `changeStatus()` e ricostruisci la visibilità in `sync_from_state()`.
 
 Le animazioni cicliche devono partire senza attenderne il completamento.
 Per parlare e girarsi insieme si mettono `SAY` e `ANIMATE` nella stessa riga.
