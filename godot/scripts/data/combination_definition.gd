@@ -34,9 +34,9 @@ func prepare(state) -> Array[Row]:
 		return true
 	var effects: Array[Step] = []
 	for item in consumed:
-		effects.append(Step.leaveObj(item))
+		effects.append(Step.leave_obj(item))
 	for item in results:
-		effects.append(Step.addObj(item))
+		effects.append(Step.add_obj(item))
 	var rows: Array[Row] = []
 	if sequence != null and not sequence.rows.is_empty():
 		rows.append(Row.of(effects, available, false))

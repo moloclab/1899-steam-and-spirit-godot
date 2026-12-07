@@ -16,7 +16,7 @@ func interact_with_pickup(state: State, used_item_id: String, before_pickup: Arr
 	if not State.Items.has_item(item_id) or state.has_item(item_id) or item_id in state.collected:
 		return [Row.of([Step.say("player", "common.nothing_interesting")], Callable(), false)]
 	var steps := during_pickup.duplicate()
-	steps.append(Step.addObj(item_id))
+	steps.append(Step.add_obj(item_id))
 	if not pickup_response.is_empty():
 		steps.append(Step.say("player", pickup_response))
 	var rows := before_pickup.duplicate()

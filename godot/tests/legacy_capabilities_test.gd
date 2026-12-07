@@ -99,7 +99,7 @@ func test_entries() -> void:
 	check(game.state.get_data("test", "visits") == 1 and game.rooms.current_room.entries_seen[0].restoring, "Ripristino senza ripetere l'evento narrativo")
 	game.state.enter_room("ep01_corridor", "from_cabin")
 	game._load_room()
-	start([Row.of([Step.changeRoom("ep01_fixture", "default")]), Row.of([Step.changeData("test", "ready", true)], Callable(), false)])
+	start([Row.of([Step.change_room("ep01_fixture", "default")]), Row.of([Step.change_data("test", "ready", true)], Callable(), false)])
 	check(game.state.get_data("test", "visits") == 2 and game.state.get_data("test", "ready") and not game.sequences.busy, "Ingresso inserito dopo la transizione e prima della continuazione")
 
 ## Gli spostamenti di oggetti e personaggi sono indipendenti e sincronizzati con le attese.
@@ -108,10 +108,10 @@ func test_scenic() -> void:
 	check(prop != null and game.rooms.find_hotspot("prop") == null, "Soggetto scenico indipendente dagli hotspot")
 	start([Row.of([Step.visibility("prop", false), Step.say("player", "common.nothing_interesting")])])
 	check(not prop.visible, "Soggetto nascosto")
-	start([Row.of([Step.visibility("prop", true), Step.faceTo("prop", true), Step.say("prop", "common.nothing_interesting")])])
+	start([Row.of([Step.visibility("prop", true), Step.face_to("prop", true), Step.say("prop", "common.nothing_interesting")])])
 	check(prop.visible and prop.get_node("Visual").flip_h and game.ui.speech_label.visible, "Mostra, orienta e parla dalla scenografia")
 	var actor_origin: Vector2 = game.rooms.actor.position
-	start([Row.of([Step.moveTo("player", actor_origin + Vector2(30, -20), 1.0), Step.animate("player", "back"), Step.moveTo("prop", Vector2(130, 100), 0.5)])])
+	start([Row.of([Step.move_to("player", actor_origin + Vector2(30, -20), 1.0), Step.animate("player", "back"), Step.move_to("prop", Vector2(130, 100), 0.5)])])
 	game._process(0.25)
 	check(prop.position == Vector2(80, 80) and game.rooms.actor.position == actor_origin + Vector2(7.5, -5), "Spostamenti simultanei su due assi con durate indipendenti")
 	check(game.rooms.actor.current_x == game.rooms.actor.position.x + game.rooms.actor.half_width, "MOVE mantiene le coordinate logiche del protagonista")
@@ -122,7 +122,7 @@ func test_scenic() -> void:
 	game.ui._toggle_help()
 	game._process(0.75)
 	check(not game.sequences.busy and game.rooms.actor.position == actor_origin + Vector2(30, -20), "Conclusione dopo l'ultimo soggetto")
-	start([Row.of([Step.fadeTo("prop", 0.0, 0.5), Step.moveTo("prop", Vector2(140, 100), 0.5)])])
+	start([Row.of([Step.fade_to("prop", 0.0, 0.5), Step.move_to("prop", Vector2(140, 100), 0.5)])])
 	game._process(0.25)
 	check(is_equal_approx(prop.modulate.a, 0.5), "Dissolvenza e spostamento simultanei")
 	game.sequences.cancel()
@@ -133,17 +133,17 @@ func test_scenic() -> void:
 	await create_timer(0.2).timeout
 	game._process(0.01)
 	check(not game.sequences.busy and is_equal_approx(game.rooms.subject("timeline").rotation, 0.2), "SpriteFrames e AnimationPlayer sulla scenografia")
-	start([Row.of([Step.changeData("test", "water", 9), Step.animate("prop", "loop", true)])])
+	start([Row.of([Step.change_data("test", "water", 9), Step.animate("prop", "loop", true)])])
 	check(not game.sequences.busy and game.state.get_data("test", "water") == 8, "Animazione ciclica bloccante rifiutata prima degli effetti")
-	start([Row.of([Step.moveTo("prop", Vector2(NAN, 1), 1), Step.changeData("test", "water", 9)])])
+	start([Row.of([Step.move_to("prop", Vector2(NAN, 1), 1), Step.change_data("test", "water", 9)])])
 	check(not game.sequences.busy and game.state.get_data("test", "water") == 8, "Coordinate invalide rifiutate prima degli effetti")
-	start([Row.of([Step.changeData("test", "water", 28), Step.visibility("prop", false)])])
+	start([Row.of([Step.change_data("test", "water", 28), Step.visibility("prop", false)])])
 	check(prop.visible and game.state.get_data("test", "water") == 8, "Dato fuori limite invalida l'intera riga")
 
 ## Timer, tween e particelle sono nativi della scena e rispettano la stessa pausa del motore.
 func test_environment() -> void:
 	var room = game.rooms.current_room
-	start([Row.of([Step.emitParticles("prop", true)], Callable(), false)])
+	start([Row.of([Step.emit_particles("prop", true)], Callable(), false)])
 	check(room.get_node("Prop/Particles").emitting, "Avvio delle particelle della scena")
 	await create_timer(0.15).timeout
 	check(room.pulses > 0 and room.tween_pulses > 0, "Timer e tween ambientali attivi")
@@ -155,7 +155,7 @@ func test_environment() -> void:
 	game.ui._toggle_help()
 	await create_timer(0.15).timeout
 	check(room.pulses > pulses and room.tween_pulses > tweens and room.get_node("Prop/Particles").speed_scale == 1, "Ripresa degli eventi ambientali")
-	start([Row.of([Step.emitParticles("prop", false), Step.camera(450), Step.shake(3, 0.2)], Callable(), false)])
+	start([Row.of([Step.emit_particles("prop", false), Step.camera(450), Step.shake(3, 0.2)], Callable(), false)])
 	game.rooms.position_world(300)
 	var cinematic: float = room.position.x
 	start([Row.of([Step.camera(0, true)], Callable(), false)])
@@ -196,15 +196,15 @@ func test_modes_music() -> void:
 	game.rooms.actor.flip_h = true
 	var center: float = game.rooms.actor.current_x
 	var feet: float = game.rooms.actor.position.y + game.rooms.actor.height
-	start([Row.of([Step.playerMode("fixture_mode")], Callable(), false)])
+	start([Row.of([Step.player_mode("fixture_mode")], Callable(), false)])
 	check(game.state.player_mode == "fixture_mode" and game.rooms.actor.height == 80 and game.rooms.actor.current_x == center and game.rooms.actor.position.y + 80 == feet and game.rooms.actor.flip_h, "Cambio modalità con ingombri diversi")
 	game.state.player_x = center
 	game.state.player_y = feet
 	Saves.save_game(game.state, TEST_SAVE)
 	game._load_room(true)
 	check(game.rooms.actor.height == 80 and game.rooms.actor.position.y + 80 == feet, "Modalità e quota conservate al caricamento della scena")
-	start([Row.of([Step.playerMode("normal")], Callable(), false)])
-	start([Row.of([Step.playerMode("unknown")], Callable(), false)])
+	start([Row.of([Step.player_mode("normal")], Callable(), false)])
+	start([Row.of([Step.player_mode("unknown")], Callable(), false)])
 	check(game.state.player_mode == "normal" and not game.sequences.busy, "Modalità sconosciuta rifiutata")
 	var default_stream: AudioStream = game.music.stream
 	game.ui.music_button.button_pressed = true
@@ -237,7 +237,7 @@ func test_combinations() -> void:
 	recipe.consumed.assign(["ep01_cabin_key"])
 	recipe.results.assign(["ep01_cabin_bottle"])
 	var narrative := Sequence.new()
-	narrative.rows.assign([Row.of([Step.faceTo("player", true), Step.say("player", "common.nothing_interesting")]), Row.of([Step.say("prop", "common.cannot_use")])])
+	narrative.rows.assign([Row.of([Step.face_to("player", true), Step.say("player", "common.nothing_interesting")]), Row.of([Step.say("prop", "common.cannot_use")])])
 	recipe.sequence = narrative
 	game.state.add_item("ep01_cabin_key")
 	rows = recipe.prepare(game.state)
@@ -254,7 +254,7 @@ func test_combinations() -> void:
 
 ## Le schermate narrative richiedono una conferma esplicita, senza far passare clic al mondo.
 func test_screens_texts() -> void:
-	start([Row.of([Step.screen("common.ui.help_title", "common.nothing_interesting")]), Row.of([Step.changeData("test", "water", 12)], Callable(), false)])
+	start([Row.of([Step.screen("common.ui.help_title", "common.nothing_interesting")]), Row.of([Step.change_data("test", "water", 12)], Callable(), false)])
 	check(game.ui.presentation_visible() and game.sequences.waiting_for_confirmation and game.ui.save_buttons[0].disabled, "Presentazione blocca interazioni e salvataggio")
 	var event := InputEventMouseButton.new()
 	event.pressed = true

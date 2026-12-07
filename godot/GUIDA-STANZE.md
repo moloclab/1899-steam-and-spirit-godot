@@ -149,22 +149,26 @@ nel ramo dell'oggetto. Battute, pose ed effetti si leggono insieme nella sequenz
 Controlla il possesso dell'oggetto richiesto e il progresso corrente prima
 di costruire il ramo che risolve l'enigma. Churchill si avvicina al bordo
 dell'hotspot per l'interazione. Se serve centrarlo, aggiungi una riga
-`row([walkTo("player", hotspot_id, true)])` prima della posa.
+`row([walk_to("player", hotspot_id, true)])` prima della posa.
+
+Le API usano snake_case. `get_status()` legge lo stato nominato, `set_status()`
+lo modifica immediatamente e `change_status()` prepara un passo della sequenza.
+Lo stesso criterio distingue `get_data()`, `set_data()` e `change_data()`.
 
 Tutte le stanze ereditano i comandi `row(azioni, confirm, condition)`,
-`say(subject, chiave)`, `spriteTo(subject, animazione, wait = false)`,
-`walkTo(subject, hotspot, center = false)`, `leaveObj(oggetto)`,
-`addObj(oggetto)` e `changeStatus(ambito, id_oggetto, stato)`.
+`say(subject, chiave)`, `sprite_to(subject, animazione, wait = false)`,
+`walk_to(subject, hotspot, center = false)`, `leave_obj(oggetto)`,
+`add_obj(oggetto)` e `change_status(ambito, id_oggetto, stato)`.
 Questi comandi preparano le azioni. La partita cambia quando il motore
-esegue la riga. `state.get_progress(ambito, id_oggetto)` restituisce
-lo stato nominato, mentre `changeStatus(ambito, id_oggetto, stato)`
-lo fa applicare tramite `GameState.set_progress()`.
+esegue la riga. `state.get_status(ambito, id_oggetto)` restituisce
+lo stato nominato, mentre `change_status(ambito, id_oggetto, stato)`
+lo fa applicare tramite `GameState.set_status()`.
 
 Il requisito opzionale `condition` è un `Callable` senza effetti che restituisce
 un booleano; il motore lo controlla prima di eseguire qualsiasi azione della riga.
 Se fallisce, mostra `common.cannot_use` e conclude la sequenza senza eseguire
 le righe successive. I requisiti vanno rivalutati al passaggio che ne dipende.
-Per esempio, `leaveObj("ep01_cabin_bottle")` consuma il
+Per esempio, `leave_obj("ep01_cabin_bottle")` consuma il
 Bourbon soltanto quando parte la riga; chiamare direttamente `remove_item()`
 mentre si costruisce la sequenza anticiperebbe il consumo.
 
@@ -204,10 +208,10 @@ usa invece la visibilità già gestita da `Collectible`.
    nell'Inspector e configura la sua risposta di interazione.
 2. Nello schema, registra `"como": ["closed", "opened"]` sotto `"ep01_cabin"`.
    Il progresso riguarda il comodino, quindi entrambe le varianti leggono
-   lo stesso stato tramite `get_progress("ep01_cabin", "como")`.
+   lo stesso stato tramite `get_status("ep01_cabin", "como")`.
 3. In `interact()`, quando Churchill usa una chiave che possiede sul
    comodino chiuso, prepara il cammino al centro e, nella riga successiva,
-   `changeStatus("ep01_cabin", "como", "opened")` insieme alla posa e
+   `change_status("ep01_cabin", "como", "opened")` insieme alla posa e
    alla battuta. Nella cabina la chiave viene consumata solo se ha già
    sbloccato anche la porta.
 4. In `sync_from_state()`, chiama prima `super` e usa il progresso per
@@ -218,7 +222,7 @@ usa invece la visibilità già gestita da `Collectible`.
 ## Mostra l'hotspot che corrisponde allo stato salvato del comodino.
 func sync_from_state(state: State) -> void:
     super.sync_from_state(state)
-    var opened := state.get_progress("ep01_cabin", "como") == "opened"
+    var opened := state.get_status("ep01_cabin", "como") == "opened"
     $como.visible = not opened
     $como_opened.visible = opened
 ```
@@ -250,15 +254,15 @@ di colonne variabile per riga. Nelle room si usa `row([...])`; l'API
 - Ogni passo indica `subject_id`: `player` per Churchill, oppure il `character_id`
   di un altro personaggio o l'`hotspot_id` di un oggetto.
 - `SAY`: il soggetto dice `text_key`; voce e posizione della battuta vengono dal suo `speaker_key`.
-- `WALK`: il soggetto cammina fino al bordo di `target_hotspot_id`; con `center_on_hotspot = true` raggiunge invece il centro orizzontale. Se l'ID è vuoto usa `target_x`. Da codice: `Step.walkTo("player", "sink", true)` centra il personaggio sul lavandino, mentre `Step.walkTo("player", "sink")` lo porta al bordo.
+- `WALK`: il soggetto cammina fino al bordo di `target_hotspot_id`; con `center_on_hotspot = true` raggiunge invece il centro orizzontale. Se l'ID è vuoto usa `target_x`. Da codice: `Step.walk_to("player", "sink", true)` centra il personaggio sul lavandino, mentre `Step.walk_to("player", "sink")` lo porta al bordo.
 - `ANIMATE`: personaggio oppure soggetto scenico con Visual AnimatedSprite2D o AnimationPlayer, con attesa facoltativa della conclusione.
 - `WAIT`: durata in secondi.
 - `LEAVE`: rimuove `item_id` dall'inventario, conservando la memoria della raccolta.
 - `ADD`: aggiunge `item_id` all'inventario, usando i controlli sul catalogo e sui duplicati di `GameState`.
-- `CHANGE_STATUS`: applica un progresso costruito da script con `changeStatus()`, usando la validazione di `GameState.set_progress()`.
+- `CHANGE_STATUS`: applica un progresso costruito da script con `change_status()`, usando la validazione di `GameState.set_status()`.
 - `CHANGE_ROOM`: stanza e ingresso nominato.
 - `HIDE`: nasconde il soggetto nella stanza corrente. Per una scomparsa salvata nei progressi
-  usa `changeStatus()` e ricostruisci la visibilità in `sync_from_state()`.
+  usa `change_status()` e ricostruisci la visibilità in `sync_from_state()`.
 
 Le animazioni cicliche devono partire senza attenderne il completamento.
 Per parlare e girarsi insieme si mettono `SAY` e `ANIMATE` nella stessa riga.
@@ -337,7 +341,7 @@ Queste API permettono il porting di una stanza alla volta. Gli algoritmi degli e
 
 ### Dati persistenti
 
-Conserva `get_progress(scope, oggetto)` e `changeStatus(scope, oggetto, stato)` per stati nominati e varianti. Per quantità, coordinate o sequenze parziali dichiara i campi in `ProgressSchema.DATA`:
+Conserva `get_status(scope, oggetto)` e `change_status(scope, oggetto, stato)` per stati nominati e varianti. Per quantità, coordinate o sequenze parziali dichiara i campi in `ProgressSchema.DATA`:
 
 ```gdscript
 ## Esempio: ogni campo dichiara tipo, valore iniziale e limiti.
@@ -352,7 +356,7 @@ const DATA := {
 }
 ```
 
-Leggi con `state.get_data(scope, campo)`; prepara la scrittura con `changeData(scope, campo, valore)`. Il runner valida l'intera riga prima degli effetti. I calcoli e le condizioni restano nella stanza; non usare `set_data()` mentre costruisci una sequenza. Se il calcolo dipende da prerequisiti che possono cambiare prima dell'esecuzione, aggiungi una condizione alla riga.
+Leggi con `state.get_data(scope, campo)`; prepara la scrittura con `change_data(scope, campo, valore)`. Il runner valida l'intera riga prima degli effetti. I calcoli e le condizioni restano nella stanza; non usare `set_data()` mentre costruisci una sequenza. Se il calcolo dipende da prerequisiti che possono cambiare prima dell'esecuzione, aggiungi una condizione alla riga.
 
 Il salvataggio v4 aggiunge `puzzle_data`, `player_mode`, `player_y` (quota dei piedi), `language`, `music_track` e `music_silent`. I precedenti file v4 ricevono i default per i campi assenti. Valori sconosciuti o invalidi vengono rifiutati prima di applicare modifiche. DATA è vuoto finché una stanza non richiede dati: le fixture passano uno schema esplicito al costruttore di GameState per verificare il contratto senza introdurre nuovi enigmi.
 
@@ -373,20 +377,20 @@ Usa `SceneSubject` su un Node2D per partecipare alle sequenze senza diventare cl
 
 | API ActionStep | Comportamento |
 | --- | --- |
-| `moveTo(subject, Vector2, seconds)` | Spostamento X/Y nelle coordinate del genitore, con attesa; aggiorna anche le coordinate logiche di Character |
-| `faceTo(subject, left)` | Orienta lo sprite senza camminare |
+| `move_to(subject, Vector2, seconds)` | Spostamento X/Y nelle coordinate del genitore, con attesa; aggiorna anche le coordinate logiche di Character |
+| `face_to(subject, left)` | Orienta lo sprite senza camminare |
 | `visibility(subject, visible)` | Mostra/nasconde anche soggetti inizialmente nascosti |
 | `animate(subject, animation, wait)` | Character, Visual AnimatedSprite2D o AnimationPlayer |
-| `fadeTo(subject, alpha, seconds)` | Dissolvenza indipendente dal movimento |
-| `changeData(scope, campo, valore)` | Scrittura validata e differita di un dato dell'enigma |
-| `playerMode(id)` | Cambia scena del protagonista, conservando centro, quota dei piedi e orientamento |
+| `fade_to(subject, alpha, seconds)` | Dissolvenza indipendente dal movimento |
+| `change_data(scope, campo, valore)` | Scrittura validata e differita di un dato dell'enigma |
+| `player_mode(id)` | Cambia scena del protagonista, conservando centro, quota dei piedi e orientamento |
 | `music(id, playing = true)` | Brano dell'episodio; ID vuoto per il default, false per il silenzio narrativo |
 | `camera(x, follow_player = false)` | Inquadratura su una X oppure ritorno al seguito del giocatore |
 | `shake(force, seconds)` | Scuotimento senza perdere centratura e scorrimento |
-| `emitParticles(subject, emitting)` | Avvia/ferma il figlio Particles CPUParticles2D o GPUParticles2D |
+| `emit_particles(subject, emitting)` | Avvia/ferma il figlio Particles CPUParticles2D o GPUParticles2D |
 | `screen(title_key, body_key, texture, to_menu = false)` | Presentazione con conferma esplicita, anche per crediti e finali |
 
-Le stanze ereditano gli helper `moveTo`, `faceTo`, `showObj` e `changeData`. Le animazioni cicliche non possono essere bloccanti. Cambio modalità, cambio stanza e SCREEN occupano righe dedicate; SCREEN richiede conferma. MOVE può essere abbinato a posa e dissolvenza; WALK gestisce autonomamente l'animazione di cammino. MOVE non applica i limiti di cammino, così può salire o uscire dal fondale. Per salvare lo stato di un oggetto, ricostruisci la trasformazione finale da progressi o dati persistenti in sync_from_state().
+Le stanze ereditano gli helper `move_to`, `face_to`, `show_obj` e `change_data`. Le animazioni cicliche non possono essere bloccanti. Cambio modalità, cambio stanza e SCREEN occupano righe dedicate; SCREEN richiede conferma. MOVE può essere abbinato a posa e dissolvenza; WALK gestisce autonomamente l'animazione di cammino. MOVE non applica i limiti di cammino, così può salire o uscire dal fondale. Per salvare lo stato di un oggetto, ricostruisci la trasformazione finale da progressi o dati persistenti in sync_from_state().
 
 Registra le modalità in `WorldCatalog.PLAYER_MODES`: ogni ID indica una scena Character con le animazioni richieste. L'identità del protagonista resta player. Registra i brani in `EpisodeDefinition.music_tracks`. Il silenzio narrativo è separato dalla preferenza ON/OFF della UI: una sequenza non può riattivare la musica disabilitata dal giocatore.
 

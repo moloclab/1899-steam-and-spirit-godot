@@ -19,7 +19,7 @@ func on_enter(state: State, entry: String, restoring: bool) -> Array[Row]:
 	entries_seen.append({"entry": entry, "restoring": restoring})
 	if restoring:
 		return []
-	return [row([changeData("test", "visits", state.get_data("test", "visits") + 1)], false)]
+	return [row([change_data("test", "visits", state.get_data("test", "visits") + 1)], false)]
 
 ## I limiti possono dipendere dai progressi; la fixture li controlla esplicitamente.
 func walk_bounds(_state: State) -> Vector2:
@@ -36,5 +36,5 @@ func approach_x(_state: State, _hotspot: Hotspot, _actor, _examining: bool, _ite
 ## Un attraversamento può avviare una sequenza narrativa una sola volta.
 func on_walk(state: State, previous: float, current: float) -> Array[Row]:
 	if previous < 180 and current >= 180 and state.get_data("test", "crossings") == 0:
-		return [row([changeData("test", "crossings", 1)], false)]
+		return [row([change_data("test", "crossings", 1)], false)]
 	return []

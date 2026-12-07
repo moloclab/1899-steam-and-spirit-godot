@@ -222,7 +222,7 @@ func _test_saves() -> void:
 		"L'aggiunta dei raccoglibili registra anche la raccolta persistente")
 	check(state.combine("ep01_cabin_magnet", "ep01_cabin_feather") == "ep01.inventory.magnet_feather.combine", "Ricetta simmetrica")
 	check(not state.add_item("ep01_cabin_magnet"), "Un componente consumato non è raccoglibile due volte")
-	state.set_progress("ep01_cabin", "sink", "key_revealed")
+	state.set_status("ep01_cabin", "sink", "key_revealed")
 	check(Saves.save_game(state, TEST_SAVE) == OK, "Scrittura versione 4")
 	check(Saves.save_game(state, TEST_SAVE) == OK, "Sovrascrittura del salvataggio esistente")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TEST_SAVE))
@@ -269,7 +269,7 @@ func _test_saves() -> void:
 	var defaults := valid.duplicate(true)
 	defaults.progress = {}
 	_write_json(defaults)
-	check(Saves.load_game(restored, TEST_SAVE) == OK and restored.get_progress("ep01_cabin", "sink") == "key_hidden", "Valori iniziali per progressi assenti")
+	check(Saves.load_game(restored, TEST_SAVE) == OK and restored.get_status("ep01_cabin", "sink") == "key_hidden", "Valori iniziali per progressi assenti")
 	var outside_room := valid.duplicate(true)
 	outside_room.room = "ep01_corridor"
 	outside_room.player_x = 9999
@@ -305,19 +305,19 @@ func _test_cabin() -> void:
 	_step()
 	await process_frame
 	await _finish_narrative()
-	check(game.state.get_progress("ep01_cabin", "sink") == "key_revealed" and not game.state.has_item("ep01_cabin_bottle"), "Bourbon consumato e chiave nello scarico")
+	check(game.state.get_status("ep01_cabin", "sink") == "key_revealed" and not game.state.has_item("ep01_cabin_bottle"), "Bourbon consumato e chiave nello scarico")
 	check(Saves.save_game(game.state, TEST_SAVE) == OK, "Salvataggio a metà enigma")
 	await _select_inventory("ep01_cabin_magnet_feather")
 	await _click(_hotspot_point("sink"))
 	_step()
 	await process_frame
-	check(game.state.has_item("ep01_cabin_key") and game.state.get_progress("ep01_cabin", "sink") == "key_retrieved", "Recupero della chiave")
+	check(game.state.has_item("ep01_cabin_key") and game.state.get_status("ep01_cabin", "sink") == "key_retrieved", "Recupero della chiave")
 	await _select_inventory("ep01_cabin_key")
 	await _click(_hotspot_point("door"))
 	_step()
 	await process_frame
 	await _finish_narrative()
-	check(game.state.room == "ep01_corridor" and game.state.get_progress("ep01_cabin", "door") == "unlocked", "Apertura della porta e uscita")
+	check(game.state.room == "ep01_corridor" and game.state.get_status("ep01_cabin", "door") == "unlocked", "Apertura della porta e uscita")
 	check(game.state.has_item("ep01_cabin_key") and game.state.player_x == 94, "Chiave conservata per il comodino e ingresso nominato")
 	await _interact("return")
 	check(game.state.room == "ep01_cabin" and game.state.player_x == 435, "Ritorno alla cabina")
@@ -325,7 +325,7 @@ func _test_cabin() -> void:
 	check(Saves.load_game(game.state, TEST_SAVE) == OK, "Ripresa del salvataggio intermedio")
 	game._load_room()
 	await process_frame
-	check(game.state.get_progress("ep01_cabin", "sink") == "key_revealed" and not game.state.has_item("ep01_cabin_key"), "Enigma ripristinato allo stadio salvato")
+	check(game.state.get_status("ep01_cabin", "sink") == "key_revealed" and not game.state.has_item("ep01_cabin_key"), "Enigma ripristinato allo stadio salvato")
 	check(not game.rooms.current_room.get_node("feather").visible
 		and game.rooms.current_room.get_node("calamaio").visible,
 		"Il calamaio senza penna resta visibile dopo combinazione e caricamento")
@@ -415,7 +415,7 @@ func _test_sequence_steps() -> void:
 	animation.wait_for_completion = false
 	# Conta i cambi di stato per verificare ordine e cancellazione delle azioni esplicite.
 	runner.state_changed.connect(func(): updates.count += 1)
-	var status_step := Step.changeStatus("ep01_cabin", "door", "unlocked")
+	var status_step := Step.change_status("ep01_cabin", "door", "unlocked")
 	var steps: Array[Row] = [Row.of([wait]), Row.of([walk]), Row.of([animation]), Row.of([status_step])]
 	runner.start(steps, game.state, game.rooms)
 	runner.advance_dialogue()

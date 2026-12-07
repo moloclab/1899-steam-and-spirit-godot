@@ -22,28 +22,28 @@ func say(subject: String, key: String) -> Step:
 	return Step.say(subject, key)
 
 ## Accoda una posa con soggetto esplicito; soltanto le animazioni finite possono richiedere l'attesa.
-func spriteTo(subject: String, animation: String, wait: bool = false) -> Step:
+func sprite_to(subject: String, animation: String, wait: bool = false) -> Step:
 	return Step.animate(subject, animation, wait)
 
 ## Accoda il cammino del soggetto esplicito fino al bordo o al centro di un hotspot.
-func walkTo(subject: String, hotspot: String, center: bool = false) -> Step:
-	return Step.walkTo(subject, hotspot, center)
+func walk_to(subject: String, hotspot: String, center: bool = false) -> Step:
+	return Step.walk_to(subject, hotspot, center)
 
 ## Rimuove un oggetto dall'inventario soltanto quando viene eseguita la riga.
-func leaveObj(item: String) -> Step:
-	return Step.leaveObj(item)
+func leave_obj(item: String) -> Step:
+	return Step.leave_obj(item)
 
 ## Aggiunge un oggetto all'inventario soltanto quando viene eseguita la riga.
-func addObj(item: String) -> Step:
-	return Step.addObj(item)
+func add_obj(item: String) -> Step:
+	return Step.add_obj(item)
 
 ## Cambia stanza durante l'esecuzione; il passaggio deve occupare una riga propria.
-func changeRoom(room_id: String, entry_id: String = "default") -> Step:
-	return Step.changeRoom(room_id, entry_id)
+func change_room(room_id: String, entry_id: String = "default") -> Step:
+	return Step.change_room(room_id, entry_id)
 
 ## Cambia un progresso soltanto quando viene eseguita la riga, usando lo schema dello stato.
-func changeStatus(scope: String, object_id: String, object_status: String) -> Step:
-	return Step.changeStatus(scope, object_id, object_status)
+func change_status(scope: String, object_id: String, object_status: String) -> Step:
+	return Step.change_status(scope, object_id, object_status)
 
 ## Le battute iniziali usano lo stesso motore delle interazioni; la stanza può aggiungere pose.
 func introduction(keys: Array[String]) -> Array[Row]:
@@ -128,20 +128,20 @@ func find_subject(subject_id: String) -> Node2D:
 	return null
 
 ## Comandi comuni: la stanza prepara dati, il runner applica gli effetti durante la sequenza.
-func moveTo(subject: String, destination: Vector2, seconds: float = 0.0) -> Step:
-	return Step.moveTo(subject, destination, seconds)
+func move_to(subject: String, destination: Vector2, seconds: float = 0.0) -> Step:
+	return Step.move_to(subject, destination, seconds)
 
 ## Guarda in una direzione senza avviare un nuovo cammino.
-func faceTo(subject: String, left: bool) -> Step:
-	return Step.faceTo(subject, left)
+func face_to(subject: String, left: bool) -> Step:
+	return Step.face_to(subject, left)
 
 ## Mostra un soggetto già presente nella scena, compresi quelli non selezionabili.
-func showObj(subject: String, visible_now: bool = true) -> Step:
+func show_obj(subject: String, visible_now: bool = true) -> Step:
 	return Step.visibility(subject, visible_now)
 
 ## Aggiorna un dato tipizzato soltanto all'esecuzione della riga.
-func changeData(scope: String, key: String, value: Variant) -> Step:
-	return Step.changeData(scope, key, value)
+func change_data(scope: String, key: String, value: Variant) -> Step:
+	return Step.change_data(scope, key, value)
 
 ## Gli indicatori durano fino alla prossima interazione e ignorano il mouse.
 func show_hotspots() -> void:

@@ -122,7 +122,7 @@ func _run() -> void:
 	act("door")
 	check(game.state.room == "ep01_cabin", "La porta chiusa impedisce il passaggio")
 	act("sink", "ep01_cabin_bottle")
-	check(game.state.get_progress("ep01_cabin", "sink") == "key_hidden", "Uso di una bottiglia non posseduta rifiutato")
+	check(game.state.get_status("ep01_cabin", "sink") == "key_hidden", "Uso di una bottiglia non posseduta rifiutato")
 	check_centered_touch("como", "down", "ep01.cabin.nightstand.interact")
 	check_centered_touch("oblo1", "back", "ep01.cabin.porthole.interact")
 	check_centered_touch("oblo2", "back", "ep01.cabin.porthole.interact")
@@ -139,16 +139,16 @@ func _run() -> void:
 		check(game.ui.speech_label.text == game._text(response)
 			and game.state.inventory.count("ep01_cabin_feather") == 1, "Il calamaio risponde al comando senza duplicare la penna")
 	act("sink", "ep01_cabin_bottle", true)
-	check(game.state.has_item("ep01_cabin_bottle") and game.state.get_progress("ep01_cabin", "sink") == "key_hidden", "La lente precede l'uso dell'oggetto selezionato")
+	check(game.state.has_item("ep01_cabin_bottle") and game.state.get_status("ep01_cabin", "sink") == "key_hidden", "La lente precede l'uso dell'oggetto selezionato")
 	# Costruire la sequenza non anticipa consumo o progresso.
 	pending = cabin.interact(game.state, "sink", "ep01_cabin_bottle")
 	check(not pending.is_empty() and game.state.has_item("ep01_cabin_bottle")
-		and game.state.get_progress("ep01_cabin", "sink") == "key_hidden",
+		and game.state.get_status("ep01_cabin", "sink") == "key_hidden",
 		"Preparare la sequenza del Bourbon non anticipa consumo o progresso")
 	# I requisiti vengono verificati all'ingresso dell'azione.
 	act("sink", "ep01_cabin_magnet_feather")
 	act("door", "ep01_cabin_key")
-	check(not game.state.has_item("ep01_cabin_key") and game.state.get_progress("ep01_cabin", "door") == "locked",
+	check(not game.state.has_item("ep01_cabin_key") and game.state.get_status("ep01_cabin", "door") == "locked",
 		"Attrezzo e chiave non posseduti non avviano recupero o sblocco")
 	# L'avvicinamento iniziale raggiunge il bordo; la mano aggiunge il centraggio nella sua azione.
 	var sink: Hotspot = game.rooms.find_hotspot("sink")
@@ -175,7 +175,7 @@ func _run() -> void:
 	# I clic durante il cammino non anticipano la battuta né gli effetti.
 	game.sequences.advance_dialogue()
 	check(not game.sequences.waiting_for_confirmation and game.rooms.actor.animation == &"walk"
-		and game.state.get_progress("ep01_cabin", "sink") == "key_hidden", "Il centraggio resta bloccante durante i clic")
+		and game.state.get_status("ep01_cabin", "sink") == "key_hidden", "Il centraggio resta bloccante durante i clic")
 	game._process(10)
 	check(is_equal_approx(game.rooms.actor.current_x, sink.position.x + sink.hit_size.x / 2.0), "Churchill raggiunge il centro del lavandino")
 	check(game.sequences.busy and game.rooms.actor.animation == &"back"
@@ -183,12 +183,12 @@ func _run() -> void:
 		and game.state.has_item("ep01_cabin_bottle"), "Prima battuta di spalle senza consumare il Bourbon")
 	game.sequences.advance_dialogue()
 	check(game.sequences.busy and not game.state.has_item("ep01_cabin_bottle")
-		and game.state.get_progress("ep01_cabin", "sink") == "key_hidden"
+		and game.state.get_status("ep01_cabin", "sink") == "key_hidden"
 		and game.ui.speech_label.text == game._text("ep01.cabin.sink.surprise"), "Seconda battuta consuma il Bourbon senza anticipare la chiave")
 	check(game.ui.save_buttons[0].disabled, "Salvataggio bloccato fra consumo e rivelazione della chiave")
 	game.sequences.advance_dialogue()
 	check(game.ui.speech_label.text == game._text("ep01.cabin.sink.key_found"), "Terza battuta rivela la chiave")
-	check(game.state.get_progress("ep01_cabin", "sink") == "key_revealed" and not game.state.has_item("ep01_cabin_bottle"), "Bottiglia consumata e chiave nello scarico")
+	check(game.state.get_status("ep01_cabin", "sink") == "key_revealed" and not game.state.has_item("ep01_cabin_bottle"), "Bottiglia consumata e chiave nello scarico")
 	check(not game.sequences.busy and game.ui.speech_label.visible, "Ultima battuta del Bourbon visibile senza clic aggiuntivo")
 	check_centered_touch("sink", "back", "ep01.cabin.sink.key_unreachable")
 	act("sink", "ep01_cabin_feather")
@@ -199,7 +199,7 @@ func _run() -> void:
 	# I requisiti della raccolta e dello sblocco vengono verificati all'ingresso.
 	game.state.remove_item("ep01_cabin_magnet_feather")
 	act("sink", "ep01_cabin_magnet_feather")
-	check(not game.state.has_item("ep01_cabin_key") and game.state.get_progress("ep01_cabin", "sink") == "key_revealed"
+	check(not game.state.has_item("ep01_cabin_key") and game.state.get_status("ep01_cabin", "sink") == "key_revealed"
 		and not game.sequences.busy, "Attrezzo perso prima del recupero non crea la chiave né modifica il lavandino")
 	game.state.add_item("ep01_cabin_magnet_feather")
 	game._start_actions(cabin.interact(game.state, "sink", "ep01_cabin_magnet_feather"))
@@ -212,7 +212,7 @@ func _run() -> void:
 	check(game.state.inventory.count("ep01_cabin_key") == 1, "Recupero della chiave senza duplicazione")
 	game.state.remove_item("ep01_cabin_key")
 	act("door", "ep01_cabin_key")
-	check(game.state.room == "ep01_cabin" and game.state.get_progress("ep01_cabin", "door") == "locked"
+	check(game.state.room == "ep01_cabin" and game.state.get_status("ep01_cabin", "door") == "locked"
 		and not game.sequences.busy, "Chiave persa prima dello sblocco non apre la porta né cambia stanza")
 	game.state.add_item("ep01_cabin_key")
 	game._start_actions(cabin.interact(game.state, "door", "ep01_cabin_key"))
@@ -220,7 +220,7 @@ func _run() -> void:
 	var door: Hotspot = game.rooms.find_hotspot("door")
 	check(game.sequences.busy and game.state.room == "ep01_cabin" and game.rooms.actor.animation == &"back"
 		and is_equal_approx(game.rooms.actor.current_x, door.position.x + door.hit_size.x / 2.0)
-		and game.state.has_item("ep01_cabin_key") and game.state.get_progress("ep01_cabin", "door") == "unlocked"
+		and game.state.has_item("ep01_cabin_key") and game.state.get_status("ep01_cabin", "door") == "unlocked"
 		and game.ui.speech_label.text == game._text("ep01.cabin.door.exit"), "Finalmente viene pronunciato nella cabina prima del passaggio")
 	game.sequences.advance_dialogue()
 	check(game.state.room == "ep01_corridor" and game.state.has_item("ep01_cabin_key"), "La chiave resta disponibile per il comodino dopo l'uscita")
@@ -230,7 +230,7 @@ func _run() -> void:
 	check(game.state.room == "ep01_cabin" and not game.rooms.find_hotspot("bottle"), "Rientro senza far riapparire gli oggetti raccolti")
 	# Porta prima del comodino: il secondo uso consuma la chiave e lascia il comodino aperto.
 	act("como", "ep01_cabin_key")
-	check(game.state.get_progress("ep01_cabin", "como") == "opened" and not game.state.has_item("ep01_cabin_key"),
+	check(game.state.get_status("ep01_cabin", "como") == "opened" and not game.state.has_item("ep01_cabin_key"),
 		"Il comodino consuma la chiave quando la porta e gia aperta")
 	check(game.rooms.find_hotspot("como") == null and game.rooms.find_hotspot("como_opened") != null,
 		"Il comodino aperto sostituisce quello chiuso anche come bersaglio")
@@ -242,7 +242,7 @@ func _run() -> void:
 	game._load_room()
 	check(game.rooms.find_hotspot("map") == null and game.rooms.find_hotspot("map_without_magnet") != null,
 		"Il caricamento ripristina la mappa senza calamita")
-	check(game.state.get_progress("ep01_cabin", "sink") == "key_revealed" and not game.state.has_item("ep01_cabin_key"), "Ripristino dell'enigma precedente al recupero della chiave")
+	check(game.state.get_status("ep01_cabin", "sink") == "key_revealed" and not game.state.has_item("ep01_cabin_key"), "Ripristino dell'enigma precedente al recupero della chiave")
 	act("door")
 	check(game.state.room == "ep01_cabin", "Il caricamento ripristina la porta chiusa")
 	act("interphone", "ep01_cabin_feather")
@@ -278,13 +278,13 @@ func _run() -> void:
 	check(game.rooms.find_hotspot("bottle") == bottle, "Sincronizzazione ripristina il bersaglio senza ricostruire la lista")
 	# Usare la chiave prima sul comodino e poi sulla variante aperta la conserva per la porta.
 	game.state = State.new()
-	game.state.set_progress("ep01_cabin", "sink", "key_retrieved")
+	game.state.set_status("ep01_cabin", "sink", "key_retrieved")
 	game.state.add_item("ep01_cabin_key")
 	game._load_room()
 	for target in ["como", "como_opened"]:
 		act(target, "ep01_cabin_key")
-		check(game.state.get_progress("ep01_cabin", "como") == "opened" and game.state.has_item("ep01_cabin_key")
-			and game.state.get_progress("ep01_cabin", "door") == "locked", "Il comodino conserva la chiave per la porta")
+		check(game.state.get_status("ep01_cabin", "como") == "opened" and game.state.has_item("ep01_cabin_key")
+			and game.state.get_status("ep01_cabin", "door") == "locked", "Il comodino conserva la chiave per la porta")
 	# Il salvataggio conserva l'apertura del comodino e il possesso della chiave.
 	check(Saves.save_game(game.state, TEST_SAVE) == OK, "Salvataggio con comodino aperto")
 	game.state = State.new()
@@ -293,8 +293,8 @@ func _run() -> void:
 	check(game.rooms.find_hotspot("como") == null, "Il caricamento lascia nascosto il comodino chiuso")
 	check_centered_touch("como_opened", "down", "ep01.cabin.nightstand.opened")
 	act("door", "ep01_cabin_key")
-	check(game.state.room == "ep01_corridor" and game.state.get_progress("ep01_cabin", "door") == "unlocked"
-		and game.state.get_progress("ep01_cabin", "como") == "opened" and not game.state.has_item("ep01_cabin_key"),
+	check(game.state.room == "ep01_corridor" and game.state.get_status("ep01_cabin", "door") == "unlocked"
+		and game.state.get_status("ep01_cabin", "como") == "opened" and not game.state.has_item("ep01_cabin_key"),
 		"La porta consuma la chiave quando il comodino e gia aperto, anche dopo il caricamento")
 	game.queue_free()
 	await process_frame

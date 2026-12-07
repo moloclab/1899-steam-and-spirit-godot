@@ -85,6 +85,8 @@ Gli indizi spariscono alla prossima interazione. Il menu sospende sequenze, anim
 | `scenes/characters/churchill.tscn` | Personaggio giocante riutilizzabile con animazioni già configurate |
 
 I componenti ricevono stato e dipendenze esplicitamente, senza singleton.
+Le API usano snake_case: `get_status()` legge, `set_status()` modifica subito e
+`change_status()` prepara un effetto da eseguire nella sequenza.
 Le risorse descrivono i contenuti e restano condivise; le mutazioni della partita
 appartengono a `GameState`. Nessun nodo della stanza viene scritto nel salvataggio.
 

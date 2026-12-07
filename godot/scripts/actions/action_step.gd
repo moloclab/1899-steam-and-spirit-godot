@@ -50,7 +50,7 @@ var progress_object_status := ""
 
 
 ## Cammino bloccante del soggetto esplicito verso il bordo o il centro di un hotspot della stanza.
-static func walkTo(subject: String, hotspot_id: String, center: bool = false) -> ActionStep:
+static func walk_to(subject: String, hotspot_id: String, center: bool = false) -> ActionStep:
 	var step := ActionStep.new()
 	step.kind = Kind.WALK
 	step.subject_id = subject
@@ -75,21 +75,21 @@ static func animate(subject: String, animation: String, wait: bool = false) -> A
 	return step
 
 ## Accoda la rimozione dall'inventario senza richiedere lo stato allo script della stanza.
-static func leaveObj(item: String) -> ActionStep:
+static func leave_obj(item: String) -> ActionStep:
 	var step := ActionStep.new()
 	step.kind = Kind.LEAVE
 	step.item_id = item
 	return step
 
 ## Accoda l'aggiunta all'inventario; il catalogo e i duplicati vengono gestiti dallo stato.
-static func addObj(item: String) -> ActionStep:
+static func add_obj(item: String) -> ActionStep:
 	var step := ActionStep.new()
 	step.kind = Kind.ADD
 	step.item_id = item
 	return step
 
 ## Accoda il passaggio a una stanza e al suo ingresso nominato, senza ripetere battute.
-static func changeRoom(room_id: String, entry_id: String = "default") -> ActionStep:
+static func change_room(room_id: String, entry_id: String = "default") -> ActionStep:
 	var step := ActionStep.new()
 	step.kind = Kind.CHANGE_ROOM
 	step.destination_room = room_id
@@ -97,7 +97,7 @@ static func changeRoom(room_id: String, entry_id: String = "default") -> ActionS
 	return step
 
 ## Accoda lo stato di un oggetto senza modificare subito la partita.
-static func changeStatus(scope: String, object_id: String, object_status: String) -> ActionStep:
+static func change_status(scope: String, object_id: String, object_status: String) -> ActionStep:
 	if not Progress.accepts(scope, object_id, object_status):
 		push_error("Stato oggetto sconosciuto: %s.%s → %s" % [scope, object_id, object_status])
 		return null
@@ -109,7 +109,7 @@ static func changeStatus(scope: String, object_id: String, object_status: String
 	return step
 
 ## Uno spostamento scenico interpola posizione e attende la durata, senza applicare limiti di cammino.
-static func moveTo(subject: String, position: Vector2, duration: float = 0.0) -> ActionStep:
+static func move_to(subject: String, position: Vector2, duration: float = 0.0) -> ActionStep:
 	var step := ActionStep.new()
 	step.kind = Kind.MOVE
 	step.subject_id = subject
@@ -118,7 +118,7 @@ static func moveTo(subject: String, position: Vector2, duration: float = 0.0) ->
 	return step
 
 ## L'orientamento si applica al personaggio o allo sprite Visual di un soggetto scenico.
-static func faceTo(subject: String, left: bool) -> ActionStep:
+static func face_to(subject: String, left: bool) -> ActionStep:
 	var step := ActionStep.new()
 	step.kind = Kind.FACE
 	step.subject_id = subject
@@ -134,7 +134,7 @@ static func visibility(subject: String, visible_now: bool) -> ActionStep:
 	return step
 
 ## La validazione usa lo schema della partita quando la riga viene eseguita.
-static func changeData(scope: String, key: String, value: Variant) -> ActionStep:
+static func change_data(scope: String, key: String, value: Variant) -> ActionStep:
 	var step := ActionStep.new()
 	step.kind = Kind.CHANGE_DATA
 	step.data_scope = scope
@@ -143,7 +143,7 @@ static func changeData(scope: String, key: String, value: Variant) -> ActionStep
 	return step
 
 ## Sceglie una scena Character registrata, mantenendo posizione e identificativo player.
-static func playerMode(mode: String) -> ActionStep:
+static func player_mode(mode: String) -> ActionStep:
 	var step := ActionStep.new()
 	step.kind = Kind.PLAYER_MODE
 	step.mode_id = mode
@@ -174,7 +174,7 @@ static func shake(force: float, duration: float) -> ActionStep:
 	return step
 
 ## Avvia o ferma un emettitore configurato nella scena, senza creare un motore di particelle parallelo.
-static func emitParticles(subject: String, emitting: bool) -> ActionStep:
+static func emit_particles(subject: String, emitting: bool) -> ActionStep:
 	var step := ActionStep.new()
 	step.kind = Kind.EMIT
 	step.subject_id = subject
@@ -192,7 +192,7 @@ static func screen(title_key: String, body_key: String, texture: Texture2D = nul
 	return step
 
 ## Interpola l'opacità della scenografia senza cambiare la visibilità o lo stato persistente.
-static func fadeTo(subject: String, alpha: float, duration: float) -> ActionStep:
+static func fade_to(subject: String, alpha: float, duration: float) -> ActionStep:
 	var step := ActionStep.new()
 	step.kind = Kind.FADE
 	step.subject_id = subject

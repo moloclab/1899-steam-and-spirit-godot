@@ -43,12 +43,12 @@ func _init(starting_episode: String = WorldCatalog.DEFAULT_EPISODE, puzzle_schem
 	enter_room(episode.initial_room, episode.initial_entry)
 
 ## Legge lo stato nominato dell'oggetto. Un oggetto sconosciuto restituisce una stringa vuota.
-func get_progress(scope: String, object_id: String) -> String:
+func get_status(scope: String, object_id: String) -> String:
 	var objects: Dictionary = progress.get(scope, {})
 	return objects.get(object_id, "")
 
-## Registra lo stato nominato se è previsto per l'oggetto.
-func set_progress(scope: String, object_id: String, object_status: String) -> bool:
+## Modifica immediatamente lo stato nominato, se è previsto per l'oggetto.
+func set_status(scope: String, object_id: String, object_status: String) -> bool:
 	if not Progress.accepts(scope, object_id, object_status):
 		push_error("Stato oggetto non valido: %s.%s → %s" % [scope, object_id, object_status])
 		return false
