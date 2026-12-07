@@ -116,18 +116,18 @@ func _open_inventory(id: String) -> void:
 	var button: Button = game.ui.inventory_row.get_child(index)
 	await _click(button.get_global_rect().get_center())
 	var texture: Texture2D = game.ui.action_menu.picture.texture
-	check(game.ui.action_menu.visible and texture != null and texture.resource_path.ends_with("/panel_hand.png"), "Pannello mano aperto: " + id)
+	check(game.ui.action_menu.visible and texture != null and texture.resource_path.ends_with("/panel_combine.png"), "Pannello combina aperto: " + id)
 	var panel: Rect2 = game.ui.action_menu.get_global_rect()
 	var expected_bottom := button.get_global_rect().get_center().round() + Vector2(0, 4)
 	check(Vector2(panel.get_center().x, panel.end.y) == expected_bottom, "Bordo inferiore centrato e abbassato di 4 px: " + id)
 	check(game.selected_item == previous_selection and not game.ui.speech_label.visible, "Il pannello attende la scelta: " + id)
 
-## La mano prepara l'oggetto per l'uso senza recitare la descrizione.
+## Combina prepara l'oggetto per l'uso senza recitare la descrizione.
 func _select_inventory(id: String) -> void:
 	await _open_inventory(id)
 	await _choose()
 	check(game.selected_item == id, "Oggetto selezionato: " + id)
-	check(not game.ui.action_menu.visible and not game.ui.speech_label.visible, "La mano chiude il pannello senza descrivere: " + id)
+	check(not game.ui.action_menu.visible and not game.ui.speech_label.visible, "Combina chiude il pannello senza descrivere: " + id)
 
 ## Verifica chiavi dei testi, risorse e ingressi senza ripetere gli elenchi del catalogo nei test.
 func _test_catalogs() -> void:
@@ -608,17 +608,23 @@ func _test_room_scenes() -> void:
 		actor.place(x, game.rooms.current_room.definition.floor_y)
 		actor.flip_h = x <= 237
 		game.interactions.request(sink, "", true, game.rooms)
-		check(is_equal_approx(actor.target_x, 197 if x <= 237 else 277), "La richiesta sceglie il bordo dal lato di arrivo")
+		# Idle occupa [14, 60] rispetto al nodo: centro visivo a +15 dal centro logico.
+		var from_left: bool = x + 15 <= 237
+		check(is_equal_approx(actor.target_x, 181 if from_left else 263), "La richiesta compensa larghezza e offset della posa ferma")
 		_step()
 		check(actor.has_arrived(), "Churchill raggiunge il bordo e completa l'avvicinamento")
-		check(actor.flip_h == (x > 237), "Dopo l'esame Churchill guarda l'oggetto anche senza camminare")
+		check(actor.flip_h == not from_left, "Dopo l'esame Churchill guarda l'oggetto anche senza camminare")
+		# La grafica deve toccare il bordo corretto da entrambi i lati, senza sovrapposizioni.
+		var visual_edge: float = actor.position.x + actor.offset.x + (46 if from_left else 0)
+		check(is_equal_approx(visual_edge, 219 if from_left else 255), "La posa ferma tocca il bordo visivo da entrambi i lati")
 		# Anche l'interazione corregge una posa iniziale rivolta dalla parte opposta.
 		actor.flip_h = not actor.flip_h
 		game.interactions.request(sink, "", false, game.rooms)
 		_step()
-		check(actor.flip_h == (x > 237), "Dopo l'interazione Churchill guarda l'oggetto")
+		check(actor.flip_h == not from_left, "Dopo l'interazione Churchill guarda l'oggetto")
 	actor.place(24, game.rooms.current_room.definition.floor_y)
-	sink.position.x = 20
+	# Il centro visivo del giocatore e a 39: il bersaglio deve restare alla sua destra.
+	sink.position.x = 30
 	game.interactions.request(sink, "", true, game.rooms)
 	check(actor.target_x == 24, "La destinazione rispetta i limiti percorribili della stanza")
 	game.interactions.cancel(game.rooms)

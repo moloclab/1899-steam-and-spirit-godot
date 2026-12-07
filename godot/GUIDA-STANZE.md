@@ -110,6 +110,11 @@ IT/EN separate da `|`: il catalogo ne sceglie una casualmente a ogni richiesta.
 Per una risposta specifica imposta la relativa chiave nella scena; una stringa vuota
 non mostra battute.
 
+Il pannello degli oggetti nell'inventario usa il tipo `combine` e la grafica
+`assets/graphics/ui/panel_combine.png`, distinto dalla mano degli hotspot nella stanza.
+La scelta combina seleziona l'oggetto per l'uso; il clic su un altro oggetto
+dell'inventario esegue direttamente la combinazione. La lente mostra la descrizione.
+
 La radice contiene `definition` e `inventory_definitions`. L'elenco delle definizioni
 inventario include anche oggetti ottenuti da enigmi o combinazioni, come chiave e
 penna magnetica. Il catalogo lo legge dalle scene registrate in `WorldCatalog.ROOM_SCENES`
@@ -156,6 +161,11 @@ Controlla il possesso dell'oggetto richiesto e il progresso corrente prima
 di costruire il ramo che risolve l'enigma. Churchill si avvicina al bordo
 dell'hotspot per l'interazione. Se serve centrarlo, aggiungi una riga
 `row([walk_to("player", hotspot_id, true)])` prima della posa.
+
+L'avvicinamento al bordo passa da `Character.approach_position(hotspot, center)`:
+usa larghezza e offset della posa ferma per compensare lo scarto dal centro logico.
+In questo modo la distanza visiva coincide arrivando da entrambi i lati, anche
+durante la camminata. `center = true` conserva l'asse logico delle pose narrative.
 
 Le API usano snake_case. `get_status()` legge lo stato nominato, `set_status()`
 lo modifica immediatamente e `change_status()` prepara un passo della sequenza.

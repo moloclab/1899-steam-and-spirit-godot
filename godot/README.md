@@ -50,9 +50,9 @@ Il gioco usa il **mouse**; tastiera e controller non interagiscono con il mondo.
 | Aprire le scelte | Clic sinistro su un oggetto, persona o uscita |
 | Esaminare | Lente nel pannello oppure tasto destro sull'oggetto |
 | Interagire | Mano, bocca o porta nel pannello |
-| Selezionare un oggetto | Mano nel pannello dell'inventario |
+| Selezionare un oggetto | Combina nel pannello dell'inventario |
 | Usare l'oggetto selezionato | Clic sul bersaglio nella stanza |
-| Combinare | Seleziona il primo oggetto con la mano e clicca sul secondo |
+| Combinare | Seleziona il primo oggetto con Combina e clicca sul secondo |
 | Annullare la selezione | Clic sul pavimento |
 | Pausa, salva, carica, lingua, musica | Bussola |
 | Indizi hotspot | Pulsante nel pannello della bussola |

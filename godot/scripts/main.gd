@@ -267,10 +267,11 @@ func _inventory_click(item: String, button: Button) -> void:
 		return
 	_menu_inventory_item = item
 	var center := button.get_global_rect().get_center()
-	ui.action_menu.open(ui.get_global_transform().affine_inverse() * center, "hand", true)
+	# Nell'inventario l'icona combina distingue la selezione dalla mano usata nella stanza.
+	ui.action_menu.open(ui.get_global_transform().affine_inverse() * center, "combine", true)
 
 ## Riceve la scelta dal pannello: true indica la lente, false l'interazione.
-## Gli oggetti della stanza richiedono avvicinamento.
+## Nell'inventario combina seleziona l'oggetto; nella stanza la mano richiede avvicinamento.
 func _choose_action(examine: bool) -> void:
 	ui.speech_label.hide()
 	# Copia il bersaglio prima di chiudere il menu; il clic sulla scelta non passa alla stanza.

@@ -157,20 +157,20 @@ func _run() -> void:
 		game.rooms.actor.place(100, cabin.definition.floor_y)
 		game.selected_item = "ep01_cabin_bottle" if examining else ""
 		game._request(sink, examining)
-		check(is_equal_approx(game.rooms.actor.target_x, sink.approach_position(100, game.rooms.actor.half_width)),
+		check(is_equal_approx(game.rooms.actor.target_x, game.rooms.actor.approach_position(sink)),
 			"Esame e mano iniziano al bordo")
 	# Anche il Bourbon raggiunge prima il bordo; il centraggio appartiene alla sua azione.
 	game.rooms.actor.place(100, cabin.definition.floor_y)
 	game.selected_item = "ep01_cabin_bottle"
 	game._request(sink, false)
-	check(is_equal_approx(game.rooms.actor.target_x, sink.approach_position(100, game.rooms.actor.half_width)), "La richiesta del Bourbon punta al bordo del lavandino")
+	check(is_equal_approx(game.rooms.actor.target_x, game.rooms.actor.approach_position(sink)), "La richiesta del Bourbon punta al bordo del lavandino")
 	game._process(0.1)
 	check(not game.sequences.busy and game.rooms.actor.animation == &"walk"
 		and game.state.has_item("ep01_cabin_bottle"), "Il solo avvicinamento precede la sequenza del Bourbon")
 	game._process(10)
 	check(game.sequences.busy and game.rooms.actor.animation == &"walk"
 		and not game.sequences.waiting_for_confirmation
-		and is_equal_approx(game.rooms.actor.current_x, sink.approach_position(100, game.rooms.actor.half_width))
+		and is_equal_approx(game.rooms.actor.current_x, game.rooms.actor.approach_position(sink))
 		and is_equal_approx(game.rooms.actor.target_x, sink.position.x + sink.hit_size.x / 2.0)
 		and game.state.has_item("ep01_cabin_bottle"), "La prima riga avvia il centraggio dal bordo senza consumare il Bourbon")
 	# I clic durante il cammino non anticipano la battuta né gli effetti.

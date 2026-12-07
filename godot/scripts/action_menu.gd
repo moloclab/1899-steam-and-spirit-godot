@@ -51,7 +51,7 @@ func _choice(at: Vector2, examine: bool) -> Button:
 	return button
 
 ## Allinea al punto at il cerchio del pannello o, nell'inventario, porta il bordo inferiore 4 px più in basso.
-## kind seleziona il PNG hand/mouth/exit; le icone non mostrano tooltip.
+## kind seleziona il PNG hand/mouth/exit per la stanza, combine per l'inventario; le icone non mostrano tooltip.
 func open(at: Vector2, kind: String, align_bottom: bool = false) -> void:
 	picture.texture = load("res://assets/graphics/ui/panel_%s.png" % kind)
 	# Il menu resta interamente dentro la finestra, anche vicino ai bordi e all'inventario.

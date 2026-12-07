@@ -64,7 +64,7 @@ func _run() -> void:
 	check(game.sequences.waiting_for_confirmation and game.ui.save_buttons[0].disabled, "Riga immediata attende il clic e protegge il salvataggio")
 	click()
 	var target: Hotspot = game.rooms.find_hotspot("como")
-	check(game.rooms.actor.target_x == target.approach_position(game.rooms.actor.current_x, game.rooms.actor.half_width), "Riga 2 raggiunge il bordo del comodino")
+	check(game.rooms.actor.target_x == game.rooms.actor.approach_position(target), "Riga 2 raggiunge il bordo del comodino")
 	check(not game.ui.speech_label.visible, "Avvio del cammino chiude la battuta precedente")
 	click()
 	check(not game.sequences.waiting_for_confirmation, "Clic durante il cammino ignorato")

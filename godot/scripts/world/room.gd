@@ -111,7 +111,7 @@ func can_walk(_state: State) -> bool:
 
 ## Offre una posizione alternativa per bersagli remoti o dietro una barriera.
 func approach_x(_state: State, hotspot: Hotspot, actor, _examining: bool, _item_id: String) -> float:
-	return hotspot.approach_position(actor.current_x, actor.half_width)
+	return actor.approach_position(hotspot)
 
 ## Gli eventi attraversati durante il cammino libero restano regole narrative della stanza.
 func on_walk(_state: State, _previous_x: float, _current_x: float) -> Array[Row]:
