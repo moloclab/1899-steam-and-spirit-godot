@@ -39,3 +39,54 @@ static func normalize(data: Variant) -> Dictionary:
 				return {}
 			result[scope][object_id] = object_status
 	return result
+
+## Dati degli enigmi dichiarati per ambito e campo. Le stanze future aggiungeranno qui i propri schemi.
+## Ogni campo dichiara type, default e, per i numeri, min/max; enum limita le stringhe quando presente.
+const DATA := {}
+
+## Ogni partita riceve valori iniziali indipendenti dalle risorse condivise.
+static func data_defaults(schema: Dictionary = DATA) -> Dictionary:
+	var result := {}
+	for scope in schema:
+		result[scope] = {}
+		for key in schema[scope]:
+			result[scope][key] = schema[scope][key].default
+	return result
+
+## JSON decodifica numeri come float: per gli interi escludiamo frazioni, valori infiniti e booleani.
+static func accepts_data(scope: String, key: String, value: Variant, schema: Dictionary = DATA) -> bool:
+	if not schema.has(scope) or not schema[scope].has(key):
+		return false
+	var spec: Dictionary = schema[scope][key]
+	match spec.type:
+		"int", "float":
+			if not (value is int or value is float) or not is_finite(float(value)):
+				return false
+			if spec.type == "int" and float(value) != floorf(float(value)):
+				return false
+			return value >= spec.min and value <= spec.max
+		"bool":
+			return value is bool
+		"string":
+			return value is String and value.length() <= spec.get("max_length", 256) and (not spec.has("enum") or value in spec.enum)
+	return false
+
+## I campi assenti ricevono il default; ID, tipi o valori sconosciuti invalidano tutto il blocco.
+## Il risultato esplicito distingue un blocco valido vuoto da un errore.
+static func normalize_data(data: Variant, schema: Dictionary = DATA) -> Dictionary:
+	if not data is Dictionary:
+		return {"valid": false}
+	var result := data_defaults(schema)
+	for scope in data:
+		if not scope is String or not schema.has(scope) or not data[scope] is Dictionary:
+			return {"valid": false}
+		for key in data[scope]:
+			var value: Variant = data[scope][key]
+			if not key is String or not accepts_data(scope, key, value, schema):
+				return {"valid": false}
+			if schema[scope][key].type == "int":
+				value = int(value)
+			elif schema[scope][key].type == "float":
+				value = float(value)
+			result[scope][key] = value
+	return {"valid": true, "data": result}

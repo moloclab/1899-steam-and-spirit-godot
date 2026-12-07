@@ -79,10 +79,14 @@ func _ready() -> void:
 	var ids := {}
 	for node in find_children("*", "", true, false):
 		if node is Hotspot:
-			if node.hotspot_id.is_empty() or ids.has(node.hotspot_id):
+			if node.hotspot_id.is_empty() or ids.has(node.hotspot_id) or node.hotspot_id == "player":
 				push_error("ID hotspot vuoto o duplicato in %s: %s" % [definition.room_id, node.hotspot_id])
 			ids[node.hotspot_id] = true
 			_cached_hotspots.append(node)
+		elif node is SceneSubject:
+			if node.subject_id.is_empty() or ids.has(node.subject_id) or node.subject_id == "player":
+				push_error("ID soggetto vuoto o duplicato in %s: %s" % [definition.room_id, node.subject_id])
+			ids[node.subject_id] = true
 
 ## La lista resta stabile; visibilità e validità vengono rivalutate a ogni richiesta.
 func hotspots(visible_only: bool = true) -> Array[Node2D]:
@@ -92,3 +96,69 @@ func hotspots(visible_only: bool = true) -> Array[Node2D]:
 			and is_ancestor_of(hotspot) and (not visible_only or hotspot.is_visible_in_tree()):
 			result.append(hotspot)
 	return result
+
+## Prepara eventi d'ingresso dopo la sincronizzazione; il ripristino non ripete gli effetti narrativi.
+func on_enter(_state: State, _entry_id: String, _restoring: bool) -> Array[Row]:
+	return []
+
+## Le stanze possono restringere la corsia in base agli enigmi senza modificare il motore.
+func walk_bounds(_state: State) -> Vector2:
+	return Vector2(definition.walk_margin, definition.width - definition.walk_margin)
+
+## Blocca il movimento libero e l'avvicinamento, lasciando possibili esame e interazione.
+func can_walk(_state: State) -> bool:
+	return true
+
+## Offre una posizione alternativa per bersagli remoti o dietro una barriera.
+func approach_x(_state: State, hotspot: Hotspot, actor, _examining: bool, _item_id: String) -> float:
+	return hotspot.approach_position(actor.current_x, actor.half_width)
+
+## Gli eventi attraversati durante il cammino libero restano regole narrative della stanza.
+func on_walk(_state: State, _previous_x: float, _current_x: float) -> Array[Row]:
+	return []
+
+## Le sequenze risolvono anche soggetti nascosti; la selezionabilità resta responsabilità degli hotspot.
+func find_subject(subject_id: String) -> Node2D:
+	for node in hotspots(false):
+		if node.hotspot_id == subject_id:
+			return node
+	for node in find_children("*", "Node2D", true, false):
+		if node is SceneSubject and node.subject_id == subject_id:
+			return node
+	return null
+
+## Comandi comuni: la stanza prepara dati, il runner applica gli effetti durante la sequenza.
+func moveTo(subject: String, destination: Vector2, seconds: float = 0.0) -> Step:
+	return Step.moveTo(subject, destination, seconds)
+
+## Guarda in una direzione senza avviare un nuovo cammino.
+func faceTo(subject: String, left: bool) -> Step:
+	return Step.faceTo(subject, left)
+
+## Mostra un soggetto già presente nella scena, compresi quelli non selezionabili.
+func showObj(subject: String, visible_now: bool = true) -> Step:
+	return Step.visibility(subject, visible_now)
+
+## Aggiorna un dato tipizzato soltanto all'esecuzione della riga.
+func changeData(scope: String, key: String, value: Variant) -> Step:
+	return Step.changeData(scope, key, value)
+
+## Gli indicatori durano fino alla prossima interazione e ignorano il mouse.
+func show_hotspots() -> void:
+	clear_hotspots()
+	for hotspot in hotspots():
+		var marker := Polygon2D.new()
+		marker.name = "HotspotHint"
+		marker.set_meta("hotspot_hint", true)
+		marker.position = hotspot.hit_size / 2.0
+		marker.polygon = PackedVector2Array([Vector2(0, -4), Vector2(4, 0), Vector2(0, 4), Vector2(-4, 0)])
+		marker.color = Color("e5bf73")
+		marker.z_index = 10
+		hotspot.add_child(marker)
+
+## Rimuove immediatamente gli indizi senza alterare hotspot o grafica degli oggetti.
+func clear_hotspots() -> void:
+	for node in find_children("*", "Polygon2D", true, false):
+		if node.has_meta("hotspot_hint"):
+			node.get_parent().remove_child(node)
+			node.queue_free()

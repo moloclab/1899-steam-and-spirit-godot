@@ -11,7 +11,9 @@ const VERSION := 4
 static func snapshot(state: State) -> Dictionary:
 	return {"version": VERSION, "inventory": state.inventory.duplicate(),
 		"collected": state.collected.duplicate(), "progress": state.progress.duplicate(true),
-		"episode": state.episode_id, "room": state.room, "player_x": state.player_x}
+		"puzzle_data": state.puzzle_data.duplicate(true), "player_mode": state.player_mode,
+		"music_track": state.music_track, "music_silent": state.music_silent, "language": state.language,
+		"episode": state.episode_id, "room": state.room, "player_x": state.player_x, "player_y": state.player_y}
 
 ## Scrive prima un temporaneo: un errore di scrittura non tronca il salvataggio precedente.
 static func save_game(state: State, path: String = SAVE_PATH) -> Error:
@@ -53,8 +55,25 @@ static func load_game(state: State, path: String = SAVE_PATH) -> Error:
 		return ERR_FILE_CORRUPT
 	if not (data.get("player_x") is float or data.get("player_x") is int) or not is_finite(float(data.player_x)):
 		return ERR_FILE_CORRUPT
+	var loaded_y: Variant = data.get("player_y", WorldCatalog.get_room(data.room).floor_y)
+	if not (loaded_y is float or loaded_y is int) or not is_finite(float(loaded_y)):
+		return ERR_FILE_CORRUPT
 	var loaded_progress := Progress.normalize(data.get("progress"))
 	if loaded_progress.is_empty():
+		return ERR_FILE_CORRUPT
+	# I salvataggi v4 già presenti non contengono ancora questi campi: usano i default.
+	var loaded_data := Progress.normalize_data(data.get("puzzle_data", {}), state.data_schema)
+	var loaded_mode: Variant = data.get("player_mode", "normal")
+	var loaded_language: Variant = data.get("language", "it")
+	if not loaded_language is String or loaded_language not in ["it", "en"]:
+		return ERR_FILE_CORRUPT
+	var loaded_track: Variant = data.get("music_track", "")
+	var loaded_silent: Variant = data.get("music_silent", false)
+	if not loaded_silent is bool:
+		return ERR_FILE_CORRUPT
+	if not loaded_track is String or (not loaded_track.is_empty() and not WorldCatalog.get_episode(data.episode).music_tracks.has(loaded_track)):
+		return ERR_FILE_CORRUPT
+	if not loaded_data.valid or not loaded_mode is String or not WorldCatalog.PLAYER_MODES.has(loaded_mode):
 		return ERR_FILE_CORRUPT
 	var loaded_inventory: Array[String] = []
 	var loaded_collected: Array[String] = []
@@ -66,9 +85,16 @@ static func load_game(state: State, path: String = SAVE_PATH) -> Error:
 		if not item is String or not Items.has_item(item) or not Items.ITEMS[item].collectible or item in loaded_collected:
 			return ERR_FILE_CORRUPT
 		loaded_collected.append(item)
+	state.puzzle_data = loaded_data.data
+	state.player_mode = loaded_mode
+	state.language = loaded_language
+	state.music_track = loaded_track
+	state.music_silent = loaded_silent
+	state.entry_id = "default"
 	state.inventory = loaded_inventory
 	state.collected = loaded_collected
 	state.progress = loaded_progress
 	state.room = data.room
 	state.player_x = WorldCatalog.get_room(state.room).clamp_x(float(data.player_x))
+	state.player_y = float(loaded_y)
 	return OK

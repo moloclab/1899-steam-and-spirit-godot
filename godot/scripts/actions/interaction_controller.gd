@@ -4,10 +4,11 @@ const Row = preload("res://scripts/actions/action_row.gd")
 var _pending: Dictionary = {}
 
 ## Il bersaglio viene identificato per ID nella stanza corrente, mai conservato come nodo differito.
-func request(hotspot: Hotspot, item_id: String, examining: bool, rooms) -> void:
+func request(hotspot: Hotspot, item_id: String, examining: bool, rooms, state = null) -> void:
 	_pending = {"target": hotspot.hotspot_id, "item": item_id, "examining": examining}
-	rooms.actor.target_x = rooms.current_room.definition.clamp_x(
-		hotspot.approach_position(rooms.actor.current_x, rooms.actor.half_width))
+	rooms.actor.stop_walking()
+	if rooms.current_room.can_walk(state):
+		rooms.actor.target_x = rooms.walk_x(state, rooms.current_room.approach_x(state, hotspot, rooms.actor, examining, item_id))
 
 ## Cancella la richiesta e ferma il movimento senza alterare inventario e progressi.
 func cancel(rooms) -> void:

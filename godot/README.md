@@ -21,11 +21,11 @@ Non richiede .NET, Docker o un server web. L'originale in `../EP_OLD` resta il r
 - Apertura con quattro battute e posa seduta; versamento del Bourbon in tre battute e uscita dopo la battuta sulla porta, con posa di spalle.
 - Corridoio con scorrimento e ritorno alla cabina, conservando i progressi.
 - Conversazione dell'interfono in battute successive, con Churchill e Kelvin distinti.
-- Inventario scorrevole, accessibile anche col focus di tastiera e controller.
+- Inventario scorrevole con esame, selezione e combinazione tramite mouse.
 - Un salvataggio manuale locale e menu con istruzioni, caricamento e nuova partita.
 
 Gli altri accessi del corridoio sono segnaposto; la battuta del marinaio resta semplificata.
-Effetti, conversazioni a scelta e altre stanze di EP01 devono ancora essere portati.
+Le altre stanze e i loro contenuti devono ancora essere portati, una stanza alla volta. Le capacità comuni sono predisposte e provate separatamente: dati tipizzati degli enigmi, eventi di ingresso, combinazioni narrative, spostamenti e dissolvenze, animazioni sceniche, modalità del protagonista, limiti di cammino, camera, particelle e presentazioni. Nessun nuovo enigma o ambiente legacy è incluso in questa estensione.
 La lingua predefinita è l'italiano; il pulsante Lingua nel pannello aiuti alterna italiano e inglese.
 Le stanze vengono caricate in modo **sincrono**.
 
@@ -42,34 +42,25 @@ Leggibilità, tocchi e aree sicure di notch e fotocamere richiedono una prova su
 
 ## Comandi
 
-| Azione | Mouse / tastiera | Controller (etichette Xbox) |
-| --- | --- | --- |
-| Camminare | Clic sul pavimento, A/D o frecce | Levetta sinistra |
-| Scegliere un bersaglio | Tab / Maiusc+Tab | RB / LB |
-| Stanza ↔ inventario | I | Y |
-| Aprire le due scelte | Clic sinistro su un oggetto, una persona o un'uscita | — |
-| Agire / selezionare | Mano, bocca o uscita; Invio o Spazio | A |
-| Esaminare | Lente; destro o E | X |
-| Annullare una selezione | Pavimento o Esc | B |
-| Menu comandi / pausa | ? / F1 | Start |
-| Avanzare una conversazione | Clic sinistro, Invio o Spazio | A |
-| Salva / carica | Dal pannello aiuti | Dal menu |
+Il gioco usa il **mouse**; tastiera e controller non interagiscono con il mondo.
 
-Nella stanza il tasto sinistro apre il pannello originale con **lente** e **mano/bocca/uscita**.
-L'azione parte dopo la scelta e dopo l'avvicinamento di Churchill.
-
-Un clic su un oggetto nell'inventario apre il pannello. La **lente** fa recitare la descrizione a Churchill e la **mano** seleziona l'oggetto. Per usarlo nella stanza, clicca poi sul bersaglio.
-Per combinare due oggetti dell'inventario, seleziona il primo con la mano e clicca direttamente sul secondo.
-Con tastiera e controller, conferma seleziona direttamente l'oggetto o esegue l'azione.
-La cornice dorata identifica il focus da tastiera/controller; il mouse usa il cursore a mano.
-
-Durante una sequenza, movimento e interazioni liberi sono sospesi.
-Un clic sinistro avvia la riga successiva, con tutte le sue azioni insieme.
-Cammini, attese e animazioni bloccanti proseguono automaticamente al loro completamento.
-Il menu mette in pausa anche attese e animazioni. Salva, Carica e Ricomincia sono
-disabilitati fino alla fine della sequenza, per evitare salvataggi a metà di un effetto.
+| Azione | Comando |
+| --- | --- |
+| Camminare | Clic sinistro sul pavimento |
+| Aprire le scelte | Clic sinistro su un oggetto, persona o uscita |
+| Esaminare | Lente nel pannello oppure tasto destro sull'oggetto |
+| Interagire | Mano, bocca o porta nel pannello |
+| Selezionare un oggetto | Mano nel pannello dell'inventario |
+| Usare l'oggetto selezionato | Clic sul bersaglio nella stanza |
+| Combinare | Seleziona il primo oggetto con la mano e clicca sul secondo |
+| Annullare la selezione | Clic sul pavimento |
+| Pausa, salva, carica, lingua, musica | Bussola |
+| Indizi hotspot | Pulsante nel pannello della bussola |
+| Avanzare una sequenza | Clic sinistro; durante cammini, attese e animazioni bloccanti i clic sono ignorati |
+| Confermare una presentazione | Pulsante Continua |
 
 **F5 avvia dall'editor; F5/F9 non sono scorciatoie del gioco.**
+Gli indizi spariscono alla prossima interazione. Il menu sospende sequenze, animazioni ed eventi ambientali della stanza. Salva, Carica e Ricomincia restano disabilitati durante le sequenze.
 
 ## Struttura
 
@@ -110,7 +101,7 @@ Il percorso è `user://game_save.json`, normalmente sotto
 `%APPDATA%\Godot\app_userdata\1899 — Steam & Spirit\` su Windows.
 Il gioco non carica automaticamente. Ricomincia azzera la partita corrente e conserva il file.
 
-Il formato versione 4 contiene episodio, inventario, raccolte, progressi, stanza e posizione.
+Il formato versione 4 contiene episodio, inventario, raccolte, progressi, stanza e posizione. Sono stati aggiunti campi opzionali per dati degli enigmi, modalità del protagonista, quota dei piedi, lingua e brano/silenzio narrativo. I precedenti file v4 restano caricabili: i campi assenti ricevono i valori iniziali.
 I progressi salvano lo stato nominato di ciascun oggetto per ambito, per esempio
 `"progress": {"ep01_cabin": {"sink": "key_revealed", "door": "locked", "como": "closed"}}`.
 Per i file delle versioni precedenti serve una nuova partita.
@@ -134,7 +125,7 @@ Regressione automatica con la scena reale e input sintetici:
 
 Copre cataloghi, ricette, percorso della cabina col solo sinistro, transizioni,
 ripresa intermedia, rifiuto dei vecchi formati, file corrotti senza mutazioni parziali,
-conversazione con mouse/tastiera/controller, pausa, passi temporizzati, animazioni,
+conversazione con mouse, input da tastiera/controller ignorato, pausa, passi temporizzati, animazioni,
 movimento di altri personaggi, hotspot annidati/nascosti/rimossi e inventario scorrevole.
 Il file di test è distinto dal salvataggio del giocatore e viene rimosso al termine.
 
@@ -145,10 +136,25 @@ Catture con il renderer reale, da eseguire senza `--headless`:
 ```
 
 Le immagini finiscono in `test-output/`, esclusa da Git e dall'importazione Godot.
-I test non sostituiscono una prova con controller fisico o una partita completa di EP01.
+I test non sostituiscono una prova manuale o una partita completa di EP01.
 
 Regressione del refactor delle stanze e ripristino degli enigmi:
 
 ```powershell
 & 'C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe' --headless --path godot --script res://tests/room_flow_test.gd
 ```
+
+## Capacità condivise per il porting successivo
+
+La [guida alle stanze](GUIDA-STANZE.md#estensioni-condivise-per-il-legacy) descrive le API con cui configurare le singole stanze. Il catalogo giocabile resta composto dalla cabina e dal corridoio; le nuove scene in `tests/fixtures/` sono ambienti tecnici esclusi dal catalogo.
+
+- `scripts/actions/combination_controller.gd`: base delle scene combo, prepara sequenze senza effetti anticipati.
+- `scripts/world/scene_subject.gd`: soggetti e interlocutori della scenografia indipendenti dagli hotspot.
+
+Regressione delle capacità condivise, inclusi salvataggi v4, ingresso/ripristino, combinazioni narrative, modalità del protagonista, camera, animazioni, timer, tween, particelle, pausa, limiti di movimento e schermate:
+
+```powershell
+& 'C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe' --headless --path godot --script res://tests/legacy_capabilities_test.gd
+```
+
+Il test usa un file di salvataggio dedicato e lo elimina al termine.

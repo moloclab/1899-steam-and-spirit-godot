@@ -8,3 +8,6 @@ extends Resource
 @export_file("*.json") var dictionary_path := ""
 ## Scena delle combinazioni dell'episodio, indipendente dalla stanza attiva.
 @export_file("*.tscn") var combo_scene_path := ""
+
+## Brani selezionabili dalle sequenze; gli ID restano stabili nei salvataggi.
+@export var music_tracks: Dictionary[String, AudioStream] = {}

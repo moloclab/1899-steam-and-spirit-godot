@@ -10,6 +10,8 @@ signal action_chosen(examine: bool)
 signal inventory_pressed(item: String, button: Button)
 signal item_examined(item: String)
 signal menu_toggled(open: bool)
+signal hotspots_requested
+signal presentation_confirmed
 const ActionMenu = preload("res://scripts/action_menu.gd")
 const Texts = preload("res://scripts/data/dictionary_catalog.gd")
 const Items = preload("res://scripts/data/item_catalog.gd")
@@ -38,6 +40,11 @@ var help_close: Button
 var reset_button: Button
 var save_buttons: Array[Button] = []
 var music_button: Button
+var presentation_panel: Panel
+var presentation_title: Label
+var presentation_body: Label
+var presentation_image: TextureRect
+var presentation_button: Button
 var language_button: Button
 var help_button: Button
 var _inventory_ids: Array[String] = []
@@ -222,6 +229,7 @@ func _ready() -> void:
 	add_child(action_menu)
 	action_menu.chosen.connect(func(examine: bool): action_chosen.emit(examine))
 	_build_help()
+	_build_presentation()
 
 ## Disattiva o riattiva il sottofondo senza modificare lo stato della partita.
 func _toggle_music() -> void:
@@ -249,6 +257,7 @@ func _build_help() -> void:
 	music_button.button_pressed = false
 	# La lingua corrente resta visibile accanto alla musica e cambia senza chiudere gli aiuti.
 	language_button = _button("common.ui.language", Rect2(250, 480, 300, 42), _toggle_language, content)
+	_button("common.ui.hotspots", Rect2(30, 430, 300, 42), func(): hotspots_requested.emit(), content)
 	var save := _button("common.ui.save", Rect2(30, 540, 145, 42), func():
 		save_requested.emit()
 		_toggle_help(), content)
@@ -357,3 +366,44 @@ func lock_interactions(locked: bool) -> void:
 	reset_button.disabled = locked
 	for button in _inventory_buttons:
 		button.disabled = locked
+
+## Un pannello riutilizzabile copre la scena per introduzioni, crediti e schermate finali.
+func _build_presentation() -> void:
+	var view_size := Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
+	presentation_panel = _panel(Rect2(Vector2.ZERO, view_size), Color("100e0d"))
+	presentation_panel.z_index = 20
+	presentation_image = TextureRect.new()
+	presentation_image.position = Vector2(30, 30)
+	presentation_image.size = view_size - Vector2(60, 130)
+	presentation_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	presentation_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	presentation_image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	presentation_panel.add_child(presentation_image)
+	presentation_title = _label("", Rect2(40, 35, view_size.x - 80, 60), 40, presentation_panel)
+	presentation_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	presentation_body = _label("", Rect2(90, 130, view_size.x - 180, view_size.y - 260), 30, presentation_panel)
+	presentation_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	presentation_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	presentation_body.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	presentation_button = _button("common.ui.continue", Rect2((view_size.x - 260) / 2, view_size.y - 85, 260, 50), func(): presentation_confirmed.emit(), presentation_panel)
+	presentation_panel.hide()
+
+## Tutti i testi passano dal catalogo; la UI non decide transizioni o progressi.
+func show_presentation(title_key: String, body_key: String, texture: Texture2D = null) -> void:
+	action_menu.hide()
+	speech_label.hide()
+	for pair in [[presentation_title, title_key], [presentation_body, body_key]]:
+		_localized_controls.erase(pair[0])
+		pair[0].text = ""
+		_localize(pair[0], pair[1])
+	presentation_image.texture = texture
+	presentation_panel.show()
+
+## Il pannello viene chiuso anche quando una sequenza viene annullata.
+func close_presentation() -> void:
+	if is_instance_valid(presentation_panel):
+		presentation_panel.hide()
+
+## Il coordinatore usa questo controllo per distinguere la conferma da clic nell'ambiente.
+func presentation_visible() -> bool:
+	return is_instance_valid(presentation_panel) and presentation_panel.visible

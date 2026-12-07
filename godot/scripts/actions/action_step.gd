@@ -2,7 +2,13 @@ extends Resource
 class_name ActionStep
 ## Un passo di sequenza esplicito, configurabile nell'Inspector e privo di codice testuale da eseguire.
 const Progress = preload("res://scripts/data/progress_schema.gd")
-enum Kind { SAY = 0, WALK = 1, ANIMATE = 2, WAIT = 3, CHANGE_ROOM = 5, HIDE = 6, LEAVE = 7, ADD = 8, CHANGE_STATUS = 9 }
+## I valori esistenti restano stabili per le risorse già serializzate.
+enum Kind {
+	SAY = 0, WALK = 1, ANIMATE = 2, WAIT = 3, CHANGE_ROOM = 5,
+	HIDE = 6, LEAVE = 7, ADD = 8, CHANGE_STATUS = 9,
+	MOVE = 10, FACE = 11, SHOW = 12, CHANGE_DATA = 13, PLAYER_MODE = 14,
+	MUSIC = 15, CAMERA = 16, SHAKE = 17, EMIT = 18, SCREEN = 19, FADE = 20
+}
 @export var kind: Kind = Kind.SAY
 ## Soggetto: character_id di un personaggio oppure hotspot_id di un oggetto.
 @export var subject_id := "player"
@@ -24,6 +30,24 @@ enum Kind { SAY = 0, WALK = 1, ANIMATE = 2, WAIT = 3, CHANGE_ROOM = 5, HIDE = 6,
 var progress_scope := ""
 var progress_object_id := ""
 var progress_object_status := ""
+
+## Parametri espliciti delle operazioni sceniche; MOVE usa coordinate locali al genitore del soggetto.
+@export_range(0.0, 1.0) var opacity := 1.0
+@export var destination := Vector2.ZERO
+@export var facing_left := false
+@export var enabled := true
+@export var data_scope := ""
+@export var data_key := ""
+@export var data_value: Variant
+@export var mode_id := ""
+@export var music_id := ""
+@export var camera_follow_player := true
+@export var shake_force := 0.0
+@export var screen_title_key := ""
+@export var screen_body_key := ""
+@export var screen_texture: Texture2D
+@export var return_to_menu := false
+
 
 ## Cammino bloccante del soggetto esplicito verso il bordo o il centro di un hotspot della stanza.
 static func walkTo(subject: String, hotspot_id: String, center: bool = false) -> ActionStep:
@@ -82,4 +106,96 @@ static func changeStatus(scope: String, object_id: String, object_status: String
 	step.progress_scope = scope
 	step.progress_object_id = object_id
 	step.progress_object_status = object_status
+	return step
+
+## Uno spostamento scenico interpola posizione e attende la durata, senza applicare limiti di cammino.
+static func moveTo(subject: String, position: Vector2, duration: float = 0.0) -> ActionStep:
+	var step := ActionStep.new()
+	step.kind = Kind.MOVE
+	step.subject_id = subject
+	step.destination = position
+	step.seconds = duration
+	return step
+
+## L'orientamento si applica al personaggio o allo sprite Visual di un soggetto scenico.
+static func faceTo(subject: String, left: bool) -> ActionStep:
+	var step := ActionStep.new()
+	step.kind = Kind.FACE
+	step.subject_id = subject
+	step.facing_left = left
+	return step
+
+## La visibilità runtime non sostituisce gli stati persistenti ricostruiti dalla stanza.
+static func visibility(subject: String, visible_now: bool) -> ActionStep:
+	var step := ActionStep.new()
+	step.kind = Kind.SHOW
+	step.subject_id = subject
+	step.enabled = visible_now
+	return step
+
+## La validazione usa lo schema della partita quando la riga viene eseguita.
+static func changeData(scope: String, key: String, value: Variant) -> ActionStep:
+	var step := ActionStep.new()
+	step.kind = Kind.CHANGE_DATA
+	step.data_scope = scope
+	step.data_key = key
+	step.data_value = value
+	return step
+
+## Sceglie una scena Character registrata, mantenendo posizione e identificativo player.
+static func playerMode(mode: String) -> ActionStep:
+	var step := ActionStep.new()
+	step.kind = Kind.PLAYER_MODE
+	step.mode_id = mode
+	return step
+
+## Il brano è un ID dell'episodio; vuoto ripristina quello predefinito.
+static func music(track: String, playing: bool = true) -> ActionStep:
+	var step := ActionStep.new()
+	step.kind = Kind.MUSIC
+	step.music_id = track
+	step.enabled = playing
+	return step
+
+## La camera può inquadrare una X della stanza o tornare a seguire il giocatore.
+static func camera(x: float, follow_player: bool = false) -> ActionStep:
+	var step := ActionStep.new()
+	step.kind = Kind.CAMERA
+	step.target_x = x
+	step.camera_follow_player = follow_player
+	return step
+
+## Lo scuotimento conserva centratura e scorrimento della stanza e si arresta in pausa.
+static func shake(force: float, duration: float) -> ActionStep:
+	var step := ActionStep.new()
+	step.kind = Kind.SHAKE
+	step.shake_force = force
+	step.seconds = duration
+	return step
+
+## Avvia o ferma un emettitore configurato nella scena, senza creare un motore di particelle parallelo.
+static func emitParticles(subject: String, emitting: bool) -> ActionStep:
+	var step := ActionStep.new()
+	step.kind = Kind.EMIT
+	step.subject_id = subject
+	step.enabled = emitting
+	return step
+
+## Presentazioni, crediti e finali condividono il pannello della UI e la conferma della sequenza.
+static func screen(title_key: String, body_key: String, texture: Texture2D = null, to_menu: bool = false) -> ActionStep:
+	var step := ActionStep.new()
+	step.kind = Kind.SCREEN
+	step.screen_title_key = title_key
+	step.screen_body_key = body_key
+	step.screen_texture = texture
+	step.return_to_menu = to_menu
+	return step
+
+## Interpola l'opacità della scenografia senza cambiare la visibilità o lo stato persistente.
+static func fadeTo(subject: String, alpha: float, duration: float) -> ActionStep:
+	var step := ActionStep.new()
+	step.kind = Kind.FADE
+	step.subject_id = subject
+	step.opacity = alpha
+	step.seconds = duration
 	return step

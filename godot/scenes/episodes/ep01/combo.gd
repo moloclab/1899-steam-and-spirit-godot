@@ -1,5 +1,3 @@
-extends Node
-## Combinazioni di EP01, disponibili da qualsiasi stanza e modificabili nell'Inspector.
-const CombinationDefinition = preload("res://scripts/data/combination_definition.gd")
-## Le ricette sono incorporate nella scena e lette dal catalogo senza istanziare nodi.
-@export var combination_definitions: Array[CombinationDefinition] = []
+extends "res://scripts/actions/combination_controller.gd"
+## Le ricette semplici restano incorporate nella scena. Le future regole narrative di EP01
+## potranno specializzare actions(state, first, second) e delegare gli altri casi a super.

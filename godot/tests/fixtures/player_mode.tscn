@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+; Variante tecnica del protagonista: verifica il cambio di ingombro, non introduce nuovi asset.
+[ext_resource type="PackedScene" path="res://scenes/characters/churchill.tscn" id="player"]
+
+[node name="TestMode" instance=ExtResource("player")]
+half_width = 12.0
+height = 80.0
+speed = 80.0

@@ -9,6 +9,8 @@ extends Resource
 @export var floor_y := 200.0
 ## La scala intera mantiene uniformi i pixel di fondali e personaggi.
 @export var visual_scale := 3.0
+## Quote dei piedi opzionali per ingressi su scale, passerelle o sequenze sceniche.
+@export var entry_heights: Dictionary[String, float] = {}
 @export var entries: Dictionary[String, float] = {"default": 180.0}
 
 ## Mantiene il centro del personaggio entro la corsia percorribile della stanza.

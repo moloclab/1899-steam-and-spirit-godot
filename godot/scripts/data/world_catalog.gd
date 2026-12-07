@@ -2,6 +2,8 @@ extends RefCounted
 ## Indicizza stanze ed episodi e legge le definizioni dalle rispettive scene.
 const Definition = preload("res://scripts/data/episode_definition.gd")
 const Definitions = preload("res://scripts/data/scene_definitions.gd")
+## Le modalità aggiunte dal porting associano un ID persistente a una scena Character.
+static var PLAYER_MODES: Dictionary[String, String] = {"normal": "res://scenes/characters/churchill.tscn"}
 const DEFAULT_EPISODE := "ep01"
 const COMMON_DICTIONARY := "res://assets/dictionaries/common/dictionary.json"
 const EPISODES := {

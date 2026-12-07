@@ -1,6 +1,7 @@
 extends Control
 ## Collega i componenti del gioco: input, selezione e ciclo di aggiornamento.
 ## Le regole degli enigmi restano nelle stanze; movimento, UI e salvataggi sono indipendenti.
+const Character = preload("res://scripts/world/character.gd")
 const State = preload("res://scripts/game_state.gd")
 const UI = preload("res://scripts/game_ui.gd")
 const Items = preload("res://scripts/data/item_catalog.gd")
@@ -9,6 +10,7 @@ const Rooms = preload("res://scripts/world/room_manager.gd")
 const Interactions = preload("res://scripts/actions/interaction_controller.gd")
 const Sequences = preload("res://scripts/actions/sequence_runner.gd")
 const Row = preload("res://scripts/actions/action_row.gd")
+const Combinations = preload("res://scripts/actions/combination_controller.gd")
 const Saves = preload("res://scripts/save_store.gd")
 const WorldCatalog = preload("res://scripts/data/world_catalog.gd")
 const CURSOR_NORMAL = preload("res://assets/graphics/ui/cursors/cursor_normal_x2.png")
@@ -21,6 +23,9 @@ var interactions = Interactions.new()
 var sequences = Sequences.new()
 var ui: UI
 var music := AudioStreamPlayer.new()
+var combinations: Combinations
+var _music_track := ""
+var _pending_menu := false
 @export var starting_episode := WorldCatalog.DEFAULT_EPISODE
 var _active_episode := ""
 ## Selezioni temporanee: non appartengono al salvataggio e vengono scartate al cambio partita.
@@ -40,6 +45,8 @@ func _ready() -> void:
 	if is_new_game:
 		state = State.new(starting_episode)
 	texts = Texts.new(state.episode_id)
+	texts.language = state.language
+	texts.language_changed.connect(func(): state.language = texts.language)
 	get_viewport().size_changed.connect(_update_cursors)
 	_update_cursors()
 	ui = UI.new()
@@ -50,7 +57,7 @@ func _ready() -> void:
 	# Un solo player mantiene il brano tra stanze dello stesso episodio.
 	add_child(music)
 	# La pausa conserva la posizione del brano quando si riabilita la musica.
-	ui.music_toggled.connect(func(enabled: bool): music.stream_paused = not enabled)
+	ui.music_toggled.connect(func(enabled: bool): music.stream_paused = not enabled or state.music_silent)
 	ui.new_game_requested.connect(_new_game)
 	ui.world_input.connect(_world_input)
 	ui.action_chosen.connect(_choose_action)
@@ -61,8 +68,11 @@ func _ready() -> void:
 	# Anche l'avanzamento automatico chiude la battuta della riga precedente.
 	sequences.row_started.connect(func(): ui.speech_label.hide())
 	sequences.state_changed.connect(_after_effect)
-	sequences.finished.connect(func(_cancelled: bool): ui.lock_interactions(false))
-	_load_room()
+	sequences.finished.connect(_sequence_finished)
+	sequences.screen_requested.connect(_show_screen)
+	ui.presentation_confirmed.connect(_confirm_screen)
+	ui.hotspots_requested.connect(_show_hotspots)
+	_load_room(not is_new_game, not is_new_game)
 	if is_new_game:
 		_show_intro()
 
@@ -96,10 +106,11 @@ func _exit_tree() -> void:
 ## Nuova partita e caricamento eliminano ogni richiesta legata ai nodi della stanza precedente.
 func _new_game() -> void:
 	sequences.cancel()
+	_pending_menu = false
 	state = State.new(starting_episode)
 	selected_item = ""
 	ui.help_panel.hide()
-	_load_room()
+	_load_room(false, false)
 	_show_intro()
 
 ## Introduzione e musica provengono dalla definizione dell'episodio corrente.
@@ -109,6 +120,7 @@ func _show_intro() -> void:
 		return
 	# La stanza raggruppa battute e pose nelle righe della propria introduzione.
 	var rows = rooms.current_room.introduction(episode.intro_keys)
+	rows.append_array(rooms.current_room.on_enter(state, state.entry_id, false))
 	if not rows.is_empty():
 		_start_actions(rows)
 
@@ -124,11 +136,19 @@ func _sync_episode() -> void:
 	music.stream = episode.music.duplicate() if episode.music != null else null
 	if music.stream != null:
 		music.play()
-	music.stream_paused = not ui.music_button.button_pressed
+	music.stream_paused = not ui.music_button.button_pressed or state.music_silent
 	_active_episode = state.episode_id
+	_music_track = ""
+	if is_instance_valid(combinations):
+		remove_child(combinations)
+		combinations.queue_free()
+	var episode_combo: PackedScene = load(episode.combo_scene_path) if not episode.combo_scene_path.is_empty() else null
+	combinations = episode_combo.instantiate() if episode_combo != null else Combinations.new()
+	add_child(combinations)
 
 ## Il gestore delle stanze mantiene tutto il codice di creazione e posizionamento del personaggio.
-func _load_room() -> void:
+func _load_room(restoring: bool = false, run_entry: bool = true) -> void:
+	texts.language = state.language
 	ui.speech_label.hide()
 	_close_action_menu()
 	interactions.cancel(rooms)
@@ -138,11 +158,14 @@ func _load_room() -> void:
 	_sync_episode()
 	_refresh()
 	rooms.pause_animations(ui.help_panel.visible)
+	if run_entry:
+		_run_entry(restoring)
 
 ## Sincronizza anche gli oggetti nascosti, necessari quando si ripristina un salvataggio precedente.
 func _refresh() -> void:
 	# La stanza aggiorna prima i comportamenti comuni e poi le proprie varianti narrative e grafiche.
 	rooms.current_room.sync_from_state(state)
+	_sync_music()
 	if not state.has_item(selected_item):
 		selected_item = ""
 	ui.refresh_inventory(state.inventory)
@@ -170,11 +193,12 @@ func _hotspots(visible_only: bool = true) -> Array[Node2D]:
 
 ## Separa la scelta di un'azione dal suo avvicinamento e dalla successiva esecuzione.
 func _request(hotspot: Hotspot, examine: bool) -> void:
+	rooms.current_room.clear_hotspots()
 	if sequences.busy:
 		return
 	_close_action_menu()
 	# L'avvicinamento raggiunge il bordo; gli altri movimenti appartengono alle azioni della stanza.
-	interactions.request(hotspot, selected_item, examine, rooms)
+	interactions.request(hotspot, selected_item, examine, rooms, state)
 
 ## I testi dell'inventario provengono dalla stessa definizione usata per nomi, icone e validazione.
 func _item_description(item: String) -> String:
@@ -197,7 +221,9 @@ func _position_speech(speaker: String) -> void:
 	var anchor := Vector2.ZERO
 	if target is Hotspot:
 		anchor.x = target.hit_size.x / 2.0
-	elif is_instance_valid(target):
+	elif target is SceneSubject:
+		anchor = target.speech_anchor
+	elif target is Character:
 		anchor.x = target.half_width
 	ui.position_speech(target, anchor)
 
@@ -231,7 +257,8 @@ func _open_hotspot_menu(hotspot: Node2D) -> void:
 
 ## Combina al clic su un altro slot oppure apre il pannello al centro dello slot.
 func _inventory_click(item: String, button: Button) -> void:
-	if ui.help_panel.visible or sequences.busy or not state.has_item(item):
+	rooms.current_room.clear_hotspots()
+	if ui.help_panel.visible or ui.presentation_visible() or sequences.busy or not state.has_item(item):
 		return
 	_close_action_menu()
 	interactions.cancel(rooms)
@@ -261,7 +288,9 @@ func _choose_action(examine: bool) -> void:
 ## Gestisce solo i clic ricevuti dall'area della stanza.
 ## Il sinistro apre le scelte o usa un oggetto selezionato; il destro resta una scorciatoia facoltativa.
 func _world_input(event: InputEvent) -> void:
-	if ui.help_panel.visible or sequences.busy:
+	if event is InputEventMouseButton and event.pressed:
+		rooms.current_room.clear_hotspots()
+	if ui.help_panel.visible or ui.presentation_visible() or sequences.busy:
 		return
 	if event is InputEventMouseButton and event.pressed:
 		ui.speech_label.hide()
@@ -284,7 +313,8 @@ func _world_input(event: InputEvent) -> void:
 			_close_action_menu()
 			selected_item = ""
 			interactions.cancel(rooms)
-			rooms.actor.target_x = rooms.current_room.definition.clamp_x(rooms.current_room.to_local(point).x)
+			if rooms.current_room.can_walk(state):
+				rooms.actor.target_x = rooms.walk_x(state, rooms.current_room.to_local(point).x)
 
 ## Cerca un oggetto cliccabile a partire da un punto in coordinate globali del canvas.
 ## In caso di sovrapposizione viene provato prima l'ultimo hotspot nell'ordine dei figli.
@@ -308,7 +338,7 @@ func _select_item(item: String) -> void:
 	elif selected_item.is_empty():
 		selected_item = item
 	else:
-		_say(_text(state.combine(selected_item, item)))
+		_start_actions(combinations.actions(state, selected_item, item))
 		selected_item = ""
 	_refresh()
 
@@ -325,6 +355,8 @@ func _input(event: InputEvent) -> void:
 	# Impedisce anche ai controlli UI di reagire a Invio, Spazio, Tab e frecce.
 	if event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		get_viewport().set_input_as_handled()
+		return
+	if ui.presentation_visible():
 		return
 	# Il movimento del puntatore non cancella le battute; un clic nell'ambiente o nell'inventario le chiude.
 	if not ui.help_panel.visible and event is InputEventMouseButton and event.pressed:
@@ -352,18 +384,31 @@ func _process(delta: float) -> void:
 	if rooms.current_room == null:
 		return
 	if not ui.help_panel.visible:
+		rooms.tick(delta)
 		if sequences.busy:
 			sequences.tick(delta)
 		else:
 			# Da fermo conserva la posa dell'azione finché riprende a camminare o viene annullata.
+			var previous_x: float = rooms.actor.current_x
+			if not rooms.current_room.can_walk(state):
+				rooms.actor.stop_walking()
 			if not rooms.actor.has_arrived():
+				rooms.actor.target_x = rooms.walk_x(state, rooms.actor.target_x)
 				rooms.actor.advance(delta)
+			state.player_x = rooms.actor.current_x
+			if not is_equal_approx(previous_x, rooms.actor.current_x):
+				var events: Array[Row] = rooms.current_room.on_walk(state, previous_x, rooms.actor.current_x)
+				if not events.is_empty():
+					interactions.cancel(rooms)
+					_start_actions(events)
+					return
 			state.player_x = rooms.actor.current_x
 			var actions: Array[Row] = interactions.take_ready_actions(state, rooms)
 			if not actions.is_empty():
 				selected_item = ""
 				_start_actions(actions)
 	state.player_x = rooms.actor.current_x
+	state.player_y = rooms.actor.position.y + rooms.actor.height
 	rooms.position_world(ui.world_panel.size.x)
 	_update_cursor_shape()
 
@@ -383,9 +428,61 @@ func _load() -> void:
 	var error: Error = Saves.load_game(state)
 	if error == OK:
 		selected_item = ""
-		_load_room()
+		_load_room(true)
 		_say(_text("common.game_loaded"))
 	elif error == ERR_FILE_NOT_FOUND:
 		_say(_text("common.save_not_found"))
 	else:
 		_say(_text("common.save_unreadable"))
+
+## Il caricamento ricostruisce la scena senza riprodurre le azioni già svolte.
+func _run_entry(restoring: bool) -> void:
+	var rows: Array[Row] = rooms.current_room.on_enter(state, state.entry_id, restoring)
+	if rows.is_empty():
+		return
+	if sequences.busy:
+		sequences.queue_next(rows)
+	else:
+		_start_actions(rows)
+
+## Cambiare brano nello stesso episodio non ricrea il controller delle combinazioni o i cataloghi.
+func _sync_music() -> void:
+	music.stream_paused = not ui.music_button.button_pressed or state.music_silent
+	if _music_track == state.music_track:
+		return
+	var episode = WorldCatalog.get_episode(state.episode_id)
+	var stream: AudioStream = episode.music if state.music_track.is_empty() else episode.music_tracks.get(state.music_track)
+	music.stop()
+	music.stream = stream.duplicate() if stream != null else null
+	if music.stream != null:
+		music.play()
+	music.stream_paused = not ui.music_button.button_pressed or state.music_silent
+	_music_track = state.music_track
+
+## Il pannello di presentazione usa lo stesso blocco delle sequenze e un pulsante esplicito di conferma.
+func _show_screen(title_key: String, body_key: String, texture: Texture2D, to_menu: bool) -> void:
+	_pending_menu = to_menu
+	ui.show_presentation(title_key, body_key, texture)
+
+## La conferma è l'unico input che può chiudere una presentazione narrativa.
+func _confirm_screen() -> void:
+	ui.close_presentation()
+	if _pending_menu:
+		_pending_menu = false
+		sequences.cancel()
+		get_tree().change_scene_to_file("res://scenes/start_screen.tscn")
+	else:
+		sequences.advance_dialogue()
+
+## La chiusura o l'annullamento non devono lasciare pannelli che intercettano il gioco.
+func _sequence_finished(_cancelled: bool) -> void:
+	ui.close_presentation()
+	_pending_menu = false
+	ui.lock_interactions(false)
+
+## Gli indizi sono disegnati nella stanza e non cambiano lo stato né cancellano sequenze.
+func _show_hotspots() -> void:
+	_close_action_menu()
+	ui.help_panel.hide()
+	_menu_toggled(false)
+	rooms.current_room.show_hotspots()

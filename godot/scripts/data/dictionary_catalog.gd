@@ -49,7 +49,7 @@ func _ensure_episode(next_episode: String) -> bool:
 	_loaded_episodes[next_episode] = true
 	return true
 
-## Le alternative originali separate da | continuano a mostrare la prima risposta.
+## Le alternative separate da | mantengono la scelta casuale del motore originale.
 func text(key: String) -> String:
 	# Un salvataggio può contenere oggetti di un episodio non ancora visitato in questa esecuzione.
 	if not entries.has(key):
@@ -60,4 +60,5 @@ func text(key: String) -> String:
 	if not entry is Dictionary:
 		push_warning("Testo mancante: " + key)
 		entry = entries.get("common.missing_response", {})
-	return str(entry.get(language, entry.get("it", key))).split("|")[0]
+	var alternatives := str(entry.get(language, entry.get("it", key))).split("|")
+	return alternatives[randi_range(0, alternatives.size() - 1)]

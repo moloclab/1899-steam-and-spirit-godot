@@ -110,5 +110,13 @@
   "common.speaker.interphone": {
     "it": "Interfono",
     "en": "Interphone"
+  },
+  "common.ui.hotspots": {
+    "it": "Mostra punti interattivi",
+    "en": "Show hotspots"
+  },
+  "common.ui.continue": {
+    "it": "Continua",
+    "en": "Continue"
   }
 }

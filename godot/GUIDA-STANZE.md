@@ -251,7 +251,7 @@ di colonne variabile per riga. Nelle room si usa `row([...])`; l'API
   di un altro personaggio o l'`hotspot_id` di un oggetto.
 - `SAY`: il soggetto dice `text_key`; voce e posizione della battuta vengono dal suo `speaker_key`.
 - `WALK`: il soggetto cammina fino al bordo di `target_hotspot_id`; con `center_on_hotspot = true` raggiunge invece il centro orizzontale. Se l'ID è vuoto usa `target_x`. Da codice: `Step.walkTo("player", "sink", true)` centra il personaggio sul lavandino, mentre `Step.walkTo("player", "sink")` lo porta al bordo.
-- `ANIMATE`: personaggio, animazione e attesa facoltativa della sua conclusione.
+- `ANIMATE`: personaggio oppure soggetto scenico con Visual AnimatedSprite2D o AnimationPlayer, con attesa facoltativa della conclusione.
 - `WAIT`: durata in secondi.
 - `LEAVE`: rimuove `item_id` dall'inventario, conservando la memoria della raccolta.
 - `ADD`: aggiunge `item_id` all'inventario, usando i controlli sul catalogo e sui duplicati di `GameState`.
@@ -273,7 +273,7 @@ Per impostazione predefinita l'ultima riga con `SAY` richiede un clic per chiude
 con `confirm = false` termina da sola, come le righe finali senza battute.
 `cancel()` ferma tutti i cammini attivi ed elimina le righe future, preservando gli effetti già applicati.
 Le righe vuote e le attese nulle avanzano automaticamente. Le risorse restano immutate.
-Due azioni di cammino/animazione sullo stesso personaggio sono incompatibili nella stessa riga;
+Due cammini sullo stesso personaggio, oppure cammino e animazione, sono incompatibili nella stessa riga; MOVE e animazione possono invece procedere insieme;
 un cambio stanza `CHANGE_ROOM` occupa una riga propria. Le righe invalide vengono annullate prima degli effetti.
 
 Per esempio, nell'Inspector configura tre righe:
@@ -305,7 +305,7 @@ configurate nell'Inspector. Il motore delle sequenze rimane condiviso.
   l'enigma lo consente, e ripeti l'interazione dopo la soluzione.
 - Verifica che raccolte e combinazioni non duplichino gli oggetti e che
   i componenti consumati non riappaiano. Le varianti nascoste devono
-  essere escluse dai bersagli e dal focus di tastiera/controller.
+  essere escluse dai bersagli selezionabili.
 - Verifica ordine delle battute, soggetti, pose e cammini, azioni simultanee,
   avanzamento automatico e battute che restano fino all'interazione seguente.
   Controlla i testi in italiano e inglese.
@@ -326,7 +326,80 @@ aggiungi verifiche dei comportamenti e della persistenza pertinenti.
 Se cambi il motore delle sequenze, esegui anche `action_sequence_test.gd`;
 per modifiche trasversali usa `prototype_test.gd`. Per cambiamenti grafici
 controlla la stanza nel renderer reale. I test sintetici non provano da soli
-la giocabilità completa o il funzionamento su controller fisico.
+la giocabilità completa.
 
 Riporta le verifiche effettivamente svolte e le parti rimaste da provare.
 Ulteriori comandi per risoluzioni e catture sono nel [README](README.md#verifiche).
+
+## Estensioni condivise per il legacy
+
+Queste API permettono il porting di una stanza alla volta. Gli algoritmi degli enigmi restano negli script delle stanze e nelle scene combo dell'episodio. Gli esempi seguenti sono configurazioni da aggiungere al porting, non contenuti già giocabili.
+
+### Dati persistenti
+
+Conserva `get_progress(scope, oggetto)` e `changeStatus(scope, oggetto, stato)` per stati nominati e varianti. Per quantità, coordinate o sequenze parziali dichiara i campi in `ProgressSchema.DATA`:
+
+```gdscript
+## Esempio: ogni campo dichiara tipo, valore iniziale e limiti.
+const DATA := {
+    "epNN_stanza": {
+        "quantita": {"type": "int", "default": 8, "min": 0, "max": 27},
+        "coordinata": {"type": "float", "default": 0.0, "min": -100.0, "max": 100.0},
+        "pronto": {"type": "bool", "default": false},
+        "ordine": {"type": "string", "default": "", "max_length": 4},
+        "scelta": {"type": "string", "default": "prima", "enum": ["prima", "seconda"]}
+    }
+}
+```
+
+Leggi con `state.get_data(scope, campo)`; prepara la scrittura con `changeData(scope, campo, valore)`. Il runner valida l'intera riga prima degli effetti. I calcoli e le condizioni restano nella stanza; non usare `set_data()` mentre costruisci una sequenza. Se il calcolo dipende da prerequisiti che possono cambiare prima dell'esecuzione, aggiungi una condizione alla riga.
+
+Il salvataggio v4 aggiunge `puzzle_data`, `player_mode`, `player_y` (quota dei piedi), `language`, `music_track` e `music_silent`. I precedenti file v4 ricevono i default per i campi assenti. Valori sconosciuti o invalidi vengono rifiutati prima di applicare modifiche. DATA è vuoto finché una stanza non richiede dati: le fixture passano uno schema esplicito al costruttore di GameState per verificare il contratto senza introdurre nuovi enigmi.
+
+### Ingresso e movimento
+
+- `on_enter(state, entry_id, restoring) -> Array[ActionRow]`: viene chiamato dopo caricamento e sincronizzazione. Con restoring true restituisci normalmente una lista vuota; ricostruisci la grafica in `sync_from_state()`. Proteggi gli eventi da eseguire una sola volta con progressi persistenti.
+- Dopo una transizione, le righe d'ingresso precedono la continuazione della sequenza precedente. Nella nuova partita seguono l'introduzione dell'episodio.
+- `walk_bounds(state) -> Vector2`: minimo e massimo X percorribili, modificabili in base agli enigmi.
+- `can_walk(state) -> bool`: blocca movimento libero e avvicinamento, lasciando possibili esame e interazione. I movimenti scenici espliciti rimangono disponibili.
+- `approach_x(state, hotspot, actor, examining, item_id) -> float`: punto raggiungibile per usare un bersaglio remoto o dietro una barriera.
+- `on_walk(state, previous_x, current_x) -> Array[ActionRow]`: intercetta attraversamenti nel cammino libero; le righe interrompono il cammino e diventano una sequenza.
+
+Gli ingressi mantengono le X in `definition.entries`; le quote opzionali vanno in `definition.entry_heights`. Il default resta `floor_y`.
+
+### Soggetti e operazioni sceniche
+
+Usa `SceneSubject` su un Node2D per partecipare alle sequenze senza diventare cliccabile. Imposta `subject_id` univoco nella stanza; per le battute configura `speaker_key` e `speech_anchor`. Soggetti e hotspot condividono lo spazio degli ID; `player` è riservato. Il figlio Visual può essere Sprite2D o AnimatedSprite2D; AnimationPlayer permette timeline di proprietà. I personaggi continuano a usare Character e character_id.
+
+| API ActionStep | Comportamento |
+| --- | --- |
+| `moveTo(subject, Vector2, seconds)` | Spostamento X/Y nelle coordinate del genitore, con attesa; aggiorna anche le coordinate logiche di Character |
+| `faceTo(subject, left)` | Orienta lo sprite senza camminare |
+| `visibility(subject, visible)` | Mostra/nasconde anche soggetti inizialmente nascosti |
+| `animate(subject, animation, wait)` | Character, Visual AnimatedSprite2D o AnimationPlayer |
+| `fadeTo(subject, alpha, seconds)` | Dissolvenza indipendente dal movimento |
+| `changeData(scope, campo, valore)` | Scrittura validata e differita di un dato dell'enigma |
+| `playerMode(id)` | Cambia scena del protagonista, conservando centro, quota dei piedi e orientamento |
+| `music(id, playing = true)` | Brano dell'episodio; ID vuoto per il default, false per il silenzio narrativo |
+| `camera(x, follow_player = false)` | Inquadratura su una X oppure ritorno al seguito del giocatore |
+| `shake(force, seconds)` | Scuotimento senza perdere centratura e scorrimento |
+| `emitParticles(subject, emitting)` | Avvia/ferma il figlio Particles CPUParticles2D o GPUParticles2D |
+| `screen(title_key, body_key, texture, to_menu = false)` | Presentazione con conferma esplicita, anche per crediti e finali |
+
+Le stanze ereditano gli helper `moveTo`, `faceTo`, `showObj` e `changeData`. Le animazioni cicliche non possono essere bloccanti. Cambio modalità, cambio stanza e SCREEN occupano righe dedicate; SCREEN richiede conferma. MOVE può essere abbinato a posa e dissolvenza; WALK gestisce autonomamente l'animazione di cammino. MOVE non applica i limiti di cammino, così può salire o uscire dal fondale. Per salvare lo stato di un oggetto, ricostruisci la trasformazione finale da progressi o dati persistenti in sync_from_state().
+
+Registra le modalità in `WorldCatalog.PLAYER_MODES`: ogni ID indica una scena Character con le animazioni richieste. L'identità del protagonista resta player. Registra i brani in `EpisodeDefinition.music_tracks`. Il silenzio narrativo è separato dalla preferenza ON/OFF della UI: una sequenza non può riattivare la musica disabilitata dal giocatore.
+
+### Combinazioni narrative
+
+Lo script combo dell'episodio estende `combination_controller.gd`; le ricette semplici restano incorporate in combination_definitions. Il coordinatore istanzia questa scena per chiamarne il metodo actions; il catalogo continua a leggere le risorse senza istanziare nodi.
+
+Una ricetta può aggiungere una `sequence` con più righe: consumi e risultati precedono le battute e passano dal runner. Per condizioni legate a stanza o progressi, specializza `actions(state, first, second) -> Array[ActionRow]` nello script combo e delega gli altri casi a super. Mantieni la simmetria degli ingredienti e rivaluta i prerequisiti nella riga degli effetti. Per consumi a metà conversazione, costruisci direttamente le righe anziché usare i consumi automatici della ricetta.
+
+La preparazione deve essere senza effetti. Le API sincrone GameState.combine() e Recipe.apply() restano compatibili per le ricette semplici, ma il gioco usa le sequenze; apply rifiuta le ricette con una sequence narrativa.
+
+### Pausa e ambiente
+
+Timer, AnimationPlayer, particelle e tween ambientali appartengono alla stanza. Crea i tween con create_tween() della stanza o di un suo nodo, mantenendo la modalità predefinita legata al nodo. Il menu disabilita il processo della stanza e sospende le velocità di animazioni ed emettitori. I nodi ambientali devono ereditare il process mode, senza impostarlo su Always. La rimozione della stanza elimina i suoi timer e tween.
+
+La suite `tests/legacy_capabilities_test.gd` prova i contratti con una stanza e una modalità tecniche, registrate solo nel processo del test. Copre caricamento v4, ingresso/ripristino, valori invalidi senza effetti parziali, pausa, cancellazione e coordinate. Le fixture sono escluse dal catalogo giocabile e non rappresentano stanze o enigmi portati.

@@ -1,5 +1,7 @@
 extends SceneTree
 ## Catture col renderer reale: eseguire senza --headless per verificare layout, icone e ritaglio delle stanze.
+const Step = preload("res://scripts/actions/action_step.gd")
+const Row = preload("res://scripts/actions/action_row.gd")
 const Main = preload("res://scenes/main.tscn")
 var game: Control
 
@@ -63,6 +65,11 @@ func _run() -> void:
 	game._load_room()
 	game._say(game._text("ep01.cabin.door.exit"))
 	await _capture("ep01_corridor")
+	# Il pannello verifica le future presentazioni senza aggiungere contenuti legacy.
+	var screen_rows: Array[Row] = [Row.of([Step.screen("common.ui.help_title", "common.ui.help_commands")])]
+	game._start_actions(screen_rows)
+	await _capture("legacy-presentation")
+	game.sequences.cancel()
 	game.queue_free()
 	await process_frame
 	print("Catture salvate in test-output/.")
