@@ -1,6 +1,6 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene load_steps=28 format=3]
 
-; Camminata: 8 fotogrammi da 50x100 pixel a 12 fps, per seguire meglio lo spostamento.
+; Camminata: 8 fotogrammi da 54x100 pixel a 16 fps, con lo stesso asse delle pose statiche.
 [ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-walk.png" id="walk_sheet"]
 [ext_resource type="Script" path="res://scripts/world/character.gd" id="character"]
 [ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-stand.png" id="idle"]
@@ -12,96 +12,80 @@
 [ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-up.png" id="up"]
 [ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-down.png" id="down"]
 
-; Alzata dal letto: 13 fotogrammi da 72x100, riprodotti una sola volta a 8 fps.
+; Alzata dal letto: 9 fotogrammi da 54x100, riprodotti una sola volta a 12 fps.
 [ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-standing-up.png" id="standing_up_sheet"]
 
 [sub_resource type="AtlasTexture" id="walk_0"]
 atlas = ExtResource("walk_sheet")
-region = Rect2(0, 0, 50, 100)
+region = Rect2(0, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="walk_1"]
 atlas = ExtResource("walk_sheet")
-region = Rect2(50, 0, 50, 100)
+region = Rect2(54, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="walk_2"]
 atlas = ExtResource("walk_sheet")
-region = Rect2(100, 0, 50, 100)
+region = Rect2(108, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="walk_3"]
 atlas = ExtResource("walk_sheet")
-region = Rect2(150, 0, 50, 100)
+region = Rect2(162, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="walk_4"]
 atlas = ExtResource("walk_sheet")
-region = Rect2(200, 0, 50, 100)
+region = Rect2(216, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="walk_5"]
 atlas = ExtResource("walk_sheet")
-region = Rect2(250, 0, 50, 100)
+region = Rect2(270, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="walk_6"]
 atlas = ExtResource("walk_sheet")
-region = Rect2(300, 0, 50, 100)
+region = Rect2(324, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="walk_7"]
 atlas = ExtResource("walk_sheet")
-region = Rect2(350, 0, 50, 100)
+region = Rect2(378, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="standing_up_0"]
 atlas = ExtResource("standing_up_sheet")
-region = Rect2(0, 0, 72, 100)
+region = Rect2(0, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="standing_up_1"]
 atlas = ExtResource("standing_up_sheet")
-region = Rect2(72, 0, 72, 100)
+region = Rect2(54, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="standing_up_2"]
 atlas = ExtResource("standing_up_sheet")
-region = Rect2(144, 0, 72, 100)
+region = Rect2(108, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="standing_up_3"]
 atlas = ExtResource("standing_up_sheet")
-region = Rect2(216, 0, 72, 100)
+region = Rect2(162, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="standing_up_4"]
 atlas = ExtResource("standing_up_sheet")
-region = Rect2(288, 0, 72, 100)
+region = Rect2(216, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="standing_up_5"]
 atlas = ExtResource("standing_up_sheet")
-region = Rect2(360, 0, 72, 100)
+region = Rect2(270, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="standing_up_6"]
 atlas = ExtResource("standing_up_sheet")
-region = Rect2(432, 0, 72, 100)
+region = Rect2(324, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="standing_up_7"]
 atlas = ExtResource("standing_up_sheet")
-region = Rect2(504, 0, 72, 100)
+region = Rect2(378, 0, 54, 100)
 
 [sub_resource type="AtlasTexture" id="standing_up_8"]
 atlas = ExtResource("standing_up_sheet")
-region = Rect2(576, 0, 72, 100)
-
-[sub_resource type="AtlasTexture" id="standing_up_9"]
-atlas = ExtResource("standing_up_sheet")
-region = Rect2(648, 0, 72, 100)
-
-[sub_resource type="AtlasTexture" id="standing_up_10"]
-atlas = ExtResource("standing_up_sheet")
-region = Rect2(720, 0, 72, 100)
-
-[sub_resource type="AtlasTexture" id="standing_up_11"]
-atlas = ExtResource("standing_up_sheet")
-region = Rect2(792, 0, 72, 100)
-
-[sub_resource type="AtlasTexture" id="standing_up_12"]
-atlas = ExtResource("standing_up_sheet")
-region = Rect2(864, 0, 72, 100)
+region = Rect2(432, 0, 54, 100)
 
 [sub_resource type="SpriteFrames" id="frames"]
 animations = [
-{"frames": [{"duration": 1.0, "texture": SubResource("standing_up_0")}, {"duration": 1.0, "texture": SubResource("standing_up_1")}, {"duration": 1.0, "texture": SubResource("standing_up_2")}, {"duration": 1.0, "texture": SubResource("standing_up_3")}, {"duration": 1.0, "texture": SubResource("standing_up_4")}, {"duration": 1.0, "texture": SubResource("standing_up_5")}, {"duration": 1.0, "texture": SubResource("standing_up_6")}, {"duration": 1.0, "texture": SubResource("standing_up_7")}, {"duration": 1.0, "texture": SubResource("standing_up_8")}, {"duration": 1.0, "texture": SubResource("standing_up_9")}, {"duration": 1.0, "texture": SubResource("standing_up_10")}, {"duration": 1.0, "texture": SubResource("standing_up_11")}, {"duration": 1.0, "texture": SubResource("standing_up_12")}], "loop": false, "name": &"standing_up", "speed": 10.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("standing_up_0")}, {"duration": 1.0, "texture": SubResource("standing_up_1")}, {"duration": 1.0, "texture": SubResource("standing_up_2")}, {"duration": 1.0, "texture": SubResource("standing_up_3")}, {"duration": 1.0, "texture": SubResource("standing_up_4")}, {"duration": 1.0, "texture": SubResource("standing_up_5")}, {"duration": 1.0, "texture": SubResource("standing_up_6")}, {"duration": 1.0, "texture": SubResource("standing_up_7")}, {"duration": 1.0, "texture": SubResource("standing_up_8")}], "loop": false, "name": &"standing_up", "speed": 18.0},
 {"frames": [{"duration": 1.0, "texture": SubResource("walk_0")}, {"duration": 1.0, "texture": SubResource("walk_1")}, {"duration": 1.0, "texture": SubResource("walk_2")}, {"duration": 1.0, "texture": SubResource("walk_3")}, {"duration": 1.0, "texture": SubResource("walk_4")}, {"duration": 1.0, "texture": SubResource("walk_5")}, {"duration": 1.0, "texture": SubResource("walk_6")}, {"duration": 1.0, "texture": SubResource("walk_7")}], "loop": true, "name": &"walk", "speed": 16},
 {"frames": [{"duration": 1.0, "texture": ExtResource("idle")}, {"duration": 1.0, "texture": ExtResource("idle_2")}], "loop": true, "name": &"idle", "speed": 0.0},
 {"frames": [{"duration": 1.0, "texture": ExtResource("sit")}], "loop": true, "name": &"sit", "speed": 1.0},
@@ -115,13 +99,9 @@ script = ExtResource("character")
 speaker_key = "common.speaker.churchill"
 random_idle_frame = true
 speed = 80.0
-; Abbassa la posa seduta di 6 pixel logici (18 pixel alla scala 3 della stanza).
-; Centra la posa di schiena da 38 pixel sullo stesso asse della posa precedente.
-; Abbassa la posa down da 78 pixel fino alla quota dei piedi a 100 pixel.
-; Compensa i 9 pixel trasparenti a sinistra del primo fotogramma dell'alzata per allinearlo alla posa seduta.
-; Sposta la posa in piedi sullo stesso asse dell'ultimo fotogramma dell'alzata.
-; Centra la camminata da 50 pixel sulla posa in piedi da 46 pixel, conservando gli offset dell'alzata.
-animation_offsets = Dictionary[String, Vector2]({"walk": Vector2(12, 0), "idle": Vector2(14, 0), "standing_up": Vector2(-9, 0), "back": Vector2(3, 0), "down": Vector2(0, 22), "sit": Vector2(0, 13)})
+; La posa ferma larga 54 pixel ha la testa al centro: il centro logico coincide a 27 pixel.
+half_width = 27.0
+; Alzata, pose statiche e camminata condividono celle da 54x100 pixel e non richiedono offset.
 centered = false
 z_index = 1
 sprite_frames = SubResource("frames")
