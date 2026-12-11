@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2t6oxia7p6gl"
-path="res://.godot/imported/churchill-stand-2.png-bd5e4a9720530e747b2fd7b155c8aeb7.ctex"
+path="res://.godot/imported/churchill-stand-2.png-233e2e7ca99f62716433d8b7cd1bb5e9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/characters/churchill/churchill-stand-2.png"
-dest_files=["res://.godot/imported/churchill-stand-2.png-bd5e4a9720530e747b2fd7b155c8aeb7.ctex"]
+source_file="res://assets/graphics/characters/churchill/_old/churchill-stand-2.png"
+dest_files=["res://.godot/imported/churchill-stand-2.png-233e2e7ca99f62716433d8b7cd1bb5e9.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhutwvwf7vqs2"
-path="res://.godot/imported/churchill-stand.png-b909912edbd1df8d7ec69133ce1cc77a.ctex"
+uid="uid://c2bu55h41j00e"
+path="res://.godot/imported/idle-2.png-d3c18bd95669054ebd39c8af19ebbabf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/characters/churchill/churchill-stand.png"
-dest_files=["res://.godot/imported/churchill-stand.png-b909912edbd1df8d7ec69133ce1cc77a.ctex"]
+source_file="res://assets/graphics/characters/churchill/idle-2.png"
+dest_files=["res://.godot/imported/idle-2.png-d3c18bd95669054ebd39c8af19ebbabf.ctex"]
 
 [params]
 

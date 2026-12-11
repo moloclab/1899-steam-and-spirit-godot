@@ -68,7 +68,7 @@ func test_introduction() -> void:
 	# Il personaggio avanza con il motore; il coordinatore del test viene aggiornato manualmente.
 	await create_timer(1.9).timeout
 	game._process(0.1)
-	check(not game.sequences.busy and game.rooms.actor.animation == &"idle", "Chiusura dell'introduzione in piedi")
+	check(not game.sequences.busy and String(game.rooms.actor.animation) in game.rooms.actor.idle_variants, "Chiusura dell'introduzione in piedi")
 
 ## Le ricette dell'episodio funzionano senza nodi di stanza e mantengono i controlli sul possesso.
 func _test_combinations() -> void:

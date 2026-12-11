@@ -334,7 +334,7 @@ func _test_cabin() -> void:
 func _test_interphone() -> void:
 	await _interact("interphone")
 	check(game.sequences.busy and game.sequences.waiting_for_confirmation, "Conversazione avviata")
-	check(game.rooms.actor.animation == "idle", "Personaggio fermo durante la conversazione dopo l'avvicinamento")
+	check(String(game.rooms.actor.animation) in game.rooms.actor.idle_variants, "Personaggio fermo durante la conversazione dopo l'avvicinamento")
 	check(game.ui.speech_label.text == game._text("ep01.cabin.interphone.greeting"), "Prima battuta dell'interfono")
 	check(game.ui.save_buttons[0].disabled and game.ui.reset_button.disabled, "Salvataggio e reset bloccati durante la sequenza")
 	# Sostituire una sequenza annulla le azioni future senza sbloccare l'interfaccia della successiva.

@@ -1,18 +1,19 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=35 format=3]
 
 ; Camminata: 8 fotogrammi da 54x100 pixel a 16 fps, con lo stesso asse delle pose statiche.
 [ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-walk.png" id="walk_sheet"]
 [ext_resource type="Script" path="res://scripts/world/character.gd" id="character"]
-[ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-stand.png" id="idle"]
-; Seconda variante della posa ferma, scelta casualmente a ogni ingresso in idle.
-[ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-stand-2.png" id="idle_2"]
+; Idle: due varianti animate, ciascuna con 5 fotogrammi da 54x100 a 6 fps.
+[ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/idle-1.png" id="idle_sheet"]
+; La variante viene scelta casualmente quando il personaggio torna fermo.
+[ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/idle-2.png" id="idle_2_sheet"]
 ; Pose statiche di Churchill.
 [ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-sit.png" id="sit"]
 [ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-back.png" id="back"]
 [ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-up.png" id="up"]
 [ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-down.png" id="down"]
 
-; Alzata dal letto: 9 fotogrammi da 54x100, riprodotti una sola volta a 12 fps.
+; Alzata dal letto: 6 fotogrammi da 54x100, riprodotti una sola volta a 14 fps.
 [ext_resource type="Texture2D" path="res://assets/graphics/characters/churchill/churchill-standing-up.png" id="standing_up_sheet"]
 
 [sub_resource type="AtlasTexture" id="walk_0"]
@@ -71,23 +72,52 @@ region = Rect2(216, 0, 54, 100)
 atlas = ExtResource("standing_up_sheet")
 region = Rect2(270, 0, 54, 100)
 
-[sub_resource type="AtlasTexture" id="standing_up_6"]
-atlas = ExtResource("standing_up_sheet")
-region = Rect2(324, 0, 54, 100)
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(0, 0, 54, 100)
 
-[sub_resource type="AtlasTexture" id="standing_up_7"]
-atlas = ExtResource("standing_up_sheet")
-region = Rect2(378, 0, 54, 100)
+[sub_resource type="AtlasTexture" id="idle_1"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(54, 0, 54, 100)
 
-[sub_resource type="AtlasTexture" id="standing_up_8"]
-atlas = ExtResource("standing_up_sheet")
-region = Rect2(432, 0, 54, 100)
+[sub_resource type="AtlasTexture" id="idle_2"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(108, 0, 54, 100)
+
+[sub_resource type="AtlasTexture" id="idle_3"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(162, 0, 54, 100)
+
+[sub_resource type="AtlasTexture" id="idle_4"]
+atlas = ExtResource("idle_sheet")
+region = Rect2(216, 0, 54, 100)
+
+[sub_resource type="AtlasTexture" id="idle_2_0"]
+atlas = ExtResource("idle_2_sheet")
+region = Rect2(0, 0, 54, 100)
+
+[sub_resource type="AtlasTexture" id="idle_2_1"]
+atlas = ExtResource("idle_2_sheet")
+region = Rect2(54, 0, 54, 100)
+
+[sub_resource type="AtlasTexture" id="idle_2_2"]
+atlas = ExtResource("idle_2_sheet")
+region = Rect2(108, 0, 54, 100)
+
+[sub_resource type="AtlasTexture" id="idle_2_3"]
+atlas = ExtResource("idle_2_sheet")
+region = Rect2(162, 0, 54, 100)
+
+[sub_resource type="AtlasTexture" id="idle_2_4"]
+atlas = ExtResource("idle_2_sheet")
+region = Rect2(216, 0, 54, 100)
 
 [sub_resource type="SpriteFrames" id="frames"]
 animations = [
-{"frames": [{"duration": 1.0, "texture": SubResource("standing_up_0")}, {"duration": 1.0, "texture": SubResource("standing_up_1")}, {"duration": 1.0, "texture": SubResource("standing_up_2")}, {"duration": 1.0, "texture": SubResource("standing_up_3")}, {"duration": 1.0, "texture": SubResource("standing_up_4")}, {"duration": 1.0, "texture": SubResource("standing_up_5")}, {"duration": 1.0, "texture": SubResource("standing_up_6")}, {"duration": 1.0, "texture": SubResource("standing_up_7")}, {"duration": 1.0, "texture": SubResource("standing_up_8")}], "loop": false, "name": &"standing_up", "speed": 18.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("standing_up_0")}, {"duration": 1.0, "texture": SubResource("standing_up_1")}, {"duration": 1.0, "texture": SubResource("standing_up_2")}, {"duration": 1.0, "texture": SubResource("standing_up_3")}, {"duration": 1.0, "texture": SubResource("standing_up_4")}, {"duration": 1.0, "texture": SubResource("standing_up_5")}], "loop": false, "name": &"standing_up", "speed": 14.0},
 {"frames": [{"duration": 1.0, "texture": SubResource("walk_0")}, {"duration": 1.0, "texture": SubResource("walk_1")}, {"duration": 1.0, "texture": SubResource("walk_2")}, {"duration": 1.0, "texture": SubResource("walk_3")}, {"duration": 1.0, "texture": SubResource("walk_4")}, {"duration": 1.0, "texture": SubResource("walk_5")}, {"duration": 1.0, "texture": SubResource("walk_6")}, {"duration": 1.0, "texture": SubResource("walk_7")}], "loop": true, "name": &"walk", "speed": 16},
-{"frames": [{"duration": 1.0, "texture": ExtResource("idle")}, {"duration": 1.0, "texture": ExtResource("idle_2")}], "loop": true, "name": &"idle", "speed": 0.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("idle_0")}, {"duration": 1.0, "texture": SubResource("idle_1")}, {"duration": 1.0, "texture": SubResource("idle_2")}, {"duration": 1.0, "texture": SubResource("idle_3")}, {"duration": 1.0, "texture": SubResource("idle_4")}], "loop": true, "name": &"idle", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("idle_2_0")}, {"duration": 1.0, "texture": SubResource("idle_2_1")}, {"duration": 1.0, "texture": SubResource("idle_2_2")}, {"duration": 1.0, "texture": SubResource("idle_2_3")}, {"duration": 1.0, "texture": SubResource("idle_2_4")}], "loop": true, "name": &"idle_2", "speed": 4.0},
 {"frames": [{"duration": 1.0, "texture": ExtResource("sit")}], "loop": true, "name": &"sit", "speed": 1.0},
 {"frames": [{"duration": 1.0, "texture": ExtResource("back")}], "loop": true, "name": &"back", "speed": 1.0},
 {"frames": [{"duration": 1.0, "texture": ExtResource("up")}], "loop": true, "name": &"up", "speed": 1.0},
@@ -97,7 +127,7 @@ animations = [
 [node name="Churchill" type="AnimatedSprite2D"]
 script = ExtResource("character")
 speaker_key = "common.speaker.churchill"
-random_idle_frame = true
+idle_variants = Array[String](["idle", "idle_2"])
 speed = 80.0
 ; La posa ferma larga 54 pixel ha la testa al centro: il centro logico coincide a 27 pixel.
 half_width = 27.0

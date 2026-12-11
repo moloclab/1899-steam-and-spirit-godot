@@ -8,8 +8,8 @@ extends AnimatedSprite2D
 @export var half_width := 22.0
 @export var height := 100.0
 @export var idle_animation := "idle"
-## Sceglie un fotogramma casuale entrando nella posa ferma, configurata con velocita zero.
-@export var random_idle_frame := false
+## Varianti animate scelte casualmente al ritorno in idle; condividono sagoma e offset della posa base.
+@export var idle_variants: Array[String] = []
 @export var walk_animation := "walk"
 ## Sposta solo la grafica delle pose configurate, senza cambiare la quota dei piedi.
 @export var animation_offsets: Dictionary[String, Vector2] = {}
@@ -25,10 +25,13 @@ func _ready() -> void:
 
 ## Ripristina l'offset neutro passando a un'animazione senza spostamento dedicato.
 func _update_animation_offset() -> void:
+	# Anche le sequenze che richiedono la posa base scelgono una variante dal primo fotogramma.
+	if String(animation) == idle_animation and not idle_variants.is_empty():
+		var selected: String = idle_variants.pick_random()
+		if selected != idle_animation and sprite_frames.has_animation(selected):
+			play(selected)
+			return
 	offset = animation_offsets.get(String(animation), Vector2.ZERO)
-	# Vale anche per le pose avviate direttamente dalle sequenze narrative.
-	if random_idle_frame and String(animation) == idle_animation:
-		frame = randi_range(0, sprite_frames.get_frame_count(animation) - 1)
 
 ## Posiziona il personaggio usando centro orizzontale e quota dei piedi, comuni alle stanze.
 func place(center_x: float, floor_y: float) -> void:
@@ -86,7 +89,8 @@ func advance(delta: float) -> bool:
 ## Un personaggio con una sola animazione, come il marinaio, può mantenere il proprio autoplay.
 func idle() -> void:
 	if sprite_frames != null and sprite_frames.has_animation(idle_animation):
-		play(idle_animation)
+		# Gli aggiornamenti a personaggio fermo proseguono la variante senza riselezionarla o riavviarla.
+		play(animation if String(animation) in idle_variants else StringName(idle_animation))
 
 ## Annulla un percorso senza conservare una destinazione appartenente alla scena precedente.
 func stop_walking() -> void:

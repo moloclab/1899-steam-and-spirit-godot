@@ -49,6 +49,25 @@ func wait(seconds: float) -> Step:
 
 ## Le matrici vengono condivise come risorse, ma tutti i dati di esecuzione sono privati del runner.
 func _run() -> void:
+	# La variante animata parte dall'inizio e resta stabile durante i successivi aggiornamenti da fermo.
+	var idle_actor = Player.instantiate()
+	idle_actor.idle_variants.assign(["idle_2"])
+	root.add_child(idle_actor)
+	check(idle_actor.animation == &"idle_2" and idle_actor.frame == 0, "Ingresso in idle sceglie la variante animata dal primo frame")
+	idle_actor.set_frame_and_progress(2, 0.5)
+	idle_actor.idle()
+	check(idle_actor.animation == &"idle_2" and idle_actor.frame == 2 and is_equal_approx(idle_actor.frame_progress, 0.5), "Idle ripetuto conserva variante e avanzamento")
+	idle_actor.play("walk")
+	idle_actor.idle()
+	check(idle_actor.animation == &"idle_2" and idle_actor.frame == 0, "Fine camminata avvia la variante idle dall'inizio")
+	# La posa base resta disponibile alle sequenze e usa il primo spritesheet animato.
+	idle_actor.idle_variants.assign(["idle"])
+	idle_actor.play("back")
+	idle_actor.play("idle")
+	check(idle_actor.animation == &"idle" and idle_actor.is_playing(), "La posa idle narrativa riproduce la prima animazione")
+	for variant in ["idle", "idle_2"]:
+		check(idle_actor.sprite_frames.get_frame_count(variant) == 5 and idle_actor.sprite_frames.get_animation_speed(variant) == 6.0 and idle_actor.sprite_frames.get_animation_loop(variant), "Variante idle con cinque fotogrammi animati in loop: " + variant)
+	idle_actor.free()
 	game = Main.instantiate()
 	root.add_child(game)
 	game.set_process(false)

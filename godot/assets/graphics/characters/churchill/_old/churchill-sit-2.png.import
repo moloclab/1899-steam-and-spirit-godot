@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dt180dhaprk8y"
-path="res://.godot/imported/_churchill-standing-up.png-f517b690ad880a42561ca646dcc18dd9.ctex"
+uid="uid://by5n72dvyuen5"
+path="res://.godot/imported/churchill-sit-2.png-af3efa50a8aa1d1d6cdc1139c29e96eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/characters/churchill/_churchill-standing-up.png"
-dest_files=["res://.godot/imported/_churchill-standing-up.png-f517b690ad880a42561ca646dcc18dd9.ctex"]
+source_file="res://assets/graphics/characters/churchill/_old/churchill-sit-2.png"
+dest_files=["res://.godot/imported/churchill-sit-2.png-af3efa50a8aa1d1d6cdc1139c29e96eb.ctex"]
 
 [params]
 

@@ -167,6 +167,13 @@ usa larghezza e offset della posa ferma per compensare lo scarto dal centro logi
 In questo modo la distanza visiva coincide arrivando da entrambi i lati, anche
 durante la camminata. `center = true` conserva l'asse logico delle pose narrative.
 
+`Character.idle_variants` elenca le animazioni alternative alla posa `idle_animation`.
+Al ritorno in idle viene scelta una variante casuale, riprodotta dal primo fotogramma;
+gli aggiornamenti successivi da fermo ne conservano l'avanzamento. Anche
+`sprite_to("player", "idle")` usa questa scelta. Le varianti devono avere la stessa
+sagoma e lo stesso allineamento della posa base, usata per calcolare l'avvicinamento.
+Churchill usa `idle-1.png` e `idle-2.png`: cinque fotogrammi da 54x100 a 6 fps per variante.
+
 Le API usano snake_case. `get_status()` legge lo stato nominato, `set_status()`
 lo modifica immediatamente e `change_status()` prepara un passo della sequenza.
 Lo stesso criterio distingue `get_data()`, `set_data()` e `change_data()`.
