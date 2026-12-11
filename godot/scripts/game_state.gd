@@ -27,6 +27,8 @@ var entry_id := "default"
 var room := ""
 var player_x := 0.0
 var player_y := 0.0
+## Il verso iniziale viene dall'ingresso; durante la partita segue il personaggio effettivo.
+var player_flip_h := false
 var episode_id: String:
 	get:
 		var definition = WorldCatalog.get_room(room)
@@ -97,8 +99,10 @@ func enter_room(room_id: String, entry_id: String) -> bool:
 		music_silent = false
 	room = room_id
 	self.entry_id = entry_id
-	player_x = definition.clamp_x(definition.entries[entry_id])
+	var entry: Dictionary = definition.entries[entry_id]
+	player_x = definition.clamp_x(entry.x)
 	player_y = definition.entry_heights.get(entry_id, definition.floor_y)
+	player_flip_h = entry.get("flip_h", false)
 	return true
 
 ## Legge un dato dichiarato; un campo sconosciuto restituisce null.

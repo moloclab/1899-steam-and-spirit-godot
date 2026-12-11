@@ -432,6 +432,7 @@ func _process(delta: float) -> void:
 				_start_actions(actions)
 	state.player_x = rooms.actor.current_x
 	state.player_y = rooms.actor.position.y + rooms.actor.height
+	state.player_flip_h = rooms.actor.flip_h
 	rooms.position_world(ui.world_panel.size.x)
 	_update_cursor_shape()
 
@@ -440,6 +441,8 @@ func _save() -> void:
 	if sequences.busy:
 		return
 	_close_action_menu()
+	# Conserva anche un orientamento cambiato da un'azione nell'ultimo fotogramma.
+	state.player_flip_h = rooms.actor.flip_h
 	var error: Error = Saves.save_game(state)
 	_say(_text("common.game_saved") if error == OK else _text("common.save_failed") % error_string(error))
 

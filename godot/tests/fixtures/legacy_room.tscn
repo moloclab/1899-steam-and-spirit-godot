@@ -14,7 +14,7 @@ episode_id = "ep01"
 scene_path = "res://tests/fixtures/legacy_room.tscn"
 width = 900.0
 visual_scale = 1.0
-entries = Dictionary[String, float]({"default": 100.0, "upper": 120.0})
+entries = Dictionary[String, Dictionary]({"default": {"x": 100.0, "flip_h": false}, "upper": {"x": 120.0, "flip_h": true}})
 entry_heights = Dictionary[String, float]({"upper": 150.0})
 
 ; La posa finita e quella ciclica verificano anche il rifiuto delle attese infinite.

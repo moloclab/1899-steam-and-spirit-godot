@@ -33,9 +33,9 @@ episode_id = "ep01"
 scene_path = "res://scenes/rooms/ep01_cabin.tscn"
 width = 500.0
 floor_y = 188.666667
-entries = Dictionary[String, float]({
-"default": 79.0,
-"from_corridor": 435.0
+entries = Dictionary[String, Dictionary]({
+"default": {"x": 79.0, "flip_h": false},
+"from_corridor": {"x": 435.0, "flip_h": true}
 })
 
 [sub_resource type="Resource" id="feather_inventory"]

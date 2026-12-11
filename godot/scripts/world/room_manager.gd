@@ -51,6 +51,8 @@ func load_room(state, host: Control) -> bool:
 	state.player_x = definition.clamp_x(state.player_x)
 	actor.character_id = "player"
 	actor.place(state.player_x, state.player_y)
+	# Applica il verso dell'ingresso, oppure quello ripristinato dal salvataggio, prima degli eventi.
+	actor.flip_h = state.player_flip_h
 	# La patina appartiene alla stanza: ne segue scala e scorrimento sopra al personaggio.
 	var grime := TextureRect.new()
 	grime.name = "WorldGrime"

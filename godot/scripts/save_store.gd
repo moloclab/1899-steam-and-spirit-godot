@@ -14,7 +14,8 @@ static func snapshot(state: State) -> Dictionary:
 		"secrets": state.secrets.duplicate(true),
 		"puzzle_data": state.puzzle_data.duplicate(true), "player_mode": state.player_mode,
 		"music_track": state.music_track, "music_silent": state.music_silent, "language": state.language,
-		"episode": state.episode_id, "room": state.room, "player_x": state.player_x, "player_y": state.player_y}
+		"episode": state.episode_id, "room": state.room, "player_x": state.player_x, "player_y": state.player_y,
+		"player_flip_h": state.player_flip_h}
 
 ## Scrive prima un temporaneo: un errore di scrittura non tronca il salvataggio precedente.
 static func save_game(state: State, path: String = SAVE_PATH) -> Error:
@@ -57,6 +58,9 @@ static func load_game(state: State, path: String = SAVE_PATH) -> Error:
 	if not (data.get("player_x") is float or data.get("player_x") is int) or not is_finite(float(data.player_x)):
 		return ERR_FILE_CORRUPT
 	var loaded_y: Variant = data.get("player_y", WorldCatalog.get_room(data.room).floor_y)
+	var loaded_flip: Variant = data.get("player_flip_h")
+	if not loaded_flip is bool:
+		return ERR_FILE_CORRUPT
 	if not (loaded_y is float or loaded_y is int) or not is_finite(float(loaded_y)):
 		return ERR_FILE_CORRUPT
 	var loaded_progress := Progress.normalize(data.get("progress"))
@@ -103,4 +107,5 @@ static func load_game(state: State, path: String = SAVE_PATH) -> Error:
 	state.room = data.room
 	state.player_x = WorldCatalog.get_room(state.room).clamp_x(float(data.player_x))
 	state.player_y = float(loaded_y)
+	state.player_flip_h = loaded_flip
 	return OK

@@ -102,6 +102,8 @@ func _run() -> void:
 	game.set_process(false)
 	await process_frame
 	await test_introduction()
+	check(is_equal_approx(game.rooms.actor.current_x, 79.0) and not game.rooms.actor.flip_h,
+		"L'ingresso default della cabina posiziona Churchill rivolto a destra")
 	var cabin = game.rooms.current_room
 	check(game.rooms.find_hotspot("como") != null and game.rooms.find_hotspot("como_opened") == null,
 		"All'avvio è selezionabile solo il comodino chiuso")
@@ -229,6 +231,8 @@ func _run() -> void:
 	check(Items.ITEMS.ep01_cabin_bottle != null, "Inventario della cabina accessibile dal corridoio")
 	act("return")
 	check(game.state.room == "ep01_cabin" and not game.rooms.find_hotspot("bottle"), "Rientro senza far riapparire gli oggetti raccolti")
+	check(is_equal_approx(game.rooms.actor.current_x, 435.0) and game.rooms.actor.flip_h,
+		"Il rientro dal corridoio posiziona Churchill rivolto a sinistra")
 	# Porta prima del comodino: il secondo uso consuma la chiave e lascia il comodino aperto.
 	act("como", "ep01_cabin_key")
 	check(game.state.get_status("ep01_cabin", "como") == "opened" and not game.state.has_item("ep01_cabin_key"),

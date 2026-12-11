@@ -157,7 +157,8 @@ func _test_catalogs() -> void:
 		check(definition.room_id == id and ResourceLoader.exists(definition.scene_path), "Definizione stanza: " + id)
 		check(WorldCatalog.EPISODES.has(definition.episode_id) and id.begins_with(definition.episode_id + "_"), "Stanza associata a un episodio: " + id)
 		for entry in definition.entries:
-			check(definition.clamp_x(definition.entries[entry]) == definition.entries[entry], "Ingresso percorribile: " + entry)
+			check(definition.clamp_x(definition.entries[entry].x) == definition.entries[entry].x, "Ingresso percorribile: " + entry)
+			check(definition.entries[entry].get("flip_h") is bool, "Verso esplicito dell'ingresso: " + entry)
 	for recipe in Items.RECIPES:
 		for id in recipe.ingredients + recipe.consumed + recipe.results:
 			check(Items.has_item(id), "Oggetto registrato nella ricetta: " + id)
@@ -223,6 +224,8 @@ func _test_saves() -> void:
 	check(state.combine("ep01_cabin_magnet", "ep01_cabin_feather") == "ep01.inventory.magnet_feather.combine", "Ricetta simmetrica")
 	check(not state.add_item("ep01_cabin_magnet"), "Un componente consumato non è raccoglibile due volte")
 	state.set_status("ep01_cabin", "sink", "key_revealed")
+	# Il salvataggio conserva un verso diverso da quello dell'ingresso iniziale.
+	state.player_flip_h = true
 	check(Saves.save_game(state, TEST_SAVE) == OK, "Scrittura versione 4")
 	check(Saves.save_game(state, TEST_SAVE) == OK, "Sovrascrittura del salvataggio esistente")
 	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TEST_SAVE))
@@ -234,7 +237,7 @@ func _test_saves() -> void:
 	check(Saves.snapshot(restored) == Saves.snapshot(state), "Ripresa completa dello stato")
 	var valid := Saves.snapshot(restored)
 	var bad_files: Array[Dictionary] = []
-	for field in ["inventory", "collected", "progress", "room", "player_x", "version", "episode"]:
+	for field in ["inventory", "collected", "progress", "room", "player_x", "version", "episode", "player_flip_h"]:
 		var invalid := valid.duplicate(true)
 		invalid[field] = null
 		bad_files.append(invalid)

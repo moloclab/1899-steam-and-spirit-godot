@@ -117,6 +117,8 @@ Completare la raccolta sblocca un achievement interno al gioco, conservato in
 Il nome attuale del traguardo EP01 è «Spiccioli di bordo».
 
 Il formato versione 4 contiene episodio, inventario, raccolte, progressi, scoperte, stanza e posizione. Sono stati aggiunti campi opzionali per dati degli enigmi, modalità del protagonista, quota dei piedi, lingua e brano/silenzio narrativo. I campi opzionali assenti ricevono i valori iniziali.
+Il campo `player_flip_h` conserva il verso attuale del protagonista; gli ingressi
+delle stanze configurano posizione `x` e verso `flip_h` nella stessa voce `entries`.
 I progressi salvano lo stato nominato di ciascun oggetto per ambito, per esempio
 `"progress": {"ep01_cabin": {"sink": "key_revealed", "door": "locked", "como": "closed"}}`.
 Per i file delle versioni precedenti serve una nuova partita.

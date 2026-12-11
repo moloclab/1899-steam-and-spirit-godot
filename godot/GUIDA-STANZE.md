@@ -435,7 +435,23 @@ Il salvataggio v4 aggiunge `puzzle_data`, `player_mode`, `player_y` (quota dei p
 - `approach_x(state, hotspot, actor, examining, item_id) -> float`: punto raggiungibile per usare un bersaglio remoto o dietro una barriera.
 - `on_walk(state, previous_x, current_x) -> Array[ActionRow]`: intercetta attraversamenti nel cammino libero; le righe interrompono il cammino e diventano una sequenza.
 
-Gli ingressi mantengono le X in `definition.entries`; le quote opzionali vanno in `definition.entry_heights`. Il default resta `floor_y`.
+Gli ingressi definiscono posizione e verso in `definition.entries`. Ogni valore
+è un dizionario con `x` (centro orizzontale) e `flip_h` (`false` per destra,
+`true` per sinistra). Per esempio, nella cabina:
+
+```gdscript
+## Il rientro dal corridoio orienta Churchill verso l'interno della cabina.
+entries = {
+    "default": {"x": 79.0, "flip_h": false},
+    "from_corridor": {"x": 435.0, "flip_h": true}
+}
+```
+
+Le quote opzionali restano in `definition.entry_heights`; in assenza di una
+quota dedicata viene usato `floor_y`. Il cambio stanza applica il verso prima
+degli eventi `on_enter`. Cammino e azioni `face_to()` possono poi cambiarlo.
+Il salvataggio conserva il verso corrente in `player_flip_h`: caricando si
+ripristina quello salvato, anziché riapplicare il verso iniziale dell'ingresso.
 
 ### Soggetti e operazioni sceniche
 
