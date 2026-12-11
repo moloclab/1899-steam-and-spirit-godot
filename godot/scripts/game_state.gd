@@ -3,6 +3,10 @@ extends RefCounted
 const Items = preload("res://scripts/data/item_catalog.gd")
 const WorldCatalog = preload("res://scripts/data/world_catalog.gd")
 const Progress = preload("res://scripts/data/progress_schema.gd")
+const Secrets = preload("res://scripts/data/secret_catalog.gd")
+
+## Le scoperte appartengono alla partita e non occupano slot nell'inventario.
+var secrets: Dictionary = {}
 
 ## collected registra la raccolta definitiva; un oggetto consumato non riappare nella stanza.
 var inventory: Array[String] = []
@@ -111,3 +115,20 @@ func set_data(scope: String, key: String, value: Variant) -> bool:
 		value = float(value)
 	puzzle_data[scope][key] = value
 	return true
+
+## Registra una scoperta valida una sola volta; il contatore deriva dagli ID, non da incrementi liberi.
+func collect_secret(episode: String, secret_id: String) -> bool:
+	if not Secrets.accepts(episode, secret_id) or has_secret(episode, secret_id):
+		return false
+	if not secrets.has(episode):
+		secrets[episode] = []
+	secrets[episode].append(secret_id)
+	return true
+
+## Permette alle interazioni di riconoscere una scoperta già raccolta.
+func has_secret(episode: String, secret_id: String) -> bool:
+	return secret_id in secrets.get(episode, [])
+
+## Conta soltanto le scoperte dell'episodio richiesto.
+func secret_count(episode: String) -> int:
+	return secrets.get(episode, []).size()

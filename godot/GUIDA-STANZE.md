@@ -54,7 +54,8 @@ Ogni episodio ha una cartella `scenes/episodes/epNN/`, con scena `epNN.tscn` e s
 `epNN.gd`, come le stanze. Apri la scena, seleziona la radice ed espandi `definition`
 nell'Inspector: la risorsa incorporata, basata su `scripts/data/episode_definition.gd`,
 contiene ID, stanza e ingresso iniziali, sottofondo, chiavi dell'introduzione e percorso
-dei dialoghi. Registra il percorso della scena in `WorldCatalog.EPISODES`.
+dei dialoghi. Il campo `secret_icon` sceglie la texture dell'indicatore delle
+scoperte opzionali. Registra il percorso della scena in `WorldCatalog.EPISODES`.
 Il catalogo legge la definizione senza istanziare la scena dell'episodio; le stanze
 restano indipendenti e vengono istanziate una alla volta dal gestore delle stanze.
 La proprietà `starting_episode` di `main.tscn` sceglie l'episodio per avvio e nuova partita.
@@ -260,6 +261,48 @@ dello script della cabina. `Collectible.interact_with_pickup()` riceve
 le righe da eseguire prima della raccolta e le azioni da eseguire nella
 stessa riga della raccolta riuscita. Il controllo della disponibilità e
 l'aggiunta all'inventario restano nel raccoglibile condiviso.
+
+### Scoperte opzionali e achievement
+
+Il catalogo `scripts/data/secret_catalog.gd` dichiara gli ID delle scoperte e la
+chiave del titolo dell'achievement di ogni episodio. In EP01 sono riservati
+`penny_1`, `penny_2` e `penny_3`: soltanto il primo ha già un'interazione giocabile,
+l'apertura del comò con la chiave della cabina. Gli altri due vanno progettati.
+
+Le stanze e le combinazioni preparano `Step.collect_secret("ep01", "penny_1")`;
+le stanze ereditano anche l'helper `collect_secret(episodio, id)`. Inserisci il
+passo nella riga del ritrovamento insieme a posa e battuta, senza modificare lo
+stato mentre costruisci la sequenza. Il runner valida l'ID prima di applicare
+la riga; ritrovare lo stesso ID non incrementa il contatore. Le condizioni
+dell'enigma rimangono nella stanza o nel controller delle combinazioni.
+
+`state.has_secret(episodio, id)` verifica il ritrovamento e `secret_count(episodio)`
+restituisce il totale trovato. Le scoperte sono salvate nel campo
+`secrets` dei salvataggi v4, separate dall'inventario. Il primo penny viene
+assegnato durante l'apertura del comò con la chiave della cabina.
+Nessun penny compare come hotspot o oggetto combinabile.
+
+La UI mostra accanto alla bussola una moneta scura a 0/3, colorata dal primo
+ritrovamento, e un contatore in alto a destra senza tooltip o azioni al tocco.
+La texture viene da `EpisodeDefinition.secret_icon`, configurata nella risorsa
+`definition` della scena dell'episodio: EP01 usa `assets/graphics/ui/coin.png`,
+gli altri episodi possono scegliere un oggetto diverso. La UI usa nomi generici
+`secret_icon`, `secret_counter` e `secret_indicator`, e crea la variante scura
+dalla texture ricevuta. `refresh_secrets(episodio, conteggio, totale, texture, animate)`
+aggiorna grafica e contatore anche quando cambia soltanto la texture; senza
+texture o senza obiettivi l'indicatore è nascosto.
+Gli ID raccolti appartengono alla partita; nuova partita e caricamento ne
+ripristinano il conteggio. Il completamento sblocca un solo achievement per
+episodio, con notifica IT/EN non bloccante. `achievement_store.gd` conserva gli
+sblocchi nel profilo locale `user://achievements.json`, indipendente dal file
+della partita: ricominciare o caricare un salvataggio precedente non li cancella.
+Il traguardo è interno al gioco; non è collegato a servizi di piattaforma.
+
+La suite `tests/secrets_test.gd` verifica icone configurabili, raccolta, duplicati, salvataggi,
+payload invalidi e profilo separato. Gli altri due penny sono simulati soltanto
+nel test per provare il completamento, senza aggiungere interazioni alle stanze.
+Per le catture reali esegui la suite senza `--headless`, aggiungendo
+`-- --capture-secrets`: produce `pennies-*.png` in `test-output/`.
 
 ### Personaggi e sequenze
 

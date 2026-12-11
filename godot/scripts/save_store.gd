@@ -11,6 +11,7 @@ const VERSION := 4
 static func snapshot(state: State) -> Dictionary:
 	return {"version": VERSION, "inventory": state.inventory.duplicate(),
 		"collected": state.collected.duplicate(), "progress": state.progress.duplicate(true),
+		"secrets": state.secrets.duplicate(true),
 		"puzzle_data": state.puzzle_data.duplicate(true), "player_mode": state.player_mode,
 		"music_track": state.music_track, "music_silent": state.music_silent, "language": state.language,
 		"episode": state.episode_id, "room": state.room, "player_x": state.player_x, "player_y": state.player_y}
@@ -85,6 +86,11 @@ static func load_game(state: State, path: String = SAVE_PATH) -> Error:
 		if not item is String or not Items.has_item(item) or not Items.ITEMS[item].collectible or item in loaded_collected:
 			return ERR_FILE_CORRUPT
 		loaded_collected.append(item)
+	# Valida le scoperte prima di applicare qualsiasi modifica alla partita.
+	var loaded_secrets := State.Secrets.normalize(data.get("secrets"))
+	if not loaded_secrets.valid:
+		return ERR_FILE_CORRUPT
+	state.secrets = loaded_secrets.data
 	state.puzzle_data = loaded_data.data
 	state.player_mode = loaded_mode
 	state.language = loaded_language

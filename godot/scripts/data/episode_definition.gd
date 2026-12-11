@@ -5,6 +5,8 @@ extends Resource
 @export var initial_entry := "default"
 @export var music: AudioStream
 @export var intro_keys: Array[String] = []
+## Icona delle scoperte opzionali: ogni episodio sceglie l'oggetto mostrato accanto alla bussola.
+@export var secret_icon: Texture2D
 @export_file("*.json") var dictionary_path := ""
 ## Scena delle combinazioni dell'episodio, indipendente dalla stanza attiva.
 @export_file("*.tscn") var combo_scene_path := ""

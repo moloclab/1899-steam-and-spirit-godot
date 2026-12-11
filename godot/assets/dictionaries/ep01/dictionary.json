@@ -139,6 +139,14 @@
     "it": "Aperto.",
     "en": "It's open."
   },
+  "ep01.cabin.nightstand.penny_found": {
+    "it": "Un penny. Qualcuno deve averlo dimenticato qui.",
+    "en": "A penny. Someone must have left it here."
+  },
+  "ep01.achievement.pennies": {
+    "it": "Spiccioli di bordo",
+    "en": "Small change aboard"
+  },
   "ep01.cabin.porthole.examine": {
     "it": "Mare calmo e una costa desertica in lontananza.",
     "en": "Calm seas and a desert coastline in the distance."
@@ -156,12 +164,12 @@
     "en": "The quill fits in, but I can't hook the key."
   },
   "ep01.cabin.sink.key_dropped": {
-    "it": "Ecco che se ne va dell'ottimo Bourbon... Per le mutande della Regina! Ecco dov'era la chiave della camera...",
-    "en": "There goes some excellent Bourbon... By the Queen's knickers! So that's where the cabin key was..."
+    "it": "Ecco che se ne va dell'ottimo Bourbon... Per le mutande della Regina! Ecco dov'era la chiave della cabina...",
+    "en": "There goes some excellent Bourbon... By the Queen's knickers! So that's where the key to the cabin was..."
   },
   "ep01.cabin.sink.key_found": {
-    "it": "Ecco dov'era la chiave della camera...",
-    "en": "So that's where the cabin key was..."
+    "it": "Ecco dov'era la chiave della cabina...",
+    "en": "So that's where the key to the cabin was..."
   },
   "ep01.cabin.sink.key_pickup": {
     "it": "Presa!",

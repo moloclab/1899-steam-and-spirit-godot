@@ -129,8 +129,9 @@ func interact(state: State, hotspot_id: String, inventory_item_id_selected: Stri
 			if hotspot_id == "como" and using_key:
 				var open_actions: Array[Step] = [
 					change_status("ep01_cabin", "como", "opened"),
+					collect_secret("ep01", "penny_1"),
 					sprite_to("player", "down"),
-					say("player", "ep01.cabin.nightstand.opened")
+					say("player", "ep01.cabin.nightstand.penny_found")
 				]
 				if state.get_status("ep01_cabin", "door") == "unlocked":
 					open_actions.append(leave_obj("ep01_cabin_key"))

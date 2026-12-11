@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scenes/episodes/ep01/ep01.gd" id="episode_script"]
 [ext_resource type="Script" path="res://scripts/data/episode_definition.gd" id="episode_definition"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/ep01/song1.mp3" id="music"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ui/coin.png" id="secret_icon"]
 
 [sub_resource type="Resource" id="definition"]
 script = ExtResource("episode_definition")
@@ -10,6 +11,8 @@ episode_id = "ep01"
 initial_room = "ep01_cabin"
 initial_entry = "default"
 music = ExtResource("music")
+; L'icona della raccolta appartiene all'episodio, non alla UI condivisa.
+secret_icon = ExtResource("secret_icon")
 ; Quattro battute distinte come nell'apertura originale della cabina.
 intro_keys = Array[String](["ep01.cabin.intro.headache", "ep01.cabin.intro.whiskey", "ep01.cabin.intro.burp", "ep01.cabin.bottle.reconsider"])
 dictionary_path = "res://assets/dictionaries/ep01/dictionary.json"

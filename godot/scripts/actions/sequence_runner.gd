@@ -161,6 +161,10 @@ func _validate(row: Row) -> bool:
 			Step.Kind.CHANGE_STATUS:
 				if not State.Progress.accepts(step.progress_scope, step.progress_object_id, step.progress_object_status):
 					return false
+			Step.Kind.COLLECT_SECRET:
+				# Un ID sconosciuto invalida la riga intera prima di qualsiasi mutazione.
+				if not State.Secrets.accepts(step.secret_episode, step.secret_id) or step.secret_episode != _state.episode_id:
+					return false
 			Step.Kind.CHANGE_DATA:
 				if not State.Progress.accepts_data(step.data_scope, step.data_key, step.data_value, _state.data_schema):
 					return false
@@ -292,6 +296,10 @@ func _next() -> void:
 					changed = true
 				Step.Kind.CHANGE_STATUS:
 					if _state.set_status(step.progress_scope, step.progress_object_id, step.progress_object_status):
+						changed = true
+				Step.Kind.COLLECT_SECRET:
+					# Il ritrovamento ripetuto è innocuo e non incrementa nuovamente il totale.
+					if _state.collect_secret(step.secret_episode, step.secret_id):
 						changed = true
 				Step.Kind.CHANGE_ROOM:
 					if not _state.enter_room(step.destination_room, step.destination_entry):

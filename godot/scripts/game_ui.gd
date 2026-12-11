@@ -19,6 +19,19 @@ const GOLD := Color("e5bf73")
 ## Cornici approvate: V2 per gli slot normali, V9 per l'oggetto selezionato.
 const INVENTORY_FRAME := preload("res://assets/graphics/ui/inventory_frame.png")
 const INVENTORY_FRAME_SELECTED := preload("res://assets/graphics/ui/inventory_frame-selected.png")
+## Indicatore delle scoperte: grafica e totale vengono forniti dall'episodio attivo.
+var secret_icon: TextureRect
+var secret_counter: Label
+var secret_indicator: Control
+var _secret_dark: ImageTexture
+var _secret_texture: Texture2D
+var _secret_episode := ""
+var _secret_count := -1
+var _secret_total := -1
+var _secret_tween: Tween
+var achievement_notice: Label
+var _notice_tween: Tween
+var _achievement_title := ""
 ## Riutilizza V2 desaturata per tutti gli slot senza modificare il PNG originale.
 var _inventory_frame_gray: ImageTexture
 ## Il coordinatore passa il catalogo condiviso prima della creazione dei controlli.
@@ -69,6 +82,8 @@ func _refresh_texts() -> void:
 		for property in _localized_controls[control]:
 			control.set(property, texts.text(_localized_controls[control][property]))
 	speaker_label.text = texts.text(_speaker_key).to_upper()
+	if is_instance_valid(achievement_notice) and not _achievement_title.is_empty():
+		achievement_notice.text = texts.text("common.ui.achievement_unlocked") + "\n" + texts.text(_achievement_title)
 
 ## Crea un pannello con posizione e dimensioni espresse nelle coordinate del suo genitore.
 ## Il genitore predefinito è questa scena; i pannelli del menu usano invece un contenitore.
@@ -193,6 +208,7 @@ func _ready() -> void:
 	help_button.z_index = 3
 	help_button.pressed.connect(_toggle_help)
 	add_child(help_button)
+	_build_secret_indicator(help_button.position + Vector2(110, 0))
 	inventory_row = HBoxContainer.new()
 	inventory_row.position = Vector2.ZERO
 	# I pannelli 52×52 occupano 104 px alla scala di visualizzazione 2×.
@@ -203,10 +219,10 @@ func _ready() -> void:
 	inventory_scroll.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	# Le icone stanno sopra la fascia opaca e sotto la patina dell'inventario.
 	inventory_scroll.z_index = 3
-	# Riserva il primo spazio fisso alla bussola e mantiene la separazione comune di 10 px.
-	inventory_scroll.position = help_button.position + Vector2(110, 0)
+	# Bussola e raccolta restano fisse; soltanto gli oggetti utilizzabili scorrono.
+	inventory_scroll.position = help_button.position + Vector2(220, 0)
 	# Lascia spazio sotto le icone anche alla barra di scorrimento orizzontale.
-	inventory_scroll.size = Vector2(view_width - 166, 120)
+	inventory_scroll.size = Vector2(view_width - 276, 120)
 	inventory_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(inventory_scroll)
 	inventory_scroll.add_child(inventory_row)
@@ -230,6 +246,88 @@ func _ready() -> void:
 	action_menu.chosen.connect(func(examine: bool): action_chosen.emit(examine))
 	_build_help()
 	_build_presentation()
+	# La notifica non blocca il gioco e resta leggibile sopra la patina.
+	achievement_notice = _label("", Rect2(300, world_height - 70, view_width - 330, 54), 28)
+	achievement_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	achievement_notice.add_theme_color_override("font_color", GOLD)
+	achievement_notice.add_theme_color_override("font_outline_color", Color.BLACK)
+	achievement_notice.add_theme_constant_override("outline_size", 6)
+	achievement_notice.z_index = 6
+	achievement_notice.hide()
+
+## Crea l'indicatore e il contatore senza pulsanti, tooltip o riferimenti a oggetti specifici.
+func _build_secret_indicator(origin: Vector2) -> void:
+	secret_indicator = Control.new()
+	secret_indicator.position = origin
+	secret_indicator.size = Vector2(100, 100)
+	secret_indicator.pivot_offset = Vector2(50, 50)
+	secret_indicator.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	secret_indicator.z_index = 3
+	secret_indicator.hide()
+	add_child(secret_indicator)
+	secret_icon = TextureRect.new()
+	secret_icon.position = Vector2(7, 13)
+	secret_icon.size = Vector2(80, 80)
+	secret_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	secret_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	secret_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	secret_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	secret_indicator.add_child(secret_icon)
+	secret_counter = _label("", Rect2(52, -2, 48, 30), 24, secret_indicator)
+	secret_counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	secret_counter.add_theme_color_override("font_outline_color", Color("0b0908"))
+	secret_counter.add_theme_constant_override("outline_size", 6)
+
+## Rigenera la variante scura soltanto quando cambia la texture configurata dall'episodio.
+func _set_secret_texture(texture: Texture2D) -> void:
+	if texture == _secret_texture:
+		return
+	_secret_texture = texture
+	_secret_dark = null
+	if texture == null:
+		return
+	var image := texture.get_image().duplicate() as Image
+	for y in range(image.get_height()):
+		for x in range(image.get_width()):
+			var pixel := image.get_pixel(x, y)
+			var gray := pixel.get_luminance() * 0.3
+			image.set_pixel(x, y, Color(gray, gray, gray, pixel.a))
+	_secret_dark = ImageTexture.create_from_image(image)
+
+## Il caricamento e il cambio partita aggiornano il contatore senza simulare un nuovo ritrovamento.
+func refresh_secrets(episode: String, count: int, total: int, texture: Texture2D, animate: bool = false) -> void:
+	if episode == _secret_episode and count == _secret_count and total == _secret_total and texture == _secret_texture:
+		return
+	_set_secret_texture(texture)
+	# Un ripristino o una nuova partita chiudono l'eventuale notifica della partita precedente.
+	if not animate and is_instance_valid(achievement_notice):
+		achievement_notice.hide()
+	if is_instance_valid(_secret_tween):
+		_secret_tween.kill()
+	secret_indicator.scale = Vector2.ONE
+	secret_indicator.visible = total > 0 and texture != null
+	secret_icon.texture = texture if count > 0 else _secret_dark
+	secret_counter.text = "%d/%d" % [count, total]
+	if animate and episode == _secret_episode and count > _secret_count:
+		_secret_tween = create_tween()
+		_secret_tween.tween_property(secret_indicator, "scale", Vector2(1.15, 1.15), 0.15)
+		_secret_tween.tween_property(secret_indicator, "scale", Vector2.ONE, 0.25)
+	_secret_episode = episode
+	_secret_count = count
+	_secret_total = total
+
+## Comunica lo sblocco senza interrompere dialoghi o richiedere un tocco di conferma.
+func show_achievement(title_key: String) -> void:
+	if is_instance_valid(_notice_tween):
+		_notice_tween.kill()
+	_achievement_title = title_key
+	achievement_notice.text = texts.text("common.ui.achievement_unlocked") + "\n" + texts.text(title_key)
+	achievement_notice.modulate.a = 1.0
+	achievement_notice.show()
+	_notice_tween = create_tween()
+	_notice_tween.tween_interval(4.0)
+	_notice_tween.tween_property(achievement_notice, "modulate:a", 0.0, 0.5)
+	_notice_tween.tween_callback(achievement_notice.hide)
 
 ## Disattiva o riattiva il sottofondo senza modificare lo stato della partita.
 func _toggle_music() -> void:

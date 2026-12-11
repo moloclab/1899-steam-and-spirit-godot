@@ -61,13 +61,17 @@ func _run() -> void:
 		check(is_equal_approx(transform.x.length(), expected_scale) and is_equal_approx(transform.y.length(), expected_scale), context + ": scala uniforme e massima")
 		var margins := (Vector2(resolution) - logical.size * expected_scale) / 2.0
 		check(transform.origin.is_equal_approx(margins), context + ": bande simmetriche")
-		for control in [game.ui.world_panel, game.ui.inventory_scroll, game.ui.help_button, game.ui.music_button]:
+		for control in [game.ui.world_panel, game.ui.inventory_scroll, game.ui.help_button, game.ui.music_button, game.ui.secret_indicator]:
 			check(logical.encloses(control.get_global_rect()), context + ": controllo contenuto")
 		var compass_rect: Rect2 = game.ui.help_button.get_global_rect()
+		var secret_rect: Rect2 = game.ui.secret_indicator.get_global_rect()
+		check(compass_rect.end.x < secret_rect.position.x and secret_rect.end.x < game.ui.inventory_scroll.position.x,
+			context + ": moneta separata dalla bussola e dagli oggetti")
 		check(compass_rect.end.x < game.ui.inventory_scroll.get_global_rect().position.x and is_equal_approx(compass_rect.position.y, game.ui.inventory_scroll.position.y), context + ": bussola nel primo spazio separato dagli oggetti")
 		game.ui.inventory_scroll.scroll_horizontal = 200
 		await process_frame
 		check(game.ui.help_button.get_global_rect() == compass_rect, context + ": bussola fissa durante lo scorrimento")
+		check(game.ui.secret_indicator.get_global_rect() == secret_rect, context + ": raccolta fissa durante lo scorrimento")
 		await _click(game.ui.help_button)
 		check(game.ui.help_panel.visible, context + ": clic scalato apre il menu")
 		check(game.ui.help_panel.get_global_rect().is_equal_approx(logical), context + ": velo su tutta la UI")

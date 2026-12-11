@@ -37,6 +37,10 @@ func leave_obj(item: String) -> Step:
 func add_obj(item: String) -> Step:
 	return Step.add_obj(item)
 
+## Una scoperta opzionale aggiorna il contatore senza diventare un oggetto utilizzabile.
+func collect_secret(episode: String, secret_id: String) -> Step:
+	return Step.collect_secret(episode, secret_id)
+
 ## Cambia stanza durante l'esecuzione; il passaggio deve occupare una riga propria.
 func change_room(room_id: String, entry_id: String = "default") -> Step:
 	return Step.change_room(room_id, entry_id)

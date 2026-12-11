@@ -233,6 +233,8 @@ func _run() -> void:
 	act("como", "ep01_cabin_key")
 	check(game.state.get_status("ep01_cabin", "como") == "opened" and not game.state.has_item("ep01_cabin_key"),
 		"Il comodino consuma la chiave quando la porta e gia aperta")
+	check(game.state.secret_count("ep01") == 1 and game.ui.secret_counter.text == "1/3",
+		"Il ritorno dopo la porta permette di trovare il penny nel comò")
 	check(game.rooms.find_hotspot("como") == null and game.rooms.find_hotspot("como_opened") != null,
 		"Il comodino aperto sostituisce quello chiuso anche come bersaglio")
 	check_centered_touch("como_opened", "down", "ep01.cabin.nightstand.opened")

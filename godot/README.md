@@ -23,6 +23,10 @@ Non richiede .NET, Docker o un server web. L'originale in `../EP_OLD` resta il r
 - Conversazione dell'interfono in battute successive, con Churchill e Kelvin distinti.
 - Inventario scorrevole con esame, selezione e combinazione tramite mouse.
 - Un salvataggio manuale locale e menu con istruzioni, caricamento e nuova partita.
+- Raccolta opzionale dei penny: il primo si trova aprendo il comò con la chiave
+  della cabina. Moneta e contatore restano accanto alla bussola, senza tooltip.
+  Gli altri due ritrovamenti di EP01 devono ancora essere definiti.
+  L'icona della raccolta è configurabile per episodio tramite `definition.secret_icon`.
 
 Gli altri accessi del corridoio sono segnaposto; la battuta del marinaio resta semplificata.
 Le altre stanze e i loro contenuti devono ancora essere portati, una stanza alla volta. Le capacità comuni sono predisposte e provate separatamente: dati tipizzati degli enigmi, eventi di ingresso, combinazioni narrative, spostamenti e dissolvenze, animazioni sceniche, modalità del protagonista, limiti di cammino, camera, particelle e presentazioni. Nessun nuovo enigma o ambiente legacy è incluso in questa estensione.
@@ -70,6 +74,7 @@ Gli indizi spariscono alla prossima interazione. Il menu sospende sequenze, anim
 | `scripts/game_ui.gd` | Controlli, inventario scorrevole, speaker, dialoghi e menu; emette segnali |
 | `scripts/game_state.gd` | Inventario, raccolte definitive e progressi per ambito; nessun accesso al disco |
 | `scripts/save_store.gd` | Salvataggi versione 4, con episodio, ID univoci e validazione |
+| `scripts/data/secret_catalog.gd`, `scripts/achievement_store.gd` | Scoperte opzionali per episodio e achievement locali permanenti |
 | `scripts/world/room_manager.gd` | Sostituzione delle stanze, personaggi, centratura/scorrimento e pausa delle animazioni |
 | `scripts/world/room.gd` | Cache degli hotspot, inoltro delle azioni e sincronizzazione dello stato |
 | `scripts/world/character.gd` | Movimento e animazioni riutilizzabili per Churchill e altri personaggi |
@@ -103,7 +108,15 @@ Il percorso è `user://game_save.json`, normalmente sotto
 `%APPDATA%\Godot\app_userdata\1899 — Steam & Spirit\` su Windows.
 Il gioco non carica automaticamente. Ricomincia azzera la partita corrente e conserva il file.
 
-Il formato versione 4 contiene episodio, inventario, raccolte, progressi, stanza e posizione. Sono stati aggiunti campi opzionali per dati degli enigmi, modalità del protagonista, quota dei piedi, lingua e brano/silenzio narrativo. I precedenti file v4 restano caricabili: i campi assenti ricevono i valori iniziali.
+Il campo `secrets` conserva gli ID dei penny trovati nella partita:
+il contatore si ripristina caricando e torna a zero ricominciando.
+Il primo penny si ottiene durante l'apertura del comò con la chiave.
+Il penny non occupa l'inventario utilizzabile.
+Completare la raccolta sblocca un achievement interno al gioco, conservato in
+`user://achievements.json` anche dopo una nuova partita o un caricamento precedente.
+Il nome attuale del traguardo EP01 è «Spiccioli di bordo».
+
+Il formato versione 4 contiene episodio, inventario, raccolte, progressi, scoperte, stanza e posizione. Sono stati aggiunti campi opzionali per dati degli enigmi, modalità del protagonista, quota dei piedi, lingua e brano/silenzio narrativo. I campi opzionali assenti ricevono i valori iniziali.
 I progressi salvano lo stato nominato di ciascun oggetto per ambito, per esempio
 `"progress": {"ep01_cabin": {"sink": "key_revealed", "door": "locked", "como": "closed"}}`.
 Per i file delle versioni precedenti serve una nuova partita.
@@ -112,6 +125,18 @@ I progressi assenti ricevono i valori iniziali, permettendo l'aggiunta di nuovi 
 Il servizio scrive un temporaneo e sostituisce il file solo dopo la scrittura riuscita.
 
 ## Verifiche
+
+Raccolta dei penny, salvataggio dei progressi e permanenza dell'achievement
+(la suite usa file dedicati e simula gli altri due ritrovamenti solo nei test):
+
+```powershell
+& 'C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe' --headless --path godot --script res://tests/secrets_test.gd
+```
+
+Per catturare 0/3, 1/3 e 3/3 col renderer reale, esegui lo stesso comando senza
+`--headless` e aggiungi `-- --capture-secrets`. Le immagini `pennies-*.png`
+vengono salvate in `test-output/`; la cattura include una finestra 960×540,
+senza sostituire una prova su un dispositivo mobile.
 
 Adattamento dello schermo e clic attraverso scala e bande, su cinque risoluzioni landscape:
 

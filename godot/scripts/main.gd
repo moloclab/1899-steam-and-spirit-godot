@@ -12,9 +12,12 @@ const Sequences = preload("res://scripts/actions/sequence_runner.gd")
 const Row = preload("res://scripts/actions/action_row.gd")
 const Combinations = preload("res://scripts/actions/combination_controller.gd")
 const Saves = preload("res://scripts/save_store.gd")
+const Achievements = preload("res://scripts/achievement_store.gd")
 const WorldCatalog = preload("res://scripts/data/world_catalog.gd")
 const CURSOR_NORMAL = preload("res://assets/graphics/ui/cursors/cursor_normal_x2.png")
 const CURSOR_MAGNIFIER = preload("res://assets/graphics/ui/cursors/cursor_magnifier_x2.png")
+## Il profilo resta separato da GameState; ricominciare non cancella i traguardi acquisiti.
+var achievements = Achievements.new()
 ## La schermata iniziale può consegnare uno stato già validato prima di _ready().
 var state: State
 var texts: Texts
@@ -41,6 +44,9 @@ var _menu_inventory_item := ""
 
 ## Prepara i componenti e collega le intenzioni della UI ai servizi del gioco.
 func _ready() -> void:
+	var profile_error: Error = achievements.load_profile()
+	if profile_error not in [OK, ERR_FILE_NOT_FOUND]:
+		push_warning("Profilo achievement non leggibile: " + error_string(profile_error))
 	var is_new_game := state == null
 	if is_new_game:
 		state = State.new(starting_episode)
@@ -162,13 +168,17 @@ func _load_room(restoring: bool = false, run_entry: bool = true) -> void:
 		_run_entry(restoring)
 
 ## Sincronizza anche gli oggetti nascosti, necessari quando si ripristina un salvataggio precedente.
-func _refresh() -> void:
+func _refresh(animate_secrets: bool = false) -> void:
 	# La stanza aggiorna prima i comportamenti comuni e poi le proprie varianti narrative e grafiche.
 	rooms.current_room.sync_from_state(state)
 	_sync_music()
 	if not state.has_item(selected_item):
 		selected_item = ""
 	ui.refresh_inventory(state.inventory)
+	var episode = WorldCatalog.get_episode(state.episode_id)
+	ui.refresh_secrets(state.episode_id, state.secret_count(state.episode_id),
+		State.Secrets.total(state.episode_id), episode.secret_icon, animate_secrets)
+	_sync_achievements()
 	# I pulsanti ricreati devono ricevere anche una selezione rimasta identica.
 	ui.highlight_inventory(selected_item)
 	ui.lock_interactions(sequences.busy)
@@ -178,7 +188,19 @@ func _after_effect() -> void:
 	if rooms.current_room.definition.room_id != state.room:
 		_load_room()
 	else:
-		_refresh()
+		# Solo gli effetti delle sequenze rappresentano ritrovamenti nuovi da animare.
+		_refresh(true)
+
+## Recupera anche uno sblocco da un salvataggio completo; gli sblocchi precedenti non vengono ripetuti.
+func _sync_achievements() -> void:
+	for episode in state.secrets:
+		if state.secret_count(episode) != State.Secrets.total(episode) or episode in achievements.unlocked:
+			continue
+		var error: Error = achievements.unlock(episode)
+		if error == OK:
+			ui.show_achievement(State.Secrets.EPISODES[episode].title_key)
+		else:
+			push_warning("Salvataggio achievement non riuscito: " + error_string(error))
 
 ## Ogni sequenza blocca la UI prima dell'avvio; il segnale finale la riabilita anche per azioni immediate.
 func _start_actions(actions: Array[Row]) -> void:

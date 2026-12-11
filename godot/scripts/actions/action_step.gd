@@ -7,7 +7,8 @@ enum Kind {
 	SAY = 0, WALK = 1, ANIMATE = 2, WAIT = 3, CHANGE_ROOM = 5,
 	HIDE = 6, LEAVE = 7, ADD = 8, CHANGE_STATUS = 9,
 	MOVE = 10, FACE = 11, SHOW = 12, CHANGE_DATA = 13, PLAYER_MODE = 14,
-	MUSIC = 15, CAMERA = 16, SHAKE = 17, EMIT = 18, SCREEN = 19, FADE = 20
+	MUSIC = 15, CAMERA = 16, SHAKE = 17, EMIT = 18, SCREEN = 19, FADE = 20,
+	COLLECT_SECRET = 21
 }
 @export var kind: Kind = Kind.SAY
 ## Soggetto: character_id di un personaggio oppure hotspot_id di un oggetto.
@@ -15,6 +16,10 @@ enum Kind {
 @export var text_key := ""
 ## LEAVE e ADD: oggetto da rimuovere o aggiungere all'inventario durante l'esecuzione.
 @export var item_id := ""
+## COLLECT_SECRET: episodio e scoperta opzionale, separati dagli oggetti utilizzabili.
+@export var secret_episode := ""
+@export var secret_id := ""
+
 ## Solo ANIMATE: attende la fine dell'animazione prima di accettare il clic successivo.
 @export var wait_for_completion := true
 ## WALK: raggiunge l'oggetto indicato; se vuoto usa target_x.
@@ -106,6 +111,14 @@ static func change_status(scope: String, object_id: String, object_status: Strin
 	step.progress_scope = scope
 	step.progress_object_id = object_id
 	step.progress_object_status = object_status
+	return step
+
+## Prepara il ritrovamento senza anticipare gli effetti durante la costruzione della sequenza.
+static func collect_secret(episode: String, id: String) -> ActionStep:
+	var step := ActionStep.new()
+	step.kind = Kind.COLLECT_SECRET
+	step.secret_episode = episode
+	step.secret_id = id
 	return step
 
 ## Uno spostamento scenico interpola posizione e attende la durata, senza applicare limiti di cammino.
