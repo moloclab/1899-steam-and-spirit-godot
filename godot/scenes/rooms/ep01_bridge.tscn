@@ -1,0 +1,427 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="res_0"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/o_mission_doc.png" id="res_1"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/o_book_page.png" id="res_2"]
+[ext_resource type="Script" path="res://scripts/data/room_definition.gd" id="res_3"]
+[ext_resource type="Script" path="res://scenes/rooms/ep01_bridge.gd" id="res_4"]
+[ext_resource type="Texture2D" uid="uid://cy14jfd1nm7vy" path="res://assets/graphics/ep01_cabin/background-room-wall-2.png" id="res_5"]
+[ext_resource type="Script" path="res://scripts/hotspots/hotspot.gd" id="res_6"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/r9_mac2.png" id="res_7"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/r9_operator2.png" id="res_8"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/oblo_big.png" id="res_9"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/oblo_long.png" id="res_10"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/r9_base.png" id="res_11"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/r9_table.png" id="res_12"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/r9_book.png" id="res_13"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/r9_cup.png" id="res_14"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_kelvin_hat.png" id="res_15"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/r9_chair.png" id="res_16"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/kelvin_drinking.png" id="res_17"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/kelvin_look_l.png" id="res_18"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/kelvin_look_r.png" id="res_19"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/kelvin_stand.png" id="res_20"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/interphone.png" id="res_21"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/interphone_tube_nude.png" id="res_22"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/r9_guard.png" id="res_23"]
+[ext_resource type="Script" path="res://scripts/hotspots/room_exit.gd" id="res_24"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_corridor/man_hole.png" id="res_25"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/r9_mac1.png" id="res_26"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/r9_operator1.png" id="res_27"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/r9_rudder.png" id="res_28"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/r9_levers.png" id="res_29"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bridge/r9_captain.png" id="res_30"]
+
+[sub_resource type="Resource" id="ep01_bridge_mission_doc"]
+script = ExtResource("res_0")
+item_id = "ep01_bridge_mission_doc"
+name_key = "ep01.inventory.mission_doc.name"
+description_key = "ep01.bridge.s943"
+icon = ExtResource("res_1")
+collectible = false
+
+[sub_resource type="Resource" id="ep01_bridge_book_page"]
+script = ExtResource("res_0")
+item_id = "ep01_bridge_book_page"
+name_key = "ep01.inventory.book_page.name"
+description_key = "ep01.bridge.s969"
+icon = ExtResource("res_2")
+collectible = false
+
+[sub_resource type="Resource" id="definition"]
+script = ExtResource("res_3")
+room_id = "ep01_bridge"
+episode_id = "ep01"
+scene_path = "res://scenes/rooms/ep01_bridge.tscn"
+width = 880.0
+camera_top = 11.333333
+entries = Dictionary[String, Dictionary]({"default": {"x": 818.0, "flip_h": true}, "from_corridor": {"x": 818.0, "flip_h": true}})
+
+[sub_resource type="AtlasTexture" id="r9_mac2_0"]
+atlas = ExtResource("res_7")
+region = Rect2(0, 0, 116, 112)
+
+[sub_resource type="AtlasTexture" id="r9_mac2_1"]
+atlas = ExtResource("res_7")
+region = Rect2(116, 0, 116, 112)
+
+[sub_resource type="AtlasTexture" id="r9_mac2_2"]
+atlas = ExtResource("res_7")
+region = Rect2(232, 0, 116, 112)
+
+[sub_resource type="AtlasTexture" id="r9_mac2_3"]
+atlas = ExtResource("res_7")
+region = Rect2(348, 0, 116, 112)
+
+[sub_resource type="AtlasTexture" id="r9_mac2_4"]
+atlas = ExtResource("res_7")
+region = Rect2(464, 0, 116, 112)
+
+[sub_resource type="AtlasTexture" id="r9_mac2_5"]
+atlas = ExtResource("res_7")
+region = Rect2(580, 0, 116, 112)
+
+[sub_resource type="SpriteFrames" id="mac2_frames"]
+animations = [{"frames": [{"duration": 100.0, "texture": SubResource("r9_mac2_0")}, {"duration": 50.0, "texture": SubResource("r9_mac2_1")}, {"duration": 100.0, "texture": SubResource("r9_mac2_2")}, {"duration": 20.0, "texture": SubResource("r9_mac2_3")}, {"duration": 100.0, "texture": SubResource("r9_mac2_4")}, {"duration": 20.0, "texture": SubResource("r9_mac2_5")}], "loop": true, "name": &"default", "speed": 100.0}]
+
+[sub_resource type="AtlasTexture" id="kelvin_drinking_0"]
+atlas = ExtResource("res_17")
+region = Rect2(0, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="kelvin_drinking_1"]
+atlas = ExtResource("res_17")
+region = Rect2(64, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="kelvin_look_l_0"]
+atlas = ExtResource("res_18")
+region = Rect2(0, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="kelvin_look_l_1"]
+atlas = ExtResource("res_18")
+region = Rect2(64, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="kelvin_look_l_2"]
+atlas = ExtResource("res_18")
+region = Rect2(128, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="kelvin_look_l_3"]
+atlas = ExtResource("res_18")
+region = Rect2(192, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="kelvin_look_r_0"]
+atlas = ExtResource("res_19")
+region = Rect2(0, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="kelvin_look_r_1"]
+atlas = ExtResource("res_19")
+region = Rect2(64, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="kelvin_look_r_2"]
+atlas = ExtResource("res_19")
+region = Rect2(128, 0, 64, 80)
+
+[sub_resource type="AtlasTexture" id="kelvin_look_r_3"]
+atlas = ExtResource("res_19")
+region = Rect2(192, 0, 64, 80)
+
+[sub_resource type="SpriteFrames" id="kelvin_frames"]
+animations = [{"frames": [{"duration": 700.0, "texture": SubResource("kelvin_drinking_0")}, {"duration": 200.0, "texture": SubResource("kelvin_drinking_1")}], "loop": true, "name": &"default", "speed": 100.0},
+{"frames": [{"duration": 700.0, "texture": SubResource("kelvin_look_l_0")}, {"duration": 20.0, "texture": SubResource("kelvin_look_l_1")}, {"duration": 20.0, "texture": SubResource("kelvin_look_l_2")}, {"duration": 20.0, "texture": SubResource("kelvin_look_l_3")}], "loop": true, "name": &"left", "speed": 100.0},
+{"frames": [{"duration": 700.0, "texture": SubResource("kelvin_look_r_0")}, {"duration": 20.0, "texture": SubResource("kelvin_look_r_1")}, {"duration": 20.0, "texture": SubResource("kelvin_look_r_2")}, {"duration": 20.0, "texture": SubResource("kelvin_look_r_3")}], "loop": true, "name": &"right", "speed": 100.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("res_20")}], "loop": true, "name": &"stand", "speed": 100.0}]
+
+[sub_resource type="AtlasTexture" id="r9_guard_0"]
+atlas = ExtResource("res_23")
+region = Rect2(0, 0, 40, 96)
+
+[sub_resource type="AtlasTexture" id="r9_guard_1"]
+atlas = ExtResource("res_23")
+region = Rect2(40, 0, 40, 96)
+
+[sub_resource type="SpriteFrames" id="guard_frames"]
+animations = [{"frames": [{"duration": 200.0, "texture": SubResource("r9_guard_0")}, {"duration": 200.0, "texture": SubResource("r9_guard_1")}], "loop": true, "name": &"default", "speed": 100.0}]
+
+[sub_resource type="AtlasTexture" id="r9_operator1_0"]
+atlas = ExtResource("res_27")
+region = Rect2(0, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="r9_operator1_1"]
+atlas = ExtResource("res_27")
+region = Rect2(32, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="r9_operator1_2"]
+atlas = ExtResource("res_27")
+region = Rect2(64, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="r9_operator1_3"]
+atlas = ExtResource("res_27")
+region = Rect2(96, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="r9_operator1_4"]
+atlas = ExtResource("res_27")
+region = Rect2(128, 0, 32, 80)
+
+[sub_resource type="SpriteFrames" id="operator1_frames"]
+animations = [{"frames": [{"duration": 200.0, "texture": SubResource("r9_operator1_0")}, {"duration": 50.0, "texture": SubResource("r9_operator1_1")}, {"duration": 100.0, "texture": SubResource("r9_operator1_2")}, {"duration": 100.0, "texture": SubResource("r9_operator1_3")}, {"duration": 100.0, "texture": SubResource("r9_operator1_4")}], "loop": true, "name": &"default", "speed": 100.0}]
+
+[node name="BRIDGE" type="Node2D"]
+script = ExtResource("res_4")
+definition = SubResource("definition")
+inventory_definitions = Array[ExtResource("res_0")]([SubResource("ep01_bridge_mission_doc"), SubResource("ep01_bridge_book_page")])
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(0, 11.333333)
+centered = false
+texture = ExtResource("res_5")
+region_enabled = true
+region_rect = Rect2(126, 0, 880, 192)
+
+[node name="mac2" type="Node2D" parent="."]
+position = Vector2(76, 88)
+script = ExtResource("res_6")
+hotspot_id = "mac2"
+hit_size = Vector2(116, 112)
+interaction_kind = "hand"
+examine_response = "ep01.bridge.s900"
+
+[node name="Visual" type="AnimatedSprite2D" parent="mac2"]
+sprite_frames = SubResource("mac2_frames")
+autoplay = "default"
+centered = false
+
+[node name="operator2" type="Node2D" parent="."]
+position = Vector2(124, 108)
+script = ExtResource("res_6")
+hotspot_id = "operator2"
+hit_size = Vector2(52, 92)
+interaction_kind = "hand"
+examine_response = "ep01.bridge.s901"
+interaction_response = "ep01.bridge.s902"
+
+[node name="Visual" type="Sprite2D" parent="operator2"]
+texture = ExtResource("res_8")
+centered = false
+
+[node name="oblo1" type="Node2D" parent="."]
+position = Vector2(212, 64)
+script = ExtResource("res_6")
+hotspot_id = "oblo1"
+hit_size = Vector2(88, 68)
+interaction_kind = "hand"
+examine_response = "ep01.bridge.s903"
+
+[node name="Visual" type="Sprite2D" parent="oblo1"]
+texture = ExtResource("res_9")
+centered = false
+
+[node name="oblo2" type="Node2D" parent="."]
+position = Vector2(328, 64)
+script = ExtResource("res_6")
+hotspot_id = "oblo2"
+hit_size = Vector2(288, 68)
+interaction_kind = "hand"
+examine_response = "ep01.bridge.s903"
+
+[node name="Visual" type="Sprite2D" parent="oblo2"]
+texture = ExtResource("res_10")
+centered = false
+
+[node name="oblo3" type="Node2D" parent="."]
+position = Vector2(644, 64)
+script = ExtResource("res_6")
+hotspot_id = "oblo3"
+hit_size = Vector2(88, 68)
+interaction_kind = "hand"
+examine_response = "ep01.bridge.s903"
+
+[node name="Visual" type="Sprite2D" parent="oblo3"]
+texture = ExtResource("res_9")
+centered = false
+
+[node name="base" type="Node2D" parent="."]
+position = Vector2(280, 186)
+
+[node name="Visual" type="Sprite2D" parent="base"]
+texture = ExtResource("res_11")
+centered = false
+
+[node name="table" type="Node2D" parent="."]
+position = Vector2(292, 156)
+script = ExtResource("res_6")
+hotspot_id = "table"
+hit_size = Vector2(44, 32)
+interaction_kind = "hand"
+examine_response = "ep01.bridge.s904"
+
+[node name="Visual" type="Sprite2D" parent="table"]
+texture = ExtResource("res_12")
+centered = false
+
+[node name="book" type="Node2D" parent="."]
+position = Vector2(288, 148)
+script = ExtResource("res_6")
+hotspot_id = "book"
+hit_size = Vector2(20, 8)
+interaction_kind = "hand"
+examine_response = "ep01.bridge.s905"
+
+[node name="Visual" type="Sprite2D" parent="book"]
+texture = ExtResource("res_13")
+centered = false
+
+[node name="cup" type="Node2D" parent="."]
+position = Vector2(316, 148)
+visible = false
+script = ExtResource("res_6")
+hotspot_id = "cup"
+hit_size = Vector2(12, 8)
+interaction_kind = "hand"
+examine_response = "ep01.bridge.s906"
+interaction_response = "ep01.bridge.s907"
+
+[node name="Visual" type="Sprite2D" parent="cup"]
+texture = ExtResource("res_14")
+centered = false
+
+[node name="hideHat" type="Node2D" parent="."]
+position = Vector2(312, 136)
+visible = false
+script = ExtResource("res_6")
+hotspot_id = "hideHat"
+hit_size = Vector2(20, 20)
+interaction_kind = "hand"
+examine_response = "ep01.bridge.s908"
+interaction_response = "ep01.bridge.s909"
+
+[node name="Visual" type="Sprite2D" parent="hideHat"]
+texture = ExtResource("res_15")
+centered = false
+
+[node name="chair" type="Node2D" parent="."]
+position = Vector2(340, 116)
+
+[node name="Visual" type="Sprite2D" parent="chair"]
+texture = ExtResource("res_16")
+centered = false
+
+[node name="kelvin" type="Node2D" parent="."]
+position = Vector2(340, 108)
+script = ExtResource("res_6")
+hotspot_id = "kelvin"
+hit_size = Vector2(64, 80)
+interaction_kind = "mouth"
+speaker_key = "common.speaker.kelvin"
+examine_response = "ep01.bridge.s911"
+
+[node name="Visual" type="AnimatedSprite2D" parent="kelvin"]
+sprite_frames = SubResource("kelvin_frames")
+autoplay = "default"
+centered = false
+
+[node name="interphone" type="Node2D" parent="."]
+position = Vector2(400, 88)
+script = ExtResource("res_6")
+hotspot_id = "interphone"
+hit_size = Vector2(24, 20)
+interaction_kind = "hand"
+speaker_key = "common.speaker.interphone"
+examine_response = "ep01.cabin.s115"
+interaction_response = "ep01.bridge.s914"
+
+[node name="Visual" type="Sprite2D" parent="interphone"]
+texture = ExtResource("res_21")
+centered = false
+
+[node name="interphoneTube" type="Node2D" parent="."]
+position = Vector2(400, -12)
+
+[node name="Visual" type="Sprite2D" parent="interphoneTube"]
+texture = ExtResource("res_22")
+centered = false
+
+[node name="guard" type="Node2D" parent="."]
+position = Vector2(748, 104)
+script = ExtResource("res_6")
+hotspot_id = "guard"
+hit_size = Vector2(40, 96)
+interaction_kind = "mouth"
+speaker_key = "common.speaker.guard"
+examine_response = "ep01.bridge.s915"
+
+[node name="Visual" type="AnimatedSprite2D" parent="guard"]
+sprite_frames = SubResource("guard_frames")
+autoplay = "default"
+centered = false
+
+[node name="manhole" type="Node2D" parent="."]
+position = Vector2(800, 184)
+script = ExtResource("res_24")
+hotspot_id = "manhole"
+hit_size = Vector2(48, 16)
+interaction_kind = "exit"
+examine_response = "ep01.corridor.s220"
+destination_room = "ep01_corridor"
+destination_entry = "from_bridge"
+interaction_response = ""
+
+[node name="Visual" type="Sprite2D" parent="manhole"]
+texture = ExtResource("res_25")
+centered = false
+
+[node name="mac1" type="Node2D" parent="."]
+position = Vector2(0, 88)
+z_index = 2
+
+[node name="Visual" type="Sprite2D" parent="mac1"]
+texture = ExtResource("res_26")
+centered = false
+
+[node name="operator1" type="Node2D" parent="."]
+position = Vector2(20, 120)
+z_index = 2
+script = ExtResource("res_6")
+hotspot_id = "operator1"
+hit_size = Vector2(32, 80)
+interaction_kind = "hand"
+examine_response = "ep01.bridge.s917"
+interaction_response = "ep01.bridge.s902"
+
+[node name="Visual" type="AnimatedSprite2D" parent="operator1"]
+sprite_frames = SubResource("operator1_frames")
+autoplay = "default"
+centered = false
+
+[node name="rudder" type="Node2D" parent="."]
+position = Vector2(476, 136)
+z_index = 2
+
+[node name="Visual" type="Sprite2D" parent="rudder"]
+texture = ExtResource("res_28")
+centered = false
+
+[node name="levers" type="Node2D" parent="."]
+position = Vector2(520, 152)
+z_index = 2
+script = ExtResource("res_6")
+hotspot_id = "levers"
+hit_size = Vector2(36, 48)
+interaction_kind = "hand"
+examine_response = "ep01.bridge.s919"
+
+[node name="Visual" type="Sprite2D" parent="levers"]
+texture = ExtResource("res_29")
+centered = false
+
+[node name="captain" type="Node2D" parent="."]
+position = Vector2(460, 108)
+z_index = 2
+script = ExtResource("res_6")
+hotspot_id = "captain"
+hit_size = Vector2(52, 92)
+interaction_kind = "mouth"
+speaker_key = "common.speaker.captain"
+examine_response = "ep01.bridge.s921"
+
+[node name="Visual" type="Sprite2D" parent="captain"]
+texture = ExtResource("res_30")
+centered = false

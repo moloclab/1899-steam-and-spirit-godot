@@ -7,6 +7,8 @@ extends Resource
 @export var width := 648.0
 @export var walk_margin := 24.0
 @export var floor_y := 200.0
+## Prima riga del fondale visibile, in pixel logici prima della scala.
+@export var camera_top := 0.0
 ## La scala intera mantiene uniformi i pixel di fondali e personaggi.
 @export var visual_scale := 3.0
 ## Quote dei piedi opzionali per ingressi su scale, passerelle o sequenze sceniche.

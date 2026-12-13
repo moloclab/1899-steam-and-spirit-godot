@@ -161,6 +161,6 @@ func _run() -> void:
 	await process_frame
 	for path in [TEST_SAVE, TEST_PROFILE]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
-	await create_timer(0.15).timeout
+	await create_timer(0.35).timeout
 	print("Segreti: %d verifiche, %d errori" % [checks, failures])
 	quit(0 if failures == 0 else 1)

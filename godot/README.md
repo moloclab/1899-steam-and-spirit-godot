@@ -1,7 +1,7 @@
-# 1899 — Steam & Spirit · Base EP01
+# 1899 — Steam & Spirit · Episodio 1
 
 Progetto per **Godot 4.7.2 standard / GDScript**, renderer Compatibility.
-Non richiede .NET, Docker o un server web. L'originale in `../EP_OLD` resta il riferimento per il porting.
+Non richiede .NET, Docker o un server web. L'edizione in `../_MATERIALE/exe_EP1/1899` resta il riferimento per il porting.
 
 ## Avvio
 
@@ -28,8 +28,11 @@ Non richiede .NET, Docker o un server web. L'originale in `../EP_OLD` resta il r
   Gli altri due ritrovamenti di EP01 devono ancora essere definiti.
   L'icona della raccolta è configurabile per episodio tramite `definition.secret_icon`.
 
-Gli altri accessi del corridoio sono segnaposto; la battuta del marinaio resta semplificata.
-Le altre stanze e i loro contenuti devono ancora essere portati, una stanza alla volta. Le capacità comuni sono predisposte e provate separatamente: dati tipizzati degli enigmi, eventi di ingresso, combinazioni narrative, spostamenti e dissolvenze, animazioni sceniche, modalità del protagonista, limiti di cammino, camera, particelle e presentazioni. Nessun nuovo enigma o ambiente legacy è incluso in questa estensione.
+Il corridoio superiore collega cabina, camerata, ponte di comando e corridoio inferiore.
+Dalla camerata si raggiungono il bagno e lo studio di Kelvin. Sul ponte inferiore
+si trovano il laboratorio di Cook e la cucina. La consegna dell'equipaggiamento
+completo avvia l'immersione e la schermata di fine episodio.
+
 La lingua predefinita è l'italiano; il pulsante Lingua nel pannello aiuti alterna italiano e inglese.
 Le stanze vengono caricate in modo **sincrono**.
 
@@ -175,7 +178,7 @@ Regressione del refactor delle stanze e ripristino degli enigmi:
 
 ## Capacità condivise per il porting successivo
 
-La [guida alle stanze](GUIDA-STANZE.md#estensioni-condivise-per-il-legacy) descrive le API con cui configurare le singole stanze. Il catalogo giocabile resta composto dalla cabina e dal corridoio; le nuove scene in `tests/fixtures/` sono ambienti tecnici esclusi dal catalogo.
+La [guida alle stanze](GUIDA-STANZE.md#estensioni-condivise-per-il-legacy) descrive le API con cui configurare le singole stanze. Il catalogo comprende nove stanze e il finale subacqueo. Le scene in `tests/fixtures/` sono ambienti tecnici esclusi dal catalogo.
 
 - `scripts/actions/combination_controller.gd`: base delle scene combo, prepara sequenze senza effetti anticipati.
 - `scripts/world/scene_subject.gd`: soggetti e interlocutori della scenografia indipendenti dagli hotspot.
@@ -187,3 +190,15 @@ Regressione delle capacità condivise, inclusi salvataggi v4, ingresso/ripristin
 ```
 
 Il test usa un file di salvataggio dedicato e lo elimina al termine.
+
+## Partita automatica EP01
+
+Il test attraversa tutte le stanze con le interazioni del gioco, prova una sconfitta
+e una vittoria a poker, salva e ripristina gli enigmi in uno slot dedicato e verifica
+la schermata finale. Dalla radice del repository eseguire il comando seguente.
+
+```powershell
+& 'C:/Tools/Godot/Godot_v4.7.2-stable_win64_console.exe' --headless --path godot --script res://tests/episode_one_test.gd
+```
+
+Per la partita in inglese aggiungere `-- --english`. Per le catture omettere `--headless` e aggiungere `-- --capture`. I PNG vengono salvati in `godot/test-output/`.

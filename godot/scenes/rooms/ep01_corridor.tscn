@@ -6,7 +6,7 @@
 
 [ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="inventory_definition"]
 [ext_resource type="Script" path="res://scenes/rooms/ep01_corridor.gd" id="room_script"]
-[ext_resource type="Texture2D" path="res://assets/graphics/ep01_corridor/corridor_background.png" id="background"]
+[ext_resource type="Texture2D" uid="uid://cy14jfd1nm7vy" path="res://assets/graphics/ep01_cabin/background-room-wall-2.png" id="background"]
 [ext_resource type="Script" path="res://scripts/data/room_definition.gd" id="room_definition_definition"]
 [ext_resource type="Script" path="res://scripts/hotspots/room_exit.gd" id="exit_script"]
 [ext_resource type="Texture2D" path="res://assets/graphics/ep01_cabin/door_sub.png" id="door_cabina_door_cabina"]
@@ -21,13 +21,46 @@
 [ext_resource type="Texture2D" path="res://assets/graphics/ep01_corridor/man_hole.png" id="manhole_manhole"]
 
 ; Metadati letti dal catalogo senza istanziare la stanza. Gli ingressi indicano la X di Churchill.
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_corridor/o_cigarette.png" id="res_1"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_corridor/o_ax.png" id="res_2"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_corridor/o_helmet.png" id="res_3"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_corridor/ax_box_open.png" id="res_4"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_corridor/wire_vbroken.png" id="res_5"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_corridor/lamp_off.png" id="res_6"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_corridor/lamp_nude.png" id="res_7"]
+
+[sub_resource type="Resource" id="ep01_corridor_cigarette"]
+script = ExtResource("inventory_definition")
+item_id = "ep01_corridor_cigarette"
+name_key = "ep01.inventory.cigarette.name"
+description_key = "ep01.corridor.s225"
+icon = ExtResource("res_1")
+collectible = false
+
+[sub_resource type="Resource" id="ep01_corridor_ax"]
+script = ExtResource("inventory_definition")
+item_id = "ep01_corridor_ax"
+name_key = "ep01.inventory.ax.name"
+description_key = "ep01.corridor.s234"
+icon = ExtResource("res_2")
+collectible = false
+
+[sub_resource type="Resource" id="ep01_corridor_helmet"]
+script = ExtResource("inventory_definition")
+item_id = "ep01_corridor_helmet"
+name_key = "ep01.inventory.helmet.name"
+description_key = "ep01.corridor.s238"
+icon = ExtResource("res_3")
+collectible = false
+
 [sub_resource type="Resource" id="room_definition"]
 script = ExtResource("room_definition_definition")
 room_id = "ep01_corridor"
 episode_id = "ep01"
 scene_path = "res://scenes/rooms/ep01_corridor.tscn"
 width = 892.0
-entries = Dictionary[String, Dictionary]({"default": {"x": 94.0, "flip_h": false}, "from_cabin": {"x": 94.0, "flip_h": false}})
+camera_top = 11.333333
+entries = Dictionary[String, Dictionary]({"default": {"x": 94.0, "flip_h": false}, "from_cabin": {"x": 94.0, "flip_h": false}, "from_barracks": {"x": 364.0, "flip_h": false}, "from_bridge": {"x": 778.0, "flip_h": true}, "from_lower_deck": {"x": 840.0, "flip_h": true}})
 
 ; Marinaio: sei ritagli da 40 x 108 pixel del foglio di animazione.
 [sub_resource type="AtlasTexture" id="smoker_frame_0"]
@@ -79,17 +112,19 @@ region = Rect2(156, 0, 52, 64)
 [sub_resource type="SpriteFrames" id="lampBlink_frames"]
 animations = [{"frames": [{"duration": 1.0, "texture": SubResource("lampBlink_frame_0")}, {"duration": 1.0, "texture": SubResource("lampBlink_frame_1")}, {"duration": 1.0, "texture": SubResource("lampBlink_frame_2")}, {"duration": 1.0, "texture": SubResource("lampBlink_frame_3")}], "loop": true, "name": &"default", "speed": 0.1}]
 
-; Radice del corridoio: usa lo script della stanza e dichiara esplicitamente gli elenchi vuoti.
 [node name="CORRIDOR" type="Node2D"]
 script = ExtResource("room_script")
 definition = SubResource("room_definition")
 ; Definizioni della stanza di origine: disponibili nel catalogo anche quando è caricata un’altra stanza.
-inventory_definitions = Array[ExtResource("inventory_definition")]([])
+inventory_definitions = Array[ExtResource("inventory_definition")]([SubResource("ep01_corridor_cigarette"), SubResource("ep01_corridor_ax"), SubResource("ep01_corridor_helmet")])
 
 ; Fondale largo: il gestore delle stanze applica lo scorrimento al seguito di Churchill.
 [node name="Background" type="Sprite2D" parent="."]
 texture = ExtResource("background")
+position = Vector2(0, 11.333333)
 centered = false
+region_enabled = true
+region_rect = Rect2(84, 0, 892, 192)
 
 ; Ritorno alla cabina: l’ingresso nominato risolve la posizione nella stanza di destinazione.
 [node name="door_cabina" type="Node2D" parent="."]
@@ -113,6 +148,7 @@ flip_h = true
 [node name="label_cabina" type="Node2D" parent="."]
 script = ExtResource("hotspot_script")
 hotspot_id = "label_cabina"
+examine_response = "ep01.corridor.s200"
 hit_size = Vector2(20, 12)
 interaction_kind = "hand"
 position = Vector2(84, 72)
@@ -142,6 +178,7 @@ texture = ExtResource("axBoxClose_axBoxClose")
 [node name="label_ax" type="Node2D" parent="."]
 script = ExtResource("hotspot_script")
 hotspot_id = "label_ax"
+examine_response = "ep01.corridor.s206"
 hit_size = Vector2(20, 12)
 interaction_kind = "hand"
 position = Vector2(244, 116)
@@ -151,9 +188,11 @@ position = Vector2(244, 116)
 centered = false
 texture = ExtResource("label_cabina_label_cabina")
 
-; Porta della camerata: accesso segnaposto, senza destinazione percorribile nel prototipo.
 [node name="door_camerata" type="Node2D" parent="."]
-script = ExtResource("hotspot_script")
+script = ExtResource("exit_script")
+destination_room = "ep01_barracks"
+destination_entry = "from_corridor"
+interaction_response = ""
 hotspot_id = "door_camerata"
 hit_size = Vector2(76, 116)
 interaction_kind = "exit"
@@ -171,7 +210,7 @@ script = ExtResource("hotspot_script")
 hotspot_id = "smoker"
 hit_size = Vector2(40, 108)
 examine_response = "ep01.corridor.smoker.examine"
-interaction_response = "ep01.corridor.smoker.conversation"
+speaker_key = "common.speaker.smoker"
 interaction_kind = "mouth"
 position = Vector2(420, 92)
 
@@ -181,10 +220,10 @@ centered = false
 sprite_frames = SubResource("smoker_frames")
 autoplay = "default"
 
-; Porta di Kelvin: accesso segnaposto con la stessa grafica delle altre porte.
 [node name="door_kelvin" type="Node2D" parent="."]
 script = ExtResource("hotspot_script")
 hotspot_id = "door_kelvin"
+interaction_response = "ep01.corridor.s209"
 hit_size = Vector2(76, 116)
 interaction_kind = "exit"
 position = Vector2(542, 84)
@@ -199,6 +238,7 @@ flip_h = true
 [node name="label_kelvin" type="Node2D" parent="."]
 script = ExtResource("hotspot_script")
 hotspot_id = "label_kelvin"
+examine_response = "ep01.corridor.s210"
 hit_size = Vector2(20, 12)
 interaction_kind = "hand"
 position = Vector2(570, 72)
@@ -221,6 +261,7 @@ texture = ExtResource("wireH_wireH")
 [node name="wireVNormal" type="Node2D" parent="."]
 script = ExtResource("hotspot_script")
 hotspot_id = "wireVNormal"
+examine_response = "ep01.corridor.s211"
 hit_size = Vector2(88, 100)
 interaction_kind = "hand"
 position = Vector2(616, 28)
@@ -234,6 +275,7 @@ texture = ExtResource("wireVNormal_wireVNormal")
 [node name="lampBlink" type="Node2D" parent="."]
 script = ExtResource("hotspot_script")
 hotspot_id = "lampBlink"
+examine_response = "ep01.corridor.s213"
 hit_size = Vector2(52, 64)
 interaction_kind = "hand"
 position = Vector2(676, 52)
@@ -246,8 +288,12 @@ autoplay = "default"
 
 ; Scala verso il ponte superiore: interazione di tipo uscita, ancora senza destinazione.
 [node name="stair" type="Node2D" parent="."]
-script = ExtResource("hotspot_script")
+script = ExtResource("exit_script")
+destination_room = "ep01_bridge"
+destination_entry = "from_corridor"
+interaction_response = ""
 hotspot_id = "stair"
+examine_response = "ep01.corridor.s219"
 hit_size = Vector2(36, 196)
 interaction_kind = "exit"
 position = Vector2(756, 0)
@@ -257,10 +303,13 @@ position = Vector2(756, 0)
 centered = false
 texture = ExtResource("stair_stair")
 
-; Passaggio al ponte inferiore: accesso segnaposto, configurato come uscita.
 [node name="manhole" type="Node2D" parent="."]
-script = ExtResource("hotspot_script")
+script = ExtResource("exit_script")
+destination_room = "ep01_lower_deck"
+destination_entry = "from_corridor"
+interaction_response = ""
 hotspot_id = "manhole"
+examine_response = "ep01.corridor.s220"
 hit_size = Vector2(48, 16)
 interaction_kind = "exit"
 position = Vector2(814, 184)
@@ -269,3 +318,51 @@ position = Vector2(814, 184)
 [node name="Visual" type="Sprite2D" parent="manhole"]
 centered = false
 texture = ExtResource("manhole_manhole")
+
+[node name="axBoxOpen" type="Node2D" parent="."]
+script = ExtResource("hotspot_script")
+hotspot_id = "axBoxOpen"
+visible = false
+position = Vector2(200, 108)
+hit_size = Vector2(36, 44)
+examine_response = "ep01.corridor.s204"
+
+[node name="Visual" type="Sprite2D" parent="axBoxOpen"]
+centered = false
+texture = ExtResource("res_4")
+
+[node name="wireVBroken" type="Node2D" parent="."]
+script = ExtResource("hotspot_script")
+hotspot_id = "wireVBroken"
+visible = false
+position = Vector2(616, 28)
+hit_size = Vector2(88, 100)
+examine_response = "ep01.corridor.s212"
+
+[node name="Visual" type="Sprite2D" parent="wireVBroken"]
+centered = false
+texture = ExtResource("res_5")
+
+[node name="lampOff" type="Node2D" parent="."]
+script = ExtResource("hotspot_script")
+hotspot_id = "lampOff"
+visible = false
+position = Vector2(676, 52)
+hit_size = Vector2(52, 64)
+examine_response = "ep01.corridor.s217"
+
+[node name="Visual" type="Sprite2D" parent="lampOff"]
+centered = false
+texture = ExtResource("res_6")
+
+[node name="lampNude" type="Node2D" parent="."]
+script = ExtResource("hotspot_script")
+hotspot_id = "lampNude"
+visible = false
+position = Vector2(676, 52)
+hit_size = Vector2(52, 64)
+examine_response = "ep01.corridor.s217"
+
+[node name="Visual" type="Sprite2D" parent="lampNude"]
+centered = false
+texture = ExtResource("res_7")

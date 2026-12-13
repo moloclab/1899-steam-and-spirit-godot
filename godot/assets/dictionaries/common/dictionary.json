@@ -122,5 +122,41 @@
   "common.ui.continue": {
     "it": "Continua",
     "en": "Continue"
+  },
+  "common.speaker.smoker": {
+    "it": "Marinaio",
+    "en": "Sailor"
+  },
+  "common.speaker.harris": {
+    "it": "Harris",
+    "en": "Harris"
+  },
+  "common.speaker.sleeper1": {
+    "it": "Marinaio",
+    "en": "Sailor"
+  },
+  "common.speaker.cook": {
+    "it": "Cook",
+    "en": "Cook"
+  },
+  "common.speaker.chef": {
+    "it": "Cuoco",
+    "en": "Chef"
+  },
+  "common.speaker.kelvin": {
+    "it": "Lord Kelvin",
+    "en": "Lord Kelvin"
+  },
+  "common.speaker.guard": {
+    "it": "Guardia",
+    "en": "Guard"
+  },
+  "common.speaker.captain": {
+    "it": "Capitano",
+    "en": "Captain"
+  },
+  "common.speaker.safe": {
+    "it": "Cassaforte",
+    "en": "Safe"
   }
 }

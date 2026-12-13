@@ -1,0 +1,331 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="res_0"]
+[ext_resource type="Script" path="res://scripts/data/room_definition.gd" id="res_1"]
+[ext_resource type="Script" path="res://scenes/rooms/ep01_laboratory.gd" id="res_2"]
+[ext_resource type="Texture2D" uid="uid://cy14jfd1nm7vy" path="res://assets/graphics/ep01_cabin/background-room-wall-2.png" id="res_3"]
+[ext_resource type="Script" path="res://scripts/hotspots/hotspot.gd" id="res_4"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_laboratory/pumper.png" id="res_5"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_laboratory/cook.png" id="res_6"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_laboratory/capsule1.png" id="res_7"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_laboratory/capsule_water.png" id="res_8"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_laboratory/control_capsule.png" id="res_9"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_laboratory/hat_capsula2.png" id="res_10"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_laboratory/capsule2.png" id="res_11"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_laboratory/capsule3.png" id="res_12"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_laboratory/capsule4.png" id="res_13"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_laboratory/capsule5.png" id="res_14"]
+[ext_resource type="Script" path="res://scripts/hotspots/room_exit.gd" id="res_15"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_cabin/door_sub.png" id="res_16"]
+
+[sub_resource type="Resource" id="definition"]
+script = ExtResource("res_1")
+room_id = "ep01_laboratory"
+episode_id = "ep01"
+scene_path = "res://scenes/rooms/ep01_laboratory.tscn"
+width = 920.0
+camera_top = 11.333333
+entries = Dictionary[String, Dictionary]({"default": {"x": 840.0, "flip_h": true}, "from_lower_deck": {"x": 840.0, "flip_h": true}})
+
+[sub_resource type="AtlasTexture" id="capsule_water_0"]
+atlas = ExtResource("res_8")
+region = Rect2(0, 0, 56, 136)
+
+[sub_resource type="AtlasTexture" id="capsule_water_1"]
+atlas = ExtResource("res_8")
+region = Rect2(56, 0, 56, 136)
+
+[sub_resource type="AtlasTexture" id="capsule_water_2"]
+atlas = ExtResource("res_8")
+region = Rect2(112, 0, 56, 136)
+
+[sub_resource type="AtlasTexture" id="capsule_water_3"]
+atlas = ExtResource("res_8")
+region = Rect2(168, 0, 56, 136)
+
+[sub_resource type="AtlasTexture" id="capsule_water_4"]
+atlas = ExtResource("res_8")
+region = Rect2(224, 0, 56, 136)
+
+[sub_resource type="AtlasTexture" id="capsule_water_5"]
+atlas = ExtResource("res_8")
+region = Rect2(280, 0, 56, 136)
+
+[sub_resource type="SpriteFrames" id="capsule1Water_frames"]
+animations = [{"frames": [{"duration": 40.0, "texture": SubResource("capsule_water_0")}, {"duration": 40.0, "texture": SubResource("capsule_water_1")}, {"duration": 40.0, "texture": SubResource("capsule_water_2")}, {"duration": 40.0, "texture": SubResource("capsule_water_3")}, {"duration": 40.0, "texture": SubResource("capsule_water_4")}, {"duration": 40.0, "texture": SubResource("capsule_water_5")}], "loop": true, "name": &"default", "speed": 100.0}]
+
+[sub_resource type="SpriteFrames" id="capsule2Water_frames"]
+animations = [{"frames": [{"duration": 40.0, "texture": SubResource("capsule_water_0")}, {"duration": 40.0, "texture": SubResource("capsule_water_1")}, {"duration": 40.0, "texture": SubResource("capsule_water_2")}, {"duration": 40.0, "texture": SubResource("capsule_water_3")}, {"duration": 40.0, "texture": SubResource("capsule_water_4")}, {"duration": 40.0, "texture": SubResource("capsule_water_5")}], "loop": true, "name": &"default", "speed": 100.0}]
+
+[sub_resource type="SpriteFrames" id="capsule3Water_frames"]
+animations = [{"frames": [{"duration": 40.0, "texture": SubResource("capsule_water_0")}, {"duration": 40.0, "texture": SubResource("capsule_water_1")}, {"duration": 40.0, "texture": SubResource("capsule_water_2")}, {"duration": 40.0, "texture": SubResource("capsule_water_3")}, {"duration": 40.0, "texture": SubResource("capsule_water_4")}, {"duration": 40.0, "texture": SubResource("capsule_water_5")}], "loop": true, "name": &"default", "speed": 100.0}]
+
+[sub_resource type="SpriteFrames" id="capsule4Water_frames"]
+animations = [{"frames": [{"duration": 40.0, "texture": SubResource("capsule_water_0")}, {"duration": 40.0, "texture": SubResource("capsule_water_1")}, {"duration": 40.0, "texture": SubResource("capsule_water_2")}, {"duration": 40.0, "texture": SubResource("capsule_water_3")}, {"duration": 40.0, "texture": SubResource("capsule_water_4")}, {"duration": 40.0, "texture": SubResource("capsule_water_5")}], "loop": true, "name": &"default", "speed": 100.0}]
+
+[sub_resource type="SpriteFrames" id="capsule5Water_frames"]
+animations = [{"frames": [{"duration": 40.0, "texture": SubResource("capsule_water_0")}, {"duration": 40.0, "texture": SubResource("capsule_water_1")}, {"duration": 40.0, "texture": SubResource("capsule_water_2")}, {"duration": 40.0, "texture": SubResource("capsule_water_3")}, {"duration": 40.0, "texture": SubResource("capsule_water_4")}, {"duration": 40.0, "texture": SubResource("capsule_water_5")}], "loop": true, "name": &"default", "speed": 100.0}]
+
+[node name="LABORATORY" type="Node2D"]
+script = ExtResource("res_2")
+definition = SubResource("definition")
+inventory_definitions = Array[ExtResource("res_0")]([])
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(0, 11.333333)
+centered = false
+texture = ExtResource("res_3")
+region_enabled = true
+region_rect = Rect2(42, 0, 920, 192)
+
+[node name="pumper" type="Node2D" parent="."]
+position = Vector2(42, 128)
+script = ExtResource("res_4")
+hotspot_id = "pumper"
+hit_size = Vector2(80, 72)
+interaction_kind = "hand"
+examine_response = "ep01.laboratory.s700"
+
+[node name="Visual" type="Sprite2D" parent="pumper"]
+texture = ExtResource("res_5")
+centered = false
+
+[node name="Cook" type="Node2D" parent="."]
+position = Vector2(132, 104)
+script = ExtResource("res_4")
+hotspot_id = "Cook"
+hit_size = Vector2(36, 96)
+interaction_kind = "mouth"
+speaker_key = "common.speaker.cook"
+examine_response = "ep01.laboratory.s701"
+
+[node name="Visual" type="Sprite2D" parent="Cook"]
+texture = ExtResource("res_6")
+centered = false
+
+[node name="capsule1" type="Node2D" parent="."]
+position = Vector2(220, 52)
+
+[node name="Visual" type="Sprite2D" parent="capsule1"]
+texture = ExtResource("res_7")
+centered = false
+
+[node name="capsule1Water" type="Node2D" parent="."]
+position = Vector2(220, 52)
+script = ExtResource("res_4")
+hotspot_id = "capsule1Water"
+hit_size = Vector2(56, 136)
+interaction_kind = "hand"
+examine_response = "ep01.laboratory.s705"
+
+[node name="Mask" type="Control" parent="capsule1Water"]
+clip_contents = true
+offset_right = 56.0
+offset_bottom = 136.0
+mouse_filter = 2
+
+[node name="Visual" type="AnimatedSprite2D" parent="capsule1Water/Mask"]
+sprite_frames = SubResource("capsule1Water_frames")
+autoplay = "default"
+centered = false
+modulate = Color(1,1,1,0.6)
+
+[node name="controlCapsule1" type="Node2D" parent="."]
+position = Vector2(280, 112)
+script = ExtResource("res_4")
+hotspot_id = "controlCapsule1"
+hit_size = Vector2(28, 36)
+interaction_kind = "hand"
+examine_response = "ep01.laboratory.s706"
+interaction_response = "ep01.laboratory.s707"
+
+[node name="Visual" type="Sprite2D" parent="controlCapsule1"]
+texture = ExtResource("res_9")
+centered = false
+
+[node name="hatCapsule2" type="Node2D" parent="."]
+position = Vector2(324, 0)
+script = ExtResource("res_4")
+hotspot_id = "hatCapsule2"
+hit_size = Vector2(56, 48)
+interaction_kind = "hand"
+examine_response = "ep01.laboratory.s708"
+
+[node name="Visual" type="Sprite2D" parent="hatCapsule2"]
+texture = ExtResource("res_10")
+centered = false
+
+[node name="capsule2" type="Node2D" parent="."]
+position = Vector2(324, 52)
+
+[node name="Visual" type="Sprite2D" parent="capsule2"]
+texture = ExtResource("res_11")
+centered = false
+
+[node name="capsule2Water" type="Node2D" parent="."]
+position = Vector2(324, 52)
+script = ExtResource("res_4")
+hotspot_id = "capsule2Water"
+hit_size = Vector2(56, 136)
+interaction_kind = "hand"
+examine_response = "ep01.laboratory.s705"
+
+[node name="Mask" type="Control" parent="capsule2Water"]
+clip_contents = true
+offset_right = 56.0
+offset_bottom = 136.0
+mouse_filter = 2
+
+[node name="Visual" type="AnimatedSprite2D" parent="capsule2Water/Mask"]
+sprite_frames = SubResource("capsule2Water_frames")
+autoplay = "default"
+centered = false
+modulate = Color(1,1,1,0.6)
+
+[node name="controlCapsule2" type="Node2D" parent="."]
+position = Vector2(384, 112)
+script = ExtResource("res_4")
+hotspot_id = "controlCapsule2"
+hit_size = Vector2(28, 36)
+interaction_kind = "hand"
+examine_response = "ep01.laboratory.s706"
+interaction_response = "ep01.laboratory.s709"
+
+[node name="Visual" type="Sprite2D" parent="controlCapsule2"]
+texture = ExtResource("res_9")
+centered = false
+
+[node name="capsule3" type="Node2D" parent="."]
+position = Vector2(428, 52)
+
+[node name="Visual" type="Sprite2D" parent="capsule3"]
+texture = ExtResource("res_12")
+centered = false
+
+[node name="capsule3Water" type="Node2D" parent="."]
+position = Vector2(428, 52)
+script = ExtResource("res_4")
+hotspot_id = "capsule3Water"
+hit_size = Vector2(56, 136)
+interaction_kind = "hand"
+examine_response = "ep01.laboratory.s705"
+
+[node name="Mask" type="Control" parent="capsule3Water"]
+clip_contents = true
+offset_right = 56.0
+offset_bottom = 136.0
+mouse_filter = 2
+
+[node name="Visual" type="AnimatedSprite2D" parent="capsule3Water/Mask"]
+sprite_frames = SubResource("capsule3Water_frames")
+autoplay = "default"
+centered = false
+modulate = Color(1,1,1,0.6)
+
+[node name="controlCapsule3" type="Node2D" parent="."]
+position = Vector2(488, 112)
+script = ExtResource("res_4")
+hotspot_id = "controlCapsule3"
+hit_size = Vector2(28, 36)
+interaction_kind = "hand"
+examine_response = "ep01.laboratory.s706"
+interaction_response = "ep01.laboratory.s710"
+
+[node name="Visual" type="Sprite2D" parent="controlCapsule3"]
+texture = ExtResource("res_9")
+centered = false
+
+[node name="capsule4" type="Node2D" parent="."]
+position = Vector2(532, 52)
+
+[node name="Visual" type="Sprite2D" parent="capsule4"]
+texture = ExtResource("res_13")
+centered = false
+
+[node name="capsule4Water" type="Node2D" parent="."]
+position = Vector2(532, 52)
+script = ExtResource("res_4")
+hotspot_id = "capsule4Water"
+hit_size = Vector2(56, 136)
+interaction_kind = "hand"
+examine_response = "ep01.laboratory.s705"
+
+[node name="Mask" type="Control" parent="capsule4Water"]
+clip_contents = true
+offset_right = 56.0
+offset_bottom = 136.0
+mouse_filter = 2
+
+[node name="Visual" type="AnimatedSprite2D" parent="capsule4Water/Mask"]
+sprite_frames = SubResource("capsule4Water_frames")
+autoplay = "default"
+centered = false
+modulate = Color(1,1,1,0.6)
+
+[node name="controlCapsule4" type="Node2D" parent="."]
+position = Vector2(592, 112)
+script = ExtResource("res_4")
+hotspot_id = "controlCapsule4"
+hit_size = Vector2(28, 36)
+interaction_kind = "hand"
+examine_response = "ep01.laboratory.s706"
+interaction_response = "ep01.laboratory.s711"
+
+[node name="Visual" type="Sprite2D" parent="controlCapsule4"]
+texture = ExtResource("res_9")
+centered = false
+
+[node name="capsule5" type="Node2D" parent="."]
+position = Vector2(636, 52)
+
+[node name="Visual" type="Sprite2D" parent="capsule5"]
+texture = ExtResource("res_14")
+centered = false
+
+[node name="capsule5Water" type="Node2D" parent="."]
+position = Vector2(636, 52)
+script = ExtResource("res_4")
+hotspot_id = "capsule5Water"
+hit_size = Vector2(56, 136)
+interaction_kind = "hand"
+examine_response = "ep01.laboratory.s705"
+
+[node name="Mask" type="Control" parent="capsule5Water"]
+clip_contents = true
+offset_right = 56.0
+offset_bottom = 136.0
+mouse_filter = 2
+
+[node name="Visual" type="AnimatedSprite2D" parent="capsule5Water/Mask"]
+sprite_frames = SubResource("capsule5Water_frames")
+autoplay = "default"
+centered = false
+modulate = Color(1,1,1,0.6)
+
+[node name="controlCapsule5" type="Node2D" parent="."]
+position = Vector2(696, 112)
+script = ExtResource("res_4")
+hotspot_id = "controlCapsule5"
+hit_size = Vector2(28, 36)
+interaction_kind = "hand"
+examine_response = "ep01.laboratory.s706"
+interaction_response = "ep01.laboratory.s712"
+
+[node name="Visual" type="Sprite2D" parent="controlCapsule5"]
+texture = ExtResource("res_9")
+centered = false
+
+[node name="door_corridoioDown" type="Node2D" parent="."]
+position = Vector2(800, 84)
+script = ExtResource("res_15")
+hotspot_id = "door_corridoioDown"
+hit_size = Vector2(76, 116)
+interaction_kind = "exit"
+destination_room = "ep01_lower_deck"
+destination_entry = "from_laboratory"
+interaction_response = ""
+
+[node name="Visual" type="Sprite2D" parent="door_corridoioDown"]
+texture = ExtResource("res_16")
+centered = false
+flip_h = true

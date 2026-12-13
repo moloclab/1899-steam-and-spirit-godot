@@ -74,7 +74,7 @@ func test_introduction() -> void:
 func _test_combinations() -> void:
 	var episode = WorldCatalog.get_episode("ep01")
 	var recipes: Array = Definitions.property(episode.combo_scene_path, "combination_definitions")
-	check(recipes.size() == 1 and recipes[0] == Items.RECIPES[0], "Il catalogo condivide la ricetta della scena combo dell'episodio")
+	check(recipes.size() == 8 and recipes[0] == Items.RECIPES[0], "Il catalogo condivide la ricetta della scena combo dell'episodio")
 	for room_id in ["ep01_cabin", "ep01_corridor"]:
 		for reverse in [false, true]:
 			var state := State.new()
@@ -95,7 +95,7 @@ func _test_combinations() -> void:
 
 ## Il test usa soltanto un salvataggio dedicato; non tocca la partita del giocatore.
 func _run() -> void:
-	check(Items.ITEMS.size() == 5 and Items.RECIPES.size() == 1, "Inventario e ricette disponibili prima di istanziare le stanze")
+	check(Items.ITEMS.size() == 20 and Items.RECIPES.size() == 8, "Inventario e ricette disponibili prima di istanziare le stanze")
 	_test_combinations()
 	game = Main.instantiate()
 	root.add_child(game)
@@ -306,7 +306,7 @@ func _run() -> void:
 	game.queue_free()
 	await process_frame
 	# Attende che il mixer audio rilasci i decoder dopo la rimozione del player.
-	await create_timer(0.15).timeout
+	await create_timer(0.35).timeout
 	# Elimina esclusivamente i file di prova, senza intervenire sul salvataggio del giocatore.
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SAVE))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SAVE + ".tmp"))

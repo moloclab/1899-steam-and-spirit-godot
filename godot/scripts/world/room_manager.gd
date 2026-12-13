@@ -56,6 +56,7 @@ func load_room(state, host: Control) -> bool:
 	# La patina appartiene alla stanza: ne segue scala e scorrimento sopra al personaggio.
 	var grime := TextureRect.new()
 	grime.name = "WorldGrime"
+	grime.position.y = definition.camera_top
 	grime.texture = preload("res://assets/graphics/ui/hover.png")
 	grime.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	grime.stretch_mode = TextureRect.STRETCH_SCALE
@@ -79,7 +80,7 @@ func position_world(view_width: float) -> void:
 	if scaled_width > view_width:
 		offset = clampf(view_width / 2.0 - (actor.current_x if _follow_player else _camera_x) * definition.visual_scale, view_width - scaled_width, 0)
 	# Anche durante lo scorrimento la stanza resta allineata ai pixel dello schermo.
-	current_room.position = Vector2(roundf(offset), 0) + _shake_offset
+	current_room.position = Vector2(roundf(offset), -roundf(definition.camera_top * definition.visual_scale)) + _shake_offset
 
 ## Cerca nuovamente il bersaglio all'arrivo: un oggetto nascosto o rimosso non può agire.
 func find_hotspot(hotspot_id: String) -> Hotspot:

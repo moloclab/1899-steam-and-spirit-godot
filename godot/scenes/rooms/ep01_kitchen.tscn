@@ -1,0 +1,395 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="res_0"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/o_weights.png" id="res_1"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/o_heavy_boots.png" id="res_2"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/o_suit_waterproof.png" id="res_3"]
+[ext_resource type="Script" path="res://scripts/data/room_definition.gd" id="res_4"]
+[ext_resource type="Script" path="res://scenes/rooms/ep01_kitchen.gd" id="res_5"]
+[ext_resource type="Texture2D" uid="uid://cy14jfd1nm7vy" path="res://assets/graphics/ep01_cabin/background-room-wall-2.png" id="res_6"]
+[ext_resource type="Script" path="res://scripts/hotspots/hotspot.gd" id="res_7"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/r8_pans.png" id="res_8"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/r8_sink.png" id="res_9"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/r8_draw.png" id="res_10"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/r8_forniture.png" id="res_11"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/r8_containers.png" id="res_12"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/r8_jug.png" id="res_13"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/r8_eggs.png" id="res_14"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/tube.png" id="res_15"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/tube_broken.png" id="res_16"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/r8_recipe.png" id="res_17"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/r8_stove.png" id="res_18"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/r8_pot.png" id="res_19"]
+[ext_resource type="Script" path="res://scripts/hotspots/room_exit.gd" id="res_20"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_cabin/door_sub.png" id="res_21"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/chef_cook.png" id="res_22"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_kitchen/chef_turn.png" id="res_23"]
+
+[sub_resource type="Resource" id="ep01_kitchen_weights"]
+script = ExtResource("res_0")
+item_id = "ep01_kitchen_weights"
+name_key = "ep01.inventory.weights.name"
+description_key = "ep01.kitchen.s828"
+icon = ExtResource("res_1")
+collectible = false
+
+[sub_resource type="Resource" id="ep01_kitchen_heavy_boots"]
+script = ExtResource("res_0")
+item_id = "ep01_kitchen_heavy_boots"
+name_key = "ep01.inventory.heavy_boots.name"
+description_key = "ep01.combo.s10058"
+icon = ExtResource("res_2")
+collectible = false
+
+[sub_resource type="Resource" id="ep01_kitchen_suit_waterproof"]
+script = ExtResource("res_0")
+item_id = "ep01_kitchen_suit_waterproof"
+name_key = "ep01.inventory.suit_waterproof.name"
+description_key = "ep01.kitchen.s842"
+icon = ExtResource("res_3")
+collectible = false
+
+[sub_resource type="Resource" id="definition"]
+script = ExtResource("res_4")
+room_id = "ep01_kitchen"
+episode_id = "ep01"
+scene_path = "res://scenes/rooms/ep01_kitchen.tscn"
+width = 552.0
+camera_top = 11.333333
+entries = Dictionary[String, Dictionary]({"default": {"x": 474.0, "flip_h": true}, "from_lower_deck": {"x": 474.0, "flip_h": true}})
+
+[sub_resource type="AtlasTexture" id="r8_pot_0"]
+atlas = ExtResource("res_19")
+region = Rect2(0, 0, 40, 32)
+
+[sub_resource type="AtlasTexture" id="r8_pot_1"]
+atlas = ExtResource("res_19")
+region = Rect2(40, 0, 40, 32)
+
+[sub_resource type="AtlasTexture" id="r8_pot_2"]
+atlas = ExtResource("res_19")
+region = Rect2(80, 0, 40, 32)
+
+[sub_resource type="AtlasTexture" id="r8_pot_3"]
+atlas = ExtResource("res_19")
+region = Rect2(120, 0, 40, 32)
+
+[sub_resource type="AtlasTexture" id="r8_pot_4"]
+atlas = ExtResource("res_19")
+region = Rect2(160, 0, 40, 32)
+
+[sub_resource type="AtlasTexture" id="r8_pot_5"]
+atlas = ExtResource("res_19")
+region = Rect2(200, 0, 40, 32)
+
+[sub_resource type="AtlasTexture" id="r8_pot_6"]
+atlas = ExtResource("res_19")
+region = Rect2(240, 0, 40, 32)
+
+[sub_resource type="AtlasTexture" id="r8_pot_7"]
+atlas = ExtResource("res_19")
+region = Rect2(280, 0, 40, 32)
+
+[sub_resource type="SpriteFrames" id="pot_frames"]
+animations = [{"frames": [{"duration": 18.0, "texture": SubResource("r8_pot_0")}, {"duration": 18.0, "texture": SubResource("r8_pot_1")}, {"duration": 18.0, "texture": SubResource("r8_pot_2")}, {"duration": 18.0, "texture": SubResource("r8_pot_3")}, {"duration": 18.0, "texture": SubResource("r8_pot_4")}, {"duration": 18.0, "texture": SubResource("r8_pot_5")}, {"duration": 18.0, "texture": SubResource("r8_pot_6")}, {"duration": 18.0, "texture": SubResource("r8_pot_7")}], "loop": true, "name": &"default", "speed": 100.0}]
+
+[sub_resource type="SpriteFrames" id="potFinal_frames"]
+animations = [{"frames": [{"duration": 18.0, "texture": SubResource("r8_pot_0")}, {"duration": 18.0, "texture": SubResource("r8_pot_1")}, {"duration": 18.0, "texture": SubResource("r8_pot_2")}, {"duration": 18.0, "texture": SubResource("r8_pot_3")}, {"duration": 18.0, "texture": SubResource("r8_pot_4")}, {"duration": 18.0, "texture": SubResource("r8_pot_5")}, {"duration": 18.0, "texture": SubResource("r8_pot_6")}, {"duration": 18.0, "texture": SubResource("r8_pot_7")}], "loop": true, "name": &"default", "speed": 100.0}]
+
+[sub_resource type="AtlasTexture" id="chef_cook_0"]
+atlas = ExtResource("res_22")
+region = Rect2(0, 0, 44, 88)
+
+[sub_resource type="AtlasTexture" id="chef_cook_1"]
+atlas = ExtResource("res_22")
+region = Rect2(44, 0, 44, 88)
+
+[sub_resource type="AtlasTexture" id="chef_cook_2"]
+atlas = ExtResource("res_22")
+region = Rect2(88, 0, 44, 88)
+
+[sub_resource type="AtlasTexture" id="chef_cook_3"]
+atlas = ExtResource("res_22")
+region = Rect2(132, 0, 44, 88)
+
+[sub_resource type="AtlasTexture" id="chef_cook_4"]
+atlas = ExtResource("res_22")
+region = Rect2(176, 0, 44, 88)
+
+[sub_resource type="AtlasTexture" id="chef_cook_5"]
+atlas = ExtResource("res_22")
+region = Rect2(220, 0, 44, 88)
+
+[sub_resource type="AtlasTexture" id="chef_cook_6"]
+atlas = ExtResource("res_22")
+region = Rect2(264, 0, 44, 88)
+
+[sub_resource type="AtlasTexture" id="chef_cook_7"]
+atlas = ExtResource("res_22")
+region = Rect2(308, 0, 44, 88)
+
+[sub_resource type="AtlasTexture" id="chef_cook_8"]
+atlas = ExtResource("res_22")
+region = Rect2(352, 0, 44, 88)
+
+[sub_resource type="AtlasTexture" id="chef_cook_9"]
+atlas = ExtResource("res_22")
+region = Rect2(396, 0, 44, 88)
+
+[sub_resource type="AtlasTexture" id="chef_cook_10"]
+atlas = ExtResource("res_22")
+region = Rect2(440, 0, 44, 88)
+
+[sub_resource type="AtlasTexture" id="chef_cook_11"]
+atlas = ExtResource("res_22")
+region = Rect2(484, 0, 44, 88)
+
+[sub_resource type="AtlasTexture" id="chef_cook_12"]
+atlas = ExtResource("res_22")
+region = Rect2(528, 0, 44, 88)
+
+[sub_resource type="AtlasTexture" id="chef_cook_13"]
+atlas = ExtResource("res_22")
+region = Rect2(572, 0, 44, 88)
+
+[sub_resource type="AtlasTexture" id="chef_cook_14"]
+atlas = ExtResource("res_22")
+region = Rect2(616, 0, 44, 88)
+
+[sub_resource type="SpriteFrames" id="chef_frames"]
+animations = [{"frames": [{"duration": 10.0, "texture": SubResource("chef_cook_0")}, {"duration": 10.0, "texture": SubResource("chef_cook_1")}, {"duration": 10.0, "texture": SubResource("chef_cook_2")}, {"duration": 10.0, "texture": SubResource("chef_cook_3")}, {"duration": 10.0, "texture": SubResource("chef_cook_4")}, {"duration": 10.0, "texture": SubResource("chef_cook_5")}, {"duration": 10.0, "texture": SubResource("chef_cook_6")}, {"duration": 10.0, "texture": SubResource("chef_cook_7")}, {"duration": 10.0, "texture": SubResource("chef_cook_8")}, {"duration": 10.0, "texture": SubResource("chef_cook_9")}, {"duration": 10.0, "texture": SubResource("chef_cook_10")}, {"duration": 12.0, "texture": SubResource("chef_cook_11")}, {"duration": 100.0, "texture": SubResource("chef_cook_12")}, {"duration": 50.0, "texture": SubResource("chef_cook_13")}, {"duration": 40.0, "texture": SubResource("chef_cook_14")}], "loop": true, "name": &"default", "speed": 100.0},
+{"frames": [{"duration": 1.0, "texture": ExtResource("res_23")}], "loop": true, "name": &"turn", "speed": 100.0}]
+
+[node name="KITCHEN" type="Node2D"]
+script = ExtResource("res_5")
+definition = SubResource("definition")
+inventory_definitions = Array[ExtResource("res_0")]([SubResource("ep01_kitchen_weights"), SubResource("ep01_kitchen_heavy_boots"), SubResource("ep01_kitchen_suit_waterproof")])
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(0, 11.333333)
+centered = false
+texture = ExtResource("res_6")
+region_enabled = true
+region_rect = Rect2(188, 0, 552, 192)
+
+[node name="pans" type="Node2D" parent="."]
+position = Vector2(24, 72)
+script = ExtResource("res_7")
+hotspot_id = "pans"
+hit_size = Vector2(76, 52)
+interaction_kind = "hand"
+examine_response = "ep01.kitchen.s800"
+
+[node name="Visual" type="Sprite2D" parent="pans"]
+texture = ExtResource("res_8")
+centered = false
+
+[node name="sink" type="Node2D" parent="."]
+position = Vector2(24, 144)
+script = ExtResource("res_7")
+hotspot_id = "sink"
+hit_size = Vector2(72, 56)
+interaction_kind = "hand"
+examine_response = "ep01.kitchen.s801"
+
+[node name="Visual" type="Sprite2D" parent="sink"]
+texture = ExtResource("res_9")
+centered = false
+
+[node name="draw" type="Node2D" parent="."]
+position = Vector2(60, 164)
+script = ExtResource("res_7")
+hotspot_id = "draw"
+hit_size = Vector2(32, 28)
+interaction_kind = "hand"
+examine_response = "ep01.kitchen.s802"
+interaction_response = "ep01.cabin.s106"
+
+[node name="Visual" type="Sprite2D" parent="draw"]
+texture = ExtResource("res_10")
+centered = false
+
+[node name="forniture" type="Node2D" parent="."]
+position = Vector2(140, 68)
+script = ExtResource("res_7")
+hotspot_id = "forniture"
+hit_size = Vector2(120, 132)
+interaction_kind = "hand"
+examine_response = "ep01.kitchen.s803"
+interaction_response = "ep01.cabin.s106"
+
+[node name="Visual" type="Sprite2D" parent="forniture"]
+texture = ExtResource("res_11")
+centered = false
+
+[node name="containers" type="Node2D" parent="."]
+position = Vector2(152, 56)
+script = ExtResource("res_7")
+hotspot_id = "containers"
+hit_size = Vector2(56, 12)
+interaction_kind = "hand"
+examine_response = "ep01.kitchen.s804"
+
+[node name="Visual" type="Sprite2D" parent="containers"]
+texture = ExtResource("res_12")
+centered = false
+
+[node name="jug" type="Node2D" parent="."]
+position = Vector2(228, 48)
+script = ExtResource("res_7")
+hotspot_id = "jug"
+hit_size = Vector2(20, 20)
+interaction_kind = "hand"
+examine_response = "ep01.kitchen.s805"
+
+[node name="Visual" type="Sprite2D" parent="jug"]
+texture = ExtResource("res_13")
+centered = false
+
+[node name="eggs" type="Node2D" parent="."]
+position = Vector2(220, 120)
+script = ExtResource("res_7")
+hotspot_id = "eggs"
+hit_size = Vector2(24, 12)
+interaction_kind = "hand"
+examine_response = "ep01.kitchen.s806"
+
+[node name="Visual" type="Sprite2D" parent="eggs"]
+texture = ExtResource("res_14")
+centered = false
+
+[node name="tube" type="Node2D" parent="."]
+position = Vector2(304, 40)
+script = ExtResource("res_7")
+hotspot_id = "tube"
+hit_size = Vector2(20, 116)
+interaction_kind = "hand"
+examine_response = "ep01.kitchen.s808"
+interaction_response = "ep01.kitchen.s809"
+
+[node name="Visual" type="Sprite2D" parent="tube"]
+texture = ExtResource("res_15")
+centered = false
+
+[node name="tubeBoots" type="Node2D" parent="."]
+position = Vector2(304, 40)
+visible = false
+script = ExtResource("res_7")
+hotspot_id = "tubeBoots"
+hit_size = Vector2(20, 116)
+interaction_kind = "hand"
+examine_response = "ep01.kitchen.s808"
+interaction_response = "ep01.kitchen.s809"
+
+[node name="Visual" type="Sprite2D" parent="tubeBoots"]
+texture = ExtResource("res_15")
+centered = false
+
+[node name="tubeFinal" type="Node2D" parent="."]
+position = Vector2(304, 40)
+visible = false
+script = ExtResource("res_7")
+hotspot_id = "tubeFinal"
+hit_size = Vector2(20, 116)
+interaction_kind = "hand"
+examine_response = "ep01.kitchen.s811"
+
+[node name="Visual" type="Sprite2D" parent="tubeFinal"]
+texture = ExtResource("res_16")
+centered = false
+
+[node name="recipe" type="Node2D" parent="."]
+position = Vector2(236, 84)
+script = ExtResource("res_7")
+hotspot_id = "recipe"
+hit_size = Vector2(12, 20)
+interaction_kind = "hand"
+examine_response = "ep01.kitchen.s812"
+interaction_response = ""
+
+[node name="Visual" type="Sprite2D" parent="recipe"]
+texture = ExtResource("res_17")
+centered = false
+
+[node name="recipeFake" type="Node2D" parent="."]
+position = Vector2(236, 84)
+visible = false
+script = ExtResource("res_7")
+hotspot_id = "recipeFake"
+hit_size = Vector2(12, 20)
+interaction_kind = "hand"
+examine_response = "ep01.kitchen.s816"
+interaction_response = ""
+
+[node name="Visual" type="Sprite2D" parent="recipeFake"]
+texture = ExtResource("res_17")
+centered = false
+
+[node name="stove" type="Node2D" parent="."]
+position = Vector2(296, 156)
+script = ExtResource("res_7")
+hotspot_id = "stove"
+hit_size = Vector2(80, 48)
+interaction_kind = "hand"
+examine_response = "ep01.kitchen.s817"
+interaction_response = "ep01.kitchen.s818"
+
+[node name="Visual" type="Sprite2D" parent="stove"]
+texture = ExtResource("res_18")
+centered = false
+
+[node name="pot" type="Node2D" parent="."]
+position = Vector2(328, 124)
+script = ExtResource("res_7")
+hotspot_id = "pot"
+hit_size = Vector2(40, 32)
+interaction_kind = "hand"
+examine_response = "ep01.kitchen.s820"
+
+[node name="Visual" type="AnimatedSprite2D" parent="pot"]
+sprite_frames = SubResource("pot_frames")
+autoplay = "default"
+centered = false
+
+[node name="potFinal" type="Node2D" parent="."]
+position = Vector2(328, 124)
+visible = false
+script = ExtResource("res_7")
+hotspot_id = "potFinal"
+hit_size = Vector2(40, 32)
+interaction_kind = "hand"
+examine_response = "ep01.kitchen.s820"
+interaction_response = "ep01.kitchen.s821"
+
+[node name="Visual" type="AnimatedSprite2D" parent="potFinal"]
+sprite_frames = SubResource("potFinal_frames")
+autoplay = "default"
+centered = false
+
+[node name="door_kitchen" type="Node2D" parent="."]
+position = Vector2(440, 84)
+script = ExtResource("res_20")
+hotspot_id = "door_kitchen"
+hit_size = Vector2(76, 116)
+interaction_kind = "exit"
+destination_room = "ep01_lower_deck"
+destination_entry = "from_kitchen"
+interaction_response = ""
+
+[node name="Visual" type="Sprite2D" parent="door_kitchen"]
+texture = ExtResource("res_21")
+centered = false
+
+[node name="chef" type="Node2D" parent="."]
+position = Vector2(156, 112)
+script = ExtResource("res_7")
+hotspot_id = "chef"
+hit_size = Vector2(44, 88)
+interaction_kind = "mouth"
+speaker_key = "common.speaker.chef"
+examine_response = "ep01.kitchen.s822"
+
+[node name="Visual" type="AnimatedSprite2D" parent="chef"]
+sprite_frames = SubResource("chef_frames")
+autoplay = "default"
+centered = false

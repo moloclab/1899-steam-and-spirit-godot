@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="res_0"]
+[ext_resource type="Script" path="res://scripts/data/room_definition.gd" id="res_1"]
+[ext_resource type="Script" path="res://scenes/rooms/ep01_finale.gd" id="res_2"]
+[ext_resource type="Script" path="res://scripts/world/scene_subject.gd" id="res_3"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_finale/r10_water.png" id="res_4"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_finale/r10_alga.png" id="res_5"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_finale/floor.png" id="res_6"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_finale/r10_capsule.png" id="res_7"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_finale/r10_leviathan.png" id="res_8"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_finale/r11_bubble.png" id="res_9"]
+
+[sub_resource type="Resource" id="definition"]
+script = ExtResource("res_1")
+room_id = "ep01_finale"
+episode_id = "ep01"
+scene_path = "res://scenes/rooms/ep01_finale.tscn"
+width = 640.0
+visual_scale = 2.0
+entries = Dictionary[String, Dictionary]({"default": {"x": 288.0, "flip_h": false}, "from_laboratory": {"x": 288.0, "flip_h": false}})
+
+[sub_resource type="AtlasTexture" id="r10_alga_0"]
+atlas = ExtResource("res_5")
+region = Rect2(0, 0, 28, 20)
+
+[sub_resource type="AtlasTexture" id="r10_alga_1"]
+atlas = ExtResource("res_5")
+region = Rect2(28, 0, 28, 20)
+
+[sub_resource type="AtlasTexture" id="r10_alga_2"]
+atlas = ExtResource("res_5")
+region = Rect2(56, 0, 28, 20)
+
+[sub_resource type="AtlasTexture" id="r10_alga_3"]
+atlas = ExtResource("res_5")
+region = Rect2(84, 0, 28, 20)
+
+[sub_resource type="SpriteFrames" id="alga_frames"]
+animations = [{"frames": [{"duration": 50.0, "texture": SubResource("r10_alga_0")}, {"duration": 20.0, "texture": SubResource("r10_alga_1")}, {"duration": 100.0, "texture": SubResource("r10_alga_2")}, {"duration": 30.0, "texture": SubResource("r10_alga_3")}], "loop": true, "name": &"default", "speed": 100.0}]
+
+[node name="FINALE" type="Node2D"]
+script = ExtResource("res_2")
+definition = SubResource("definition")
+inventory_definitions = Array[ExtResource("res_0")]([])
+
+[node name="water" type="Node2D" parent="."]
+position = Vector2(0, 0)
+script = ExtResource("res_3")
+subject_id = "water"
+
+[node name="Visual" type="Sprite2D" parent="water"]
+texture = ExtResource("res_4")
+centered = false
+
+[node name="alga" type="Node2D" parent="."]
+position = Vector2(400, 280)
+script = ExtResource("res_3")
+subject_id = "alga"
+
+[node name="Visual" type="AnimatedSprite2D" parent="alga"]
+sprite_frames = SubResource("alga_frames")
+autoplay = "default"
+centered = false
+
+[node name="floor" type="Node2D" parent="."]
+position = Vector2(0, 300)
+script = ExtResource("res_3")
+subject_id = "floor"
+
+[node name="Visual" type="Sprite2D" parent="floor"]
+texture = ExtResource("res_6")
+centered = false
+
+[node name="capsule" type="Node2D" parent="."]
+position = Vector2(296, -4)
+z_index = 2
+script = ExtResource("res_3")
+subject_id = "capsule"
+
+[node name="Visual" type="Sprite2D" parent="capsule"]
+texture = ExtResource("res_7")
+centered = false
+
+[node name="leviathan" type="Node2D" parent="."]
+position = Vector2(0, 0)
+z_index = 2
+script = ExtResource("res_3")
+subject_id = "leviathan"
+
+[node name="Visual" type="Sprite2D" parent="leviathan"]
+texture = ExtResource("res_8")
+centered = false
+
+[node name="Bubbles" type="CPUParticles2D" parent="."]
+position = Vector2(320,270)
+amount = 12
+lifetime = 5.0
+texture = ExtResource("res_9")
+emission_shape = 3
+emission_rect_extents = Vector2(300, 5)
+direction = Vector2(0,-1)
+spread = 4.0
+gravity = Vector2(0,0)
+initial_velocity_min = 52.0
+initial_velocity_max = 72.0

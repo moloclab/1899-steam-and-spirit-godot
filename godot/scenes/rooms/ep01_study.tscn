@@ -1,0 +1,358 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="res_0"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/o_bitume.png" id="res_1"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/o_kelvin_hat.png" id="res_2"]
+[ext_resource type="Script" path="res://scripts/data/room_definition.gd" id="res_3"]
+[ext_resource type="Script" path="res://scenes/rooms/ep01_study.gd" id="res_4"]
+[ext_resource type="Texture2D" uid="uid://cy14jfd1nm7vy" path="res://assets/graphics/ep01_cabin/background-room-wall-2.png" id="res_5"]
+[ext_resource type="Script" path="res://scripts/hotspots/room_exit.gd" id="res_6"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/door_label.png" id="res_7"]
+[ext_resource type="Script" path="res://scripts/hotspots/hotspot.gd" id="res_8"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_library.png" id="res_9"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_safe_close.png" id="res_10"]
+[ext_resource type="Script" path="res://scripts/hotspots/collectible.gd" id="res_11"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_bitume.png" id="res_12"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_library_books_up.png" id="res_13"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_library_books_down.png" id="res_14"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_leviathan.png" id="res_15"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_statue.png" id="res_16"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_painting.png" id="res_17"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_desk.png" id="res_18"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_desk_books.png" id="res_19"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/paper.png" id="res_20"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_kelvin_hat.png" id="res_21"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/interphone.png" id="res_22"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/interphone_tube.png" id="res_23"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_world_map.png" id="res_24"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_eye.png" id="res_25"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_geoscope.png" id="res_26"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_v_control.png" id="res_27"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_study/r5_h_control.png" id="res_28"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_cabin/door_sub.png" id="res_29"]
+
+[sub_resource type="Resource" id="ep01_study_bitume"]
+script = ExtResource("res_0")
+item_id = "ep01_study_bitume"
+name_key = "ep01.inventory.bitume.name"
+description_key = "ep01.study.s506"
+icon = ExtResource("res_1")
+collectible = true
+
+[sub_resource type="Resource" id="ep01_study_kelvin_hat"]
+script = ExtResource("res_0")
+item_id = "ep01_study_kelvin_hat"
+name_key = "ep01.inventory.kelvin_hat.name"
+description_key = "ep01.study.s518"
+icon = ExtResource("res_2")
+collectible = true
+
+[sub_resource type="Resource" id="definition"]
+script = ExtResource("res_3")
+room_id = "ep01_study"
+episode_id = "ep01"
+scene_path = "res://scenes/rooms/ep01_study.tscn"
+width = 860.0
+camera_top = 11.333333
+entries = Dictionary[String, Dictionary]({"default": {"x": 90.0, "flip_h": false}, "from_bathroom": {"x": 90.0, "flip_h": false}})
+
+[node name="STUDY" type="Node2D"]
+script = ExtResource("res_4")
+definition = SubResource("definition")
+inventory_definitions = Array[ExtResource("res_0")]([SubResource("ep01_study_bitume"), SubResource("ep01_study_kelvin_hat")])
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(0, 11.333333)
+centered = false
+texture = ExtResource("res_5")
+region_enabled = true
+region_rect = Rect2(158, 0, 860, 192)
+
+[node name="door_bath" type="Node2D" parent="."]
+position = Vector2(56, 88)
+script = ExtResource("res_6")
+hotspot_id = "door_bath"
+hit_size = Vector2(68, 112)
+interaction_kind = "exit"
+examine_response = "ep01.study.s500"
+destination_room = "ep01_bathroom"
+destination_entry = "from_study"
+interaction_response = ""
+
+[node name="Visual" type="Sprite2D" parent="door_bath"]
+texture = ExtResource("res_7")
+centered = false
+
+[node name="library" type="Node2D" parent="."]
+position = Vector2(172, 76)
+script = ExtResource("res_8")
+hotspot_id = "library"
+hit_size = Vector2(116, 124)
+interaction_kind = "hand"
+examine_response = "ep01.study.s501"
+
+[node name="Visual" type="Sprite2D" parent="library"]
+texture = ExtResource("res_9")
+centered = false
+
+[node name="safe" type="Node2D" parent="."]
+position = Vector2(240, 88)
+script = ExtResource("res_8")
+hotspot_id = "safe"
+hit_size = Vector2(32, 20)
+interaction_kind = "hand"
+speaker_key = "common.speaker.safe"
+examine_response = "ep01.study.s502"
+
+[node name="Visual" type="Sprite2D" parent="safe"]
+texture = ExtResource("res_10")
+centered = false
+
+[node name="bitume" type="Node2D" parent="."]
+position = Vector2(256, 96)
+visible = false
+script = ExtResource("res_11")
+hotspot_id = "bitume"
+hit_size = Vector2(8, 8)
+interaction_kind = "hand"
+examine_response = "ep01.study.s504"
+pickup_response = "ep01.study.s505"
+item_id = "ep01_study_bitume"
+
+[node name="Visual" type="Sprite2D" parent="bitume"]
+texture = ExtResource("res_12")
+centered = false
+
+[node name="booksUp" type="Node2D" parent="."]
+position = Vector2(184, 116)
+script = ExtResource("res_8")
+hotspot_id = "booksUp"
+hit_size = Vector2(92, 20)
+interaction_kind = "hand"
+examine_response = "ep01.study.s507"
+
+[node name="Visual" type="Sprite2D" parent="booksUp"]
+texture = ExtResource("res_13")
+centered = false
+
+[node name="booksDown" type="Node2D" parent="."]
+position = Vector2(184, 144)
+script = ExtResource("res_8")
+hotspot_id = "booksDown"
+hit_size = Vector2(68, 20)
+interaction_kind = "hand"
+examine_response = "ep01.study.s509"
+interaction_response = "ep01.cabin.s106"
+
+[node name="Visual" type="Sprite2D" parent="booksDown"]
+texture = ExtResource("res_14")
+centered = false
+
+[node name="littleLeviathan" type="Node2D" parent="."]
+position = Vector2(192, 180)
+script = ExtResource("res_8")
+hotspot_id = "littleLeviathan"
+hit_size = Vector2(44, 12)
+interaction_kind = "hand"
+examine_response = "ep01.study.s510"
+
+[node name="Visual" type="Sprite2D" parent="littleLeviathan"]
+texture = ExtResource("res_15")
+centered = false
+
+[node name="littleStatue" type="Node2D" parent="."]
+position = Vector2(248, 172)
+script = ExtResource("res_8")
+hotspot_id = "littleStatue"
+hit_size = Vector2(16, 20)
+interaction_kind = "hand"
+examine_response = "ep01.study.s511"
+
+[node name="Visual" type="Sprite2D" parent="littleStatue"]
+texture = ExtResource("res_16")
+centered = false
+
+[node name="painting" type="Node2D" parent="."]
+position = Vector2(328, 80)
+script = ExtResource("res_8")
+hotspot_id = "painting"
+hit_size = Vector2(56, 44)
+interaction_kind = "hand"
+examine_response = "ep01.study.s512"
+
+[node name="Visual" type="Sprite2D" parent="painting"]
+texture = ExtResource("res_17")
+centered = false
+
+[node name="desk" type="Node2D" parent="."]
+position = Vector2(300, 156)
+script = ExtResource("res_8")
+hotspot_id = "desk"
+hit_size = Vector2(112, 44)
+interaction_kind = "hand"
+examine_response = "ep01.study.s513"
+
+[node name="Visual" type="Sprite2D" parent="desk"]
+texture = ExtResource("res_18")
+centered = false
+
+[node name="deskBooks" type="Node2D" parent="."]
+position = Vector2(308, 144)
+script = ExtResource("res_8")
+hotspot_id = "deskBooks"
+hit_size = Vector2(24, 12)
+interaction_kind = "hand"
+examine_response = "ep01.study.s514"
+
+[node name="Visual" type="Sprite2D" parent="deskBooks"]
+texture = ExtResource("res_19")
+centered = false
+
+[node name="paper" type="Node2D" parent="."]
+position = Vector2(384, 152)
+script = ExtResource("res_8")
+hotspot_id = "paper"
+hit_size = Vector2(8, 4)
+interaction_kind = "hand"
+examine_response = "ep01.study.s515"
+interaction_response = "ep01.study.s530"
+
+[node name="Visual" type="Sprite2D" parent="paper"]
+texture = ExtResource("res_20")
+centered = false
+
+[node name="kelvinHat" type="Node2D" parent="."]
+position = Vector2(380, 136)
+script = ExtResource("res_11")
+hotspot_id = "kelvinHat"
+hit_size = Vector2(20, 20)
+interaction_kind = "hand"
+examine_response = "ep01.study.s516"
+pickup_response = "ep01.study.s517"
+item_id = "ep01_study_kelvin_hat"
+
+[node name="Visual" type="Sprite2D" parent="kelvinHat"]
+texture = ExtResource("res_21")
+centered = false
+
+[node name="interphone" type="Node2D" parent="."]
+position = Vector2(424, 100)
+script = ExtResource("res_8")
+hotspot_id = "interphone"
+hit_size = Vector2(24, 20)
+interaction_kind = "hand"
+speaker_key = "common.speaker.interphone"
+examine_response = "ep01.cabin.s115"
+interaction_response = "ep01.study.s519"
+
+[node name="Visual" type="Sprite2D" parent="interphone"]
+texture = ExtResource("res_22")
+centered = false
+
+[node name="interphoneTube" type="Node2D" parent="."]
+position = Vector2(424, 0)
+
+[node name="Visual" type="Sprite2D" parent="interphoneTube"]
+texture = ExtResource("res_23")
+centered = false
+
+[node name="worldMap" type="Node2D" parent="."]
+position = Vector2(500, 32)
+script = ExtResource("res_8")
+hotspot_id = "worldMap"
+hit_size = Vector2(200, 112)
+interaction_kind = "hand"
+examine_response = "ep01.study.s520"
+
+[node name="Visual" type="Sprite2D" parent="worldMap"]
+texture = ExtResource("res_24")
+centered = false
+
+[node name="eyeMap" type="Node2D" parent="."]
+position = Vector2(548, 64)
+script = ExtResource("res_8")
+hotspot_id = "eyeMap"
+hit_size = Vector2(16, 16)
+interaction_kind = "hand"
+examine_response = "ep01.study.s521"
+
+[node name="Visual" type="Sprite2D" parent="eyeMap"]
+texture = ExtResource("res_25")
+centered = false
+
+[node name="geoscope" type="Node2D" parent="."]
+position = Vector2(572, 152)
+script = ExtResource("res_8")
+hotspot_id = "geoscope"
+hit_size = Vector2(52, 48)
+interaction_kind = "hand"
+examine_response = "ep01.study.s522"
+interaction_response = "ep01.study.s523"
+
+[node name="Visual" type="Sprite2D" parent="geoscope"]
+texture = ExtResource("res_26")
+centered = false
+
+[node name="UPcontrol" type="Node2D" parent="."]
+position = Vector2(592, 28)
+script = ExtResource("res_8")
+hotspot_id = "UPcontrol"
+hit_size = Vector2(16, 12)
+interaction_kind = "hand"
+examine_response = "ep01.study.s524"
+
+[node name="Visual" type="Sprite2D" parent="UPcontrol"]
+texture = ExtResource("res_27")
+centered = false
+
+[node name="DXcontrol" type="Node2D" parent="."]
+position = Vector2(696, 84)
+script = ExtResource("res_8")
+hotspot_id = "DXcontrol"
+hit_size = Vector2(12, 16)
+interaction_kind = "hand"
+examine_response = "ep01.study.s525"
+
+[node name="Visual" type="Sprite2D" parent="DXcontrol"]
+texture = ExtResource("res_28")
+centered = false
+flip_h = true
+
+[node name="DWcontrol" type="Node2D" parent="."]
+position = Vector2(592, 140)
+script = ExtResource("res_8")
+hotspot_id = "DWcontrol"
+hit_size = Vector2(16, 12)
+interaction_kind = "hand"
+examine_response = "ep01.study.s524"
+
+[node name="Visual" type="Sprite2D" parent="DWcontrol"]
+texture = ExtResource("res_27")
+centered = false
+flip_v = true
+
+[node name="SXcontrol" type="Node2D" parent="."]
+position = Vector2(492, 84)
+script = ExtResource("res_8")
+hotspot_id = "SXcontrol"
+hit_size = Vector2(12, 16)
+interaction_kind = "hand"
+examine_response = "ep01.study.s525"
+
+[node name="Visual" type="Sprite2D" parent="SXcontrol"]
+texture = ExtResource("res_28")
+centered = false
+
+[node name="door_corridoio" type="Node2D" parent="."]
+position = Vector2(740, 84)
+script = ExtResource("res_8")
+hotspot_id = "door_corridoio"
+hit_size = Vector2(76, 116)
+interaction_kind = "hand"
+examine_response = "ep01.study.s526"
+interaction_response = "ep01.corridor.s209"
+
+[node name="Visual" type="Sprite2D" parent="door_corridoio"]
+texture = ExtResource("res_29")
+centered = false
+flip_h = true

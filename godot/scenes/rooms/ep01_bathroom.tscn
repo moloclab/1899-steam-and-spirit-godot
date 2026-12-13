@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="res_0"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bathroom/o_mirror.png" id="res_1"]
+[ext_resource type="Script" path="res://scripts/data/room_definition.gd" id="res_2"]
+[ext_resource type="Script" path="res://scenes/rooms/ep01_bathroom.gd" id="res_3"]
+[ext_resource type="Texture2D" uid="uid://cy14jfd1nm7vy" path="res://assets/graphics/ep01_cabin/background-room-wall-2.png" id="res_4"]
+[ext_resource type="Script" path="res://scripts/hotspots/room_exit.gd" id="res_5"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/vent_open.png" id="res_6"]
+[ext_resource type="Script" path="res://scripts/hotspots/hotspot.gd" id="res_7"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bathroom/water.png" id="res_8"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bathroom/sink.png" id="res_9"]
+[ext_resource type="Script" path="res://scripts/hotspots/collectible.gd" id="res_10"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bathroom/mirror.png" id="res_11"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_bathroom/door.png" id="res_12"]
+
+[sub_resource type="Resource" id="ep01_bathroom_mirror"]
+script = ExtResource("res_0")
+item_id = "ep01_bathroom_mirror"
+name_key = "ep01.inventory.mirror.name"
+description_key = "ep01.bathroom.s406"
+icon = ExtResource("res_1")
+collectible = true
+
+[sub_resource type="Resource" id="definition"]
+script = ExtResource("res_2")
+room_id = "ep01_bathroom"
+episode_id = "ep01"
+scene_path = "res://scenes/rooms/ep01_bathroom.tscn"
+width = 330.0
+camera_top = 11.333333
+entries = Dictionary[String, Dictionary]({"default": {"x": 102.0, "flip_h": false}, "from_barracks": {"x": 102.0, "flip_h": false}, "from_study": {"x": 262.0, "flip_h": true}})
+
+[node name="BATHROOM" type="Node2D"]
+script = ExtResource("res_3")
+definition = SubResource("definition")
+inventory_definitions = Array[ExtResource("res_0")]([SubResource("ep01_bathroom_mirror")])
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(0, 11.333333)
+centered = false
+texture = ExtResource("res_4")
+region_enabled = true
+region_rect = Rect2(304, 0, 330, 192)
+
+[node name="vent" type="Node2D" parent="."]
+position = Vector2(80, 32)
+script = ExtResource("res_5")
+hotspot_id = "vent"
+hit_size = Vector2(32, 32)
+interaction_kind = "exit"
+examine_response = "ep01.bathroom.s400"
+destination_room = "ep01_barracks"
+destination_entry = "from_bathroom"
+interaction_response = ""
+
+[node name="Visual" type="Sprite2D" parent="vent"]
+texture = ExtResource("res_6")
+centered = false
+
+[node name="water" type="Node2D" parent="."]
+position = Vector2(80, 144)
+script = ExtResource("res_7")
+hotspot_id = "water"
+hit_size = Vector2(28, 56)
+interaction_kind = "hand"
+examine_response = "ep01.bathroom.s401"
+interaction_response = "ep01.bathroom.s402"
+
+[node name="Visual" type="Sprite2D" parent="water"]
+texture = ExtResource("res_8")
+centered = false
+
+[node name="sink" type="Node2D" parent="."]
+position = Vector2(124, 144)
+script = ExtResource("res_7")
+hotspot_id = "sink"
+hit_size = Vector2(40, 56)
+interaction_kind = "hand"
+examine_response = "ep01.bathroom.s403"
+interaction_response = "ep01.cabin.s108"
+
+[node name="Visual" type="Sprite2D" parent="sink"]
+texture = ExtResource("res_9")
+centered = false
+
+[node name="mirror" type="Node2D" parent="."]
+position = Vector2(128, 84)
+script = ExtResource("res_10")
+hotspot_id = "mirror"
+hit_size = Vector2(32, 48)
+interaction_kind = "hand"
+examine_response = "ep01.bathroom.s404"
+pickup_response = "ep01.bathroom.s405"
+item_id = "ep01_bathroom_mirror"
+
+[node name="Visual" type="Sprite2D" parent="mirror"]
+texture = ExtResource("res_11")
+centered = false
+
+[node name="door" type="Node2D" parent="."]
+position = Vector2(228, 88)
+script = ExtResource("res_5")
+hotspot_id = "door"
+hit_size = Vector2(68, 112)
+interaction_kind = "exit"
+destination_room = "ep01_study"
+destination_entry = "from_bathroom"
+interaction_response = ""
+
+[node name="Visual" type="Sprite2D" parent="door"]
+texture = ExtResource("res_12")
+centered = false
+flip_h = true

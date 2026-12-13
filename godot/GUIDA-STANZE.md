@@ -489,3 +489,18 @@ La preparazione deve essere senza effetti. Le API sincrone GameState.combine() e
 Timer, AnimationPlayer, particelle e tween ambientali appartengono alla stanza. Crea i tween con create_tween() della stanza o di un suo nodo, mantenendo la modalità predefinita legata al nodo. Il menu disabilita il processo della stanza e sospende le velocità di animazioni ed emettitori. I nodi ambientali devono ereditare il process mode, senza impostarlo su Always. La rimozione della stanza elimina i suoi timer e tween.
 
 La suite `tests/legacy_capabilities_test.gd` prova i contratti con una stanza e una modalità tecniche, registrate solo nel processo del test. Copre caricamento v4, ingresso/ripristino, valori invalidi senza effetti parziali, pausa, cancellazione e coordinate. Le fixture sono escluse dal catalogo giocabile e non rappresentano stanze o enigmi portati.
+
+## Stanze originali di EP01
+
+Per le stanze 2-9 e il finale usare i file HTML e JS di ../_MATERIALE/exe_EP1/1899.
+Lo script ep01_room.gd raccoglie gli helper di episodio per dialoghi, avvicinamento,
+raccolte e scale. Le chiavi ep01.ambito.sNNN mantengono il numero del dizionario
+originale. I testi letterali degli script usano ep01.extra. Le descrizioni passate
+ad addObj sono testi d'inventario. I dati persistenti appartengono alla stanza che
+li modifica e le altre stanze li leggono per scegliere le varianti attive.
+
+RoomDefinition.camera_top indica la quota superiore dell'inquadratura prima della scala.
+Nelle stanze 2-9 vale 11.333333. Alla scala 3 i piedi di Churchill sono a Y 566
+come nella cabina, con 10 pixel di margine sul pannello alto 576. Il nodo Background
+ha la stessa Y di camera_top per mantenere la parete ferma. Oggetti, personaggi
+e aree cliccabili conservano le coordinate logiche originali.

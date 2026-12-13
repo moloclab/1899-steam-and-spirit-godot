@@ -5,12 +5,15 @@
 [ext_resource type="AudioStream" path="res://assets/audio/music/ep01/song1.mp3" id="music"]
 [ext_resource type="Texture2D" path="res://assets/graphics/ui/coin.png" id="secret_icon"]
 
+[ext_resource type="AudioStream" path="res://assets/audio/music/ep01/main.mp3" id="main_music"]
+
 [sub_resource type="Resource" id="definition"]
 script = ExtResource("episode_definition")
 episode_id = "ep01"
 initial_room = "ep01_cabin"
 initial_entry = "default"
 music = ExtResource("music")
+music_tracks = Dictionary[String, AudioStream]({"main": ExtResource("main_music")})
 ; L'icona della raccolta appartiene all'episodio, non alla UI condivisa.
 secret_icon = ExtResource("secret_icon")
 ; Quattro battute distinte come nell'apertura originale della cabina.

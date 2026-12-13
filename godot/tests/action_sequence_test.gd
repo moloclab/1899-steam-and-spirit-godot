@@ -66,7 +66,7 @@ func _run() -> void:
 	idle_actor.play("idle")
 	check(idle_actor.animation == &"idle" and idle_actor.is_playing(), "La posa idle narrativa riproduce la prima animazione")
 	for variant in ["idle", "idle_2"]:
-		check(idle_actor.sprite_frames.get_frame_count(variant) == 5 and idle_actor.sprite_frames.get_animation_speed(variant) == 6.0 and idle_actor.sprite_frames.get_animation_loop(variant), "Variante idle con cinque fotogrammi animati in loop: " + variant)
+		check(idle_actor.sprite_frames.get_frame_count(variant) == 5 and idle_actor.sprite_frames.get_animation_speed(variant) == 4.0 and idle_actor.sprite_frames.get_animation_loop(variant), "Variante idle con cinque fotogrammi animati in loop: " + variant)
 	idle_actor.free()
 	game = Main.instantiate()
 	root.add_child(game)

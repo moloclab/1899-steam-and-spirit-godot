@@ -338,5 +338,1425 @@
   "ep01.inventory.magnet.examine": {
     "it": "Una piccola calamita.",
     "en": "A small magnet."
+  },
+  "ep01.combo.s10052": {
+    "it": "Uhm no, preferisco un buon cubano Romeo y Julieta.",
+    "en": "Hum no, I prefer a good Cuban cigar Romeo y Julieta."
+  },
+  "ep01.combo.s10053": {
+    "it": "Uhm no, non voglio rovinare il cappello.",
+    "en": "Hum no, I don't want to ruin the hat."
+  },
+  "ep01.combo.s10054": {
+    "it": "Sono già impermeabili.",
+    "en": "They are already waterproof."
+  },
+  "ep01.combo.s10055": {
+    "it": "L'idea è corretta, ma non posso unirli così.",
+    "en": "The idea is good, but I can't join them in this way."
+  },
+  "ep01.combo.s10056": {
+    "it": "Non mi serve una bomba incendiaria.",
+    "en": "I don't need a fire bomb."
+  },
+  "ep01.combo.s10057": {
+    "it": "Meglio di no, anche se sarei tentato.",
+    "en": "Better not, even if I am tempted to do it."
+  },
+  "ep01.combo.s10058": {
+    "it": "Un paio di stivali zavorrati.",
+    "en": "A pair of weighted boots."
+  },
+  "ep01.combo.s10059": {
+    "it": "Ed ecco dei fantastici stivali zavorrati.",
+    "en": "Here is a pair of fantastic weighted boots."
+  },
+  "ep01.cabin.s106": {
+    "it": "Nulla che mi possa servire.",
+    "en": "Nothing useful."
+  },
+  "ep01.cabin.s108": {
+    "it": "Una sciacquata alla faccia non può che farmi bene.",
+    "en": "Some water in the face will help me."
+  },
+  "ep01.cabin.s115": {
+    "it": "E' l'interfono per comunicare con la altre parti del Leviathan.",
+    "en": "It's the intercom to communicate with the other parts of the Leviathan."
+  },
+  "ep01.corridor.s200": {
+    "it": "'Cabina Winston Churchill'",
+    "en": "'Winston Churchill's Cabin'"
+  },
+  "ep01.corridor.s201": {
+    "it": "Una scure di emergenza.",
+    "en": "An emergency axe."
+  },
+  "ep01.corridor.s202": {
+    "it": "La teca è chiusa.",
+    "en": "The case is closed."
+  },
+  "ep01.corridor.s203": {
+    "it": "Spenta è abbastanza inutile.",
+    "en": "Turned off it's pretty useless."
+  },
+  "ep01.corridor.s204": {
+    "it": "La teca è vuota.",
+    "en": "The case is empty."
+  },
+  "ep01.corridor.s205": {
+    "it": "La teca è già aperta.",
+    "en": "The case is already open."
+  },
+  "ep01.corridor.s206": {
+    "it": "'Apertura automatica in caso di incendio'",
+    "en": "'Automatic opening in case of fire'"
+  },
+  "ep01.corridor.s207": {
+    "it": "Un membro della truppa in pausa, credo.",
+    "en": "A crew member having a break, I think."
+  },
+  "ep01.corridor.s208": {
+    "it": "Non voglio essere ricordato come 'Il serial killer del Leviathan'.",
+    "en": "I don't want to be remembered as 'The serial killer of Leviathan'."
+  },
+  "ep01.corridor.s209": {
+    "it": "Chiusa.",
+    "en": "Closed."
+  },
+  "ep01.corridor.s210": {
+    "it": "'Cabina Lord Kelvin'",
+    "en": "'Lord Kelvin's Cabin'"
+  },
+  "ep01.corridor.s211": {
+    "it": "Un filo elettrico fissato al muro.",
+    "en": "An electric wire attached to the wall."
+  },
+  "ep01.corridor.s212": {
+    "it": "Il filo elettrico è tagliato in due.",
+    "en": "The electric wire is cut in two."
+  },
+  "ep01.corridor.s213": {
+    "it": "Una normale lampada elettrica di forma sferica.",
+    "en": "An ordinary light bulb. It has a spherical shape."
+  },
+  "ep01.corridor.s214": {
+    "it": "Perchè dovrei sfasciare il Leviathan?",
+    "en": "Why should I smash the Leviathan?"
+  },
+  "ep01.corridor.s215": {
+    "it": "Ehi! Potrei usare la lampada come elmo per la tenuta da palombaro.",
+    "en": "Hey! I could use the lamp as the diving helmet."
+  },
+  "ep01.corridor.s216": {
+    "it": "Ehi! Mi serve quella lampada!",
+    "en": "Hey! I need that lamp!"
+  },
+  "ep01.corridor.s217": {
+    "it": "La lampada è spenta.",
+    "en": "The lamp is turned off."
+  },
+  "ep01.corridor.s218": {
+    "it": "Un elmo da palombaro.",
+    "en": "A diving helmet."
+  },
+  "ep01.corridor.s219": {
+    "it": "La scala per il ponte superiore.",
+    "en": "The ladder to the upper deck."
+  },
+  "ep01.corridor.s220": {
+    "it": "La scala per il ponte inferiore.",
+    "en": "The ladder to the lower deck."
+  },
+  "ep01.corridor.s221": {
+    "it": "Mi offri una sigaretta?",
+    "en": "Can I have a cigarette?"
+  },
+  "ep01.corridor.s222": {
+    "it": "Mi dispiace, le ho finite.",
+    "en": "Sorry, I have no more."
+  },
+  "ep01.corridor.s223": {
+    "it": "Ne hai già una...",
+    "en": "You've got one already."
+  },
+  "ep01.corridor.s224": {
+    "it": "Certo, ecco.",
+    "en": "Of course."
+  },
+  "ep01.corridor.s225": {
+    "it": "Una semplice sigaretta.",
+    "en": "A normal cigarette."
+  },
+  "ep01.corridor.s226": {
+    "it": "Buondì!",
+    "en": "Good mornin'!"
+  },
+  "ep01.corridor.s227": {
+    "it": "Buongiorno Winston, l'ho sentita cantare ieri sera.",
+    "en": "Hello Winston, I heard you singing last night."
+  },
+  "ep01.corridor.s228": {
+    "it": "Beh...diciamo che è stata una serata movimentata.",
+    "en": "Well...we could say it was an eventful evening."
+  },
+  "ep01.corridor.s229": {
+    "it": "Gran bella voce comunque.",
+    "en": "Great voice anyway."
+  },
+  "ep01.corridor.s230": {
+    "it": "Ouch! E' incandescente. Devo spegnerla in qualche modo.",
+    "en": "Ouch! It's hot. I have to turn it off somehow."
+  },
+  "ep01.corridor.s231": {
+    "it": "Ok, vediamo di simulare un piccolo incendio.",
+    "en": "Ok, let's simulate a small fire."
+  },
+  "ep01.corridor.s232": {
+    "it": "Funziona! La teca si è aperta.",
+    "en": "It worked! The case is open."
+  },
+  "ep01.corridor.s233": {
+    "it": "E Winston Churchill vince una bella ascia nuova di zecca.",
+    "en": "And Winston Churchill wins a beautiful new axe."
+  },
+  "ep01.corridor.s234": {
+    "it": "Un'ascia ben affilata.",
+    "en": "A sharpened axe."
+  },
+  "ep01.corridor.s235": {
+    "it": "Se non trovi l'interruttore...",
+    "en": "If you can't find the switch..."
+  },
+  "ep01.corridor.s236": {
+    "it": "...usa l'accetta.",
+    "en": "...use the axe."
+  },
+  "ep01.corridor.s237": {
+    "it": "Certo non elegante, ma funzionale.",
+    "en": "Not certainly elegant, but functional."
+  },
+  "ep01.corridor.s238": {
+    "it": "Un improvvisato casco da palombaro.",
+    "en": "An improvised diving helmet."
+  },
+  "ep01.barracks.s300": {
+    "it": "Una presa d'aria.",
+    "en": "A vent."
+  },
+  "ep01.barracks.s301": {
+    "it": "Non so come raggiungerla.",
+    "en": "I don't know how to reach it."
+  },
+  "ep01.barracks.s302": {
+    "it": "L'armadietto personale di un soldato.",
+    "en": "A soldier's personal locker."
+  },
+  "ep01.barracks.s303": {
+    "it": "Chiuso.",
+    "en": "Locked."
+  },
+  "ep01.barracks.s304": {
+    "it": "Un paio di stivali di gomma.",
+    "en": "A pair of rubber boots."
+  },
+  "ep01.barracks.s305": {
+    "it": "Un normale letto a castello.",
+    "en": "A standard bunk bed."
+  },
+  "ep01.barracks.s306": {
+    "it": "Una divisa d'ordinanza da soldato del Leviathan.",
+    "en": "A Leviathan soldier's standard uniform."
+  },
+  "ep01.barracks.s307": {
+    "it": "Potrebbe servirmi.",
+    "en": "It could be useful."
+  },
+  "ep01.barracks.s308": {
+    "it": "Una divisa da soldato.",
+    "en": "A soldier's uniform."
+  },
+  "ep01.barracks.s309": {
+    "it": "Il segreto per diventare il re del poker.",
+    "en": "The trick to becoming the king of poker."
+  },
+  "ep01.barracks.s310": {
+    "it": "Mai svegliare un soldato senza una ragione.",
+    "en": "Never wake up a soldier without a reason."
+  },
+  "ep01.barracks.s311": {
+    "it": "Il soldato si è addormentato con le chiavi dell'armadietto in mano...",
+    "en": "The soldier fell asleep with the cabinet keys in his hand..."
+  },
+  "ep01.barracks.s312": {
+    "it": "Uhm, non posso rischiare di svegliarlo.",
+    "en": "Hum, I can't risk waking him up."
+  },
+  "ep01.barracks.s313": {
+    "it": "Le chiavi di un armadietto.",
+    "en": "The keys to a locker."
+  },
+  "ep01.barracks.s314": {
+    "it": "Prese!",
+    "en": "Got it!"
+  },
+  "ep01.barracks.s315": {
+    "it": "Un tavolino per giocare a carte.",
+    "en": "A table for playing cards."
+  },
+  "ep01.barracks.s316": {
+    "it": "Per sedersi ad un tavolo da gioco occorre essere invitati.",
+    "en": "You shouldn't sit at a card table without an invitation."
+  },
+  "ep01.barracks.s317": {
+    "it": "E' il capitano Harris! Credo si stia rilassando dopo il turno di notte.",
+    "en": "He's Captain Harris! I think he's relaxing after a night shift."
+  },
+  "ep01.barracks.s318": {
+    "it": "Sì, potrei usarlo per spiare le carte di Harris.",
+    "en": "Yes, I could use it to spy on Harris' cards."
+  },
+  "ep01.barracks.s319": {
+    "it": "Ho già ottenuto quello che mi serviva.",
+    "en": "I've already got what I needed."
+  },
+  "ep01.barracks.s320": {
+    "it": "Winston, che piacere. Le va una partitina?",
+    "en": "Nice to see you, Winston. Do you want to play?"
+  },
+  "ep01.barracks.s321": {
+    "it": "Perchè no?",
+    "en": "Why not?"
+  },
+  "ep01.barracks.s322": {
+    "it": "I miei fiammiferi contro le sue sigarette?",
+    "en": "My matches for your cigarettes?"
+  },
+  "ep01.barracks.s323": {
+    "it": "Oh! Bene bene...",
+    "en": "Very well..."
+  },
+  "ep01.barracks.s324": {
+    "it": "Prego Winston, si accomodi.",
+    "en": "Sit down, please."
+  },
+  "ep01.barracks.s325": {
+    "it": "Ecco le carte.",
+    "en": "Here are the cards."
+  },
+  "ep01.barracks.s326": {
+    "it": "Ha vinto lei Churchill!",
+    "en": "You won, Churchill!"
+  },
+  "ep01.barracks.s327": {
+    "it": "Diciamo che è stata fortuna.",
+    "en": "It was only luck."
+  },
+  "ep01.barracks.s328": {
+    "it": "Non faccia il modesto. Ecco la sua vincita.",
+    "en": "Don't be modest. Here is your reward."
+  },
+  "ep01.barracks.s329": {
+    "it": "Una scatola di fiammiferi.",
+    "en": "A matchbox."
+  },
+  "ep01.barracks.s330": {
+    "it": "Grazie, alla prossima Harris.",
+    "en": "Thank you, Harris...see you next time."
+  },
+  "ep01.barracks.s331": {
+    "it": "Con piacere, Winston.",
+    "en": "You're welcome, Winston."
+  },
+  "ep01.barracks.s332": {
+    "it": "Il capitano Harris.",
+    "en": "Captain Harris."
+  },
+  "ep01.barracks.s333": {
+    "it": "Diavolo!",
+    "en": "Hell!"
+  },
+  "ep01.barracks.s334": {
+    "it": "Ecco la sua sigaretta...",
+    "en": "Here is your cigarette..."
+  },
+  "ep01.barracks.s335": {
+    "it": "E' stato un piacere Winston.",
+    "en": "It was a pleasure playing with you, Winston."
+  },
+  "ep01.barracks.s336": {
+    "it": "Non lo batterò mai se non mi ingegno in qualche modo.",
+    "en": "I have to come up with something or I'll never beat him."
+  },
+  "ep01.barracks.s337": {
+    "it": "E' la prima volta che faccio il solletico a un uomo...",
+    "en": "It's the first time I tickled a man..."
+  },
+  "ep01.barracks.s338": {
+    "it": "Uhm...sì...così....",
+    "en": "Hmm... yeah... so...."
+  },
+  "ep01.barracks.s339": {
+    "it": "...e spero anche l'ultima.",
+    "en": "...and the last, I hope."
+  },
+  "ep01.barracks.s340": {
+    "it": "L'importante è che abbia funzionato.",
+    "en": "The important thing is that it worked."
+  },
+  "ep01.barracks.s341": {
+    "it": "Posso usare i ripiani dell'armadietto come una scala.",
+    "en": "I can use the cabinet shelves as a ladder."
+  },
+  "ep01.barracks.s342": {
+    "it": "Spero che Harris non se ne accorga.",
+    "en": "I hope Harris doesn't notice it."
+  },
+  "ep01.barracks.s343": {
+    "it": "Con quello specchio alle sue spalle batterlo non sarà un problema.",
+    "en": "With the mirror behind him, beating him will not be a problem."
+  },
+  "ep01.barracks.s344": {
+    "it": "Non ne capisco il senso.",
+    "en": "I don't understand the meaning."
+  },
+  "ep01.barracks.s345": {
+    "it": "Uhm, non credo sia la sua chiave.",
+    "en": "Hum, I don't think it's the right key."
+  },
+  "ep01.barracks.s346": {
+    "it": "Aperto!",
+    "en": "Open!"
+  },
+  "ep01.bathroom.s400": {
+    "it": "Una presa d'aria, salendo sul water dovrei riuscire a raggiungerla.",
+    "en": "A vent, I should be able to reach it by getting on the lavatory."
+  },
+  "ep01.bathroom.s401": {
+    "it": "Un pensatoio in ceramica.",
+    "en": "A thinking-seat."
+  },
+  "ep01.bathroom.s402": {
+    "it": "Non ne sento un grosso bisogno...",
+    "en": "I don't need it."
+  },
+  "ep01.bathroom.s403": {
+    "it": "Un normale lavandino.",
+    "en": "An ordinary sink."
+  },
+  "ep01.bathroom.s404": {
+    "it": "Uno specchio.",
+    "en": "A mirror."
+  },
+  "ep01.bathroom.s405": {
+    "it": "Meglio prenderlo, non vorrei rischiare di specchiarmi per sbaglio.",
+    "en": "Better to take it, I don't want to accidentally see myself in a mirror."
+  },
+  "ep01.bathroom.s406": {
+    "it": "Un normale specchio.",
+    "en": "An ordinary mirror."
+  },
+  "ep01.study.s500": {
+    "it": "La porta per il bagno personale di Lord Kelvin.",
+    "en": "The door to Lord Kelvin's private bathroom."
+  },
+  "ep01.study.s501": {
+    "it": "Una elegante libreria in ebano.",
+    "en": "An elegant ebony bookshelf."
+  },
+  "ep01.study.s502": {
+    "it": "Una piccola cassaforte.",
+    "en": "A small safe."
+  },
+  "ep01.study.s503": {
+    "it": "Chiusa, ovviamente.",
+    "en": "It's closed, of course."
+  },
+  "ep01.study.s504": {
+    "it": "Un vasetto con un composto indefinito al suo interno.",
+    "en": "A jar with an indefinite compound inside."
+  },
+  "ep01.study.s505": {
+    "it": "C'è un'etichetta: 'Composto Bitumoso M27780. Brevetto depositato nr.5976'",
+    "en": "There is a label: 'Bituminous Compound M27780. Patent nr.5976'"
+  },
+  "ep01.study.s506": {
+    "it": "Un composto bitumoso.",
+    "en": "A bituminous compound."
+  },
+  "ep01.study.s507": {
+    "it": "A volte mi stupisco di quanti libri noiosi siano stati scritti.",
+    "en": "Sometimes I wonder how many boring books have been written."
+  },
+  "ep01.study.s508": {
+    "it": "Credo occorra aspettare ancora una trentina d'anni.",
+    "en": "I believe we have to wait about thirty years yet."
+  },
+  "ep01.study.s509": {
+    "it": "'Ingegneria nautica': collana in sei volumi.",
+    "en": "'Marine Engineering': six-volume series."
+  },
+  "ep01.study.s510": {
+    "it": "Un modellino in scala del Leviathan.",
+    "en": "A Leviathan scale model."
+  },
+  "ep01.study.s511": {
+    "it": "Un soprammobile in bronzo.",
+    "en": "A bronze ornament."
+  },
+  "ep01.study.s512": {
+    "it": "Un anonimo dipinto ad olio.",
+    "en": "An anonymous oil painting."
+  },
+  "ep01.study.s513": {
+    "it": "La scrivania di lavoro di Lord Kelvin.",
+    "en": "Lord Kelvin's desk."
+  },
+  "ep01.study.s514": {
+    "it": "Libri di botanica.",
+    "en": "Botanical books."
+  },
+  "ep01.study.s515": {
+    "it": "Ehi! C'era un foglietto sotto il cappello. Dice 'posizione geografica attuale.'",
+    "en": "Hey! There was a piece of paper under the hat. It says 'current location'."
+  },
+  "ep01.study.s516": {
+    "it": "Il cappello di Lord Kelvin.",
+    "en": "Lord Kelvin's hat."
+  },
+  "ep01.study.s517": {
+    "it": "Ho sempre desiderato un cappello a cilindro.",
+    "en": "I've always wanted a top hat."
+  },
+  "ep01.study.s518": {
+    "it": "Il cappello a cilindro di Lord Kelvin.",
+    "en": "Lord Kelvin's top hat."
+  },
+  "ep01.study.s519": {
+    "it": "Meglio di no. Non dovrei nemmeno essere qui.",
+    "en": "Better not. I shouldn't be here."
+  },
+  "ep01.study.s520": {
+    "it": "Una planisfero collegato al geoscopio.",
+    "en": "A world map linked to a geoscope."
+  },
+  "ep01.study.s521": {
+    "it": "L'indicatore della posizione definita sul geoscopio.",
+    "en": "The position indicator defined on the geoscope."
+  },
+  "ep01.study.s522": {
+    "it": "E' un geoscopio, serve a determinare posizioni geografiche.",
+    "en": "It's a geoscope. It's used to determine geographic locations."
+  },
+  "ep01.study.s523": {
+    "it": "Ho visto Lord Kelvin utilizzarlo un paio di volte, non è difficile.",
+    "en": "I saw Lord Kelvin using it a couple of times, it's not difficult."
+  },
+  "ep01.study.s524": {
+    "it": "Una manopola che controlla la latitudine dell'indicatore.",
+    "en": "A knob to control the latitude of the indicator."
+  },
+  "ep01.study.s525": {
+    "it": "Una manopola che controlla la longitudine dell'indicatore.",
+    "en": "A knob to control the longitude of the indicator."
+  },
+  "ep01.study.s526": {
+    "it": "Credo riporti al corridoio.",
+    "en": "It leads back to the hallway, I guess."
+  },
+  "ep01.study.s527": {
+    "it": "Ma che Diav...",
+    "en": "What the he.."
+  },
+  "ep01.study.s528": {
+    "it": "La cassaforte era collegata al geoscopio...",
+    "en": "The safe was connected to the geoscope..."
+  },
+  "ep01.study.s529": {
+    "it": "Ho già aperto la cassaforte.",
+    "en": "I have already opened the safe."
+  },
+  "ep01.study.s530": {
+    "it": "Magari si riferisce al geoscopio.",
+    "en": "Maybe it refers to the geoscope."
+  },
+  "ep01.lower_deck.s600": {
+    "it": "'Sala Missioni'",
+    "en": "'Mission Room'"
+  },
+  "ep01.lower_deck.s601": {
+    "it": "'Cucine'",
+    "en": "'Kitchen'"
+  },
+  "ep01.laboratory.s700": {
+    "it": "Un macchinario per controllare le capsule di eiezione presumo.",
+    "en": "A machine to control the ejection capsules, I guess."
+  },
+  "ep01.laboratory.s701": {
+    "it": "Il Dottor Cook, ingegnere capo del Leviathan.",
+    "en": "Dr. Cook, Leviathan's chief engineer."
+  },
+  "ep01.laboratory.s702": {
+    "it": "Potrebbero andare bene, ma non sono zavorrati.",
+    "en": "It could work, if they are weighted."
+  },
+  "ep01.laboratory.s703": {
+    "it": "Potrebbe andare bene come tuta, ma non è impermeabile.",
+    "en": "It could work as a tracksuit, but it isn't waterproof."
+  },
+  "ep01.laboratory.s704": {
+    "it": "No, grazie.",
+    "en": "No, thanks."
+  },
+  "ep01.laboratory.s705": {
+    "it": "Una capsula di eiezione per missioni in esterno.",
+    "en": "A ejection capsule for outside missions."
+  },
+  "ep01.laboratory.s706": {
+    "it": "Una valvola per regolare il livello di acqua nella capsula.",
+    "en": "A valve to regulate the water level in the capsule."
+  },
+  "ep01.laboratory.s707": {
+    "it": "L'acqua si è trasferita nella capsula 5.",
+    "en": "The water moved into capsule 5."
+  },
+  "ep01.laboratory.s708": {
+    "it": "Credo serva per sigillare la capsula.",
+    "en": "It's used to seal the capsule, I guess."
+  },
+  "ep01.laboratory.s709": {
+    "it": "L'acqua si è trasferita nelle capsule 3 e 5.",
+    "en": "The water moved into capsules 3 and 5."
+  },
+  "ep01.laboratory.s710": {
+    "it": "L'acqua si è trasferita nelle capsule 1 e 4.",
+    "en": "The water moved into capsules 1 and 4."
+  },
+  "ep01.laboratory.s711": {
+    "it": "L'acqua si è trasferita nella capsula 2.",
+    "en": "The water moved into capsule 2."
+  },
+  "ep01.laboratory.s712": {
+    "it": "L'acqua si è trasferita nelle capsule 3 e 4.",
+    "en": "The water moved into capsules 3 and 4."
+  },
+  "ep01.laboratory.s713": {
+    "it": "L'acqua nella capsula 2 è già al giusto livello.",
+    "en": "The water in capsule 2 is already at the right level."
+  },
+  "ep01.laboratory.s714": {
+    "it": "Finalmente! L'acqua sembra essere al giusto livello.",
+    "en": "Finally! The water seems to be at the right level."
+  },
+  "ep01.laboratory.s715": {
+    "it": "Buongiorno Cook!!",
+    "en": "Good morning Cook!!"
+  },
+  "ep01.laboratory.s716": {
+    "it": "Buongiorno.",
+    "en": "Good morning."
+  },
+  "ep01.laboratory.s717": {
+    "it": "Credo di avere un incarico importante da compiere.",
+    "en": "I think I have an important task to accomplish."
+  },
+  "ep01.laboratory.s718": {
+    "it": "Ha un documento di missione?",
+    "en": "Have you got a mission report?"
+  },
+  "ep01.laboratory.s719": {
+    "it": "Ehm no, ma sono Winston Churchill!",
+    "en": "Hem no, I haven't, but my name is Winston Churchill!"
+  },
+  "ep01.laboratory.s720": {
+    "it": "Per me potrebbe essere anche la Regina in persona.",
+    "en": "You could be the Queen herself."
+  },
+  "ep01.laboratory.s721": {
+    "it": "Nessun documento, nessuna missione.",
+    "en": "No document, no mission."
+  },
+  "ep01.laboratory.s722": {
+    "it": "Sì, eccolo qui.",
+    "en": "Yes, here it is."
+  },
+  "ep01.laboratory.s723": {
+    "it": "Molto bene, sembra tutto in regola.",
+    "en": "Very well, it seems in order."
+  },
+  "ep01.laboratory.s724": {
+    "it": "Ora mi ascolti attentamente Churchill.",
+    "en": "Now listen carefully to me Churchill."
+  },
+  "ep01.laboratory.s725": {
+    "it": "Prima di tutto occorre regolare la capsula 2, da cui lascerà il Leviathan.",
+    "en": "First you need to adjust capsule 2, from which you will leave the Leviathan."
+  },
+  "ep01.laboratory.s726": {
+    "it": "L'acqua deve raggiungere esattamente il livello della tacca.",
+    "en": "The water must exactly reach the mark."
+  },
+  "ep01.laboratory.s727": {
+    "it": "Perfetto, la capsula è pronta.",
+    "en": "Perfect, the capsule is ready."
+  },
+  "ep01.laboratory.s728": {
+    "it": "Ora, le occorre un'attrezzatura da palombaro.",
+    "en": "Now, you need diving equipment."
+  },
+  "ep01.laboratory.s729": {
+    "it": "Le occorre un elmo trasparente. ",
+    "en": "You need a transparent helmet."
+  },
+  "ep01.laboratory.s730": {
+    "it": "Le occorre una tuta impermeabilizzata.",
+    "en": "You need a waterproof suit."
+  },
+  "ep01.laboratory.s731": {
+    "it": "Le occorre un paio di stivali zavorrati.",
+    "en": "You need a pair of weighted boots."
+  },
+  "ep01.laboratory.s732": {
+    "it": "Al resto penserò io.",
+    "en": "I'll do the rest."
+  },
+  "ep01.laboratory.s733": {
+    "it": "Ehi! Cosa crede di fare?",
+    "en": "Hey! What are you planning to do?"
+  },
+  "ep01.laboratory.s734": {
+    "it": "Molto bene Winston.",
+    "en": "Very well Winston."
+  },
+  "ep01.laboratory.s735": {
+    "it": "E cosa dovrei farci?",
+    "en": "And what should I do about it?"
+  },
+  "ep01.laboratory.s736": {
+    "it": "L'attrezzatura è completa.",
+    "en": "The equipment is complete."
+  },
+  "ep01.laboratory.s737": {
+    "it": "Possiamo dare inizio all'operazione 'Madagascar'.",
+    "en": "Let's start the Madagascar Operation."
+  },
+  "ep01.laboratory.s739": {
+    "it": "Le farò una confidenza Winston.",
+    "en": "I'll tell you a secret Winston."
+  },
+  "ep01.laboratory.s740": {
+    "it": "Temo ci sia un sabotatore a bordo.",
+    "en": "I fear there is a saboteur on board."
+  },
+  "ep01.laboratory.s741": {
+    "it": "Cosa glielo fa pensare?",
+    "en": "What makes you think so?"
+  },
+  "ep01.laboratory.s742": {
+    "it": "Sono sparite tutte le attrezzature da palombaro presenti sul Leviathan.",
+    "en": "All diving equipment on the Leviathan is gone."
+  },
+  "ep01.laboratory.s743": {
+    "it": "Un collezionista eccentrico?",
+    "en": "An eccentric collector?"
+  },
+  "ep01.laboratory.s744": {
+    "it": "Peggio, qualcuno non vuole che questa missione vada a buon fine.",
+    "en": "Worse, someone doesn't want that this mission to reach it's goal."
+  },
+  "ep01.laboratory.s745": {
+    "it": "Questo significa che devo farmela a nuoto fino ad Algeri?",
+    "en": "This means I have to swim to Algiers?"
+  },
+  "ep01.laboratory.s746": {
+    "it": "Sarebbe troppo rischioso. Deve assemblare un'attrezzatura di fortuna.",
+    "en": "It would be too risky. You have to assemble an equipment of luck."
+  },
+  "ep01.kitchen.s800": {
+    "it": "Un set di padelle.",
+    "en": "A set of pans."
+  },
+  "ep01.kitchen.s801": {
+    "it": "Un grosso lavandino.",
+    "en": "A large sink."
+  },
+  "ep01.kitchen.s802": {
+    "it": "Un mobiletto sotto il lavandino.",
+    "en": "A cabinet under the sink."
+  },
+  "ep01.kitchen.s803": {
+    "it": "Un semplice mobile da cucina.",
+    "en": "An ordinary kitchen cabinet."
+  },
+  "ep01.kitchen.s804": {
+    "it": "Dei contenitori di porcellana.",
+    "en": "Some porcelain containers."
+  },
+  "ep01.kitchen.s805": {
+    "it": "Un bricco per il caffè.",
+    "en": "A coffee pot."
+  },
+  "ep01.kitchen.s806": {
+    "it": "Un paniere di uova.",
+    "en": "A basket of eggs."
+  },
+  "ep01.kitchen.s807": {
+    "it": "Perchè rompere le uova nel paniere?",
+    "en": "Hum, no."
+  },
+  "ep01.kitchen.s808": {
+    "it": "Un tubo di ghisa per la fuliggine. Sembra molto pesante.",
+    "en": "A cast-iron pipe for soot. It seems very heavy."
+  },
+  "ep01.kitchen.s809": {
+    "it": "Le due sezioni del tubo sono fissate al muro.",
+    "en": "The two pipe sections are attached to the wall."
+  },
+  "ep01.kitchen.s810": {
+    "it": "Sì, potrei usare i tubi di ghisa per zavorrare gli stivali.",
+    "en": "Yes, I could use the cast iron pipes as ballast for boots."
+  },
+  "ep01.kitchen.s811": {
+    "it": "Un tempo era un tubo di ghisa per la fuliggine.",
+    "en": "Once it was a cast iron pipe for soot."
+  },
+  "ep01.kitchen.s812": {
+    "it": "'Pasticcio di manzo e rognone in crosta'. Uhm, non vedo l'ora...",
+    "en": "'Steak and Kidney pies'. Hum, I can't wait..."
+  },
+  "ep01.kitchen.s813": {
+    "it": "Ehi! Non ci pensare nemmeno. Non saprei come fare senza ricetta.",
+    "en": "Hey! Don't even think about it. I don't know how to do it without recipe."
+  },
+  "ep01.kitchen.s814": {
+    "it": "Sì, se volessi farmi uccidere dal cuoco.",
+    "en": "Yes, if I wanted to be killed by the cook."
+  },
+  "ep01.kitchen.s815": {
+    "it": "Potrei sostituirla, ma non con il documento di missione.",
+    "en": "I could replace it, but not with the mission report."
+  },
+  "ep01.kitchen.s816": {
+    "it": "'...tessuto in genere e materiale bitumoso. Portare a temperatura elevata...'",
+    "en": "'...fabric in general and bituminous material. Bring to a high temperature...'"
+  },
+  "ep01.kitchen.s817": {
+    "it": "Una cucina a carbone.",
+    "en": "A coal oven."
+  },
+  "ep01.kitchen.s818": {
+    "it": "Ahi! Scotta.",
+    "en": "Ouch! It burns."
+  },
+  "ep01.kitchen.s819": {
+    "it": "E' già accesa.",
+    "en": "It's already burning."
+  },
+  "ep01.kitchen.s820": {
+    "it": "Una pentola con uno strano intruglio dentro.",
+    "en": "A pot with a strange brew inside."
+  },
+  "ep01.kitchen.s821": {
+    "it": "Credo che salterò la cena.",
+    "en": "I think I'll skip dinner."
+  },
+  "ep01.kitchen.s822": {
+    "it": "E' Barker, più soldato che cuoco.",
+    "en": "He's Barker, more soldier than cook."
+  },
+  "ep01.kitchen.s823": {
+    "it": "Che profumino.",
+    "en": "What a lovely smell."
+  },
+  "ep01.kitchen.s824": {
+    "it": "Vero, se si segue la ricetta non si sbaglia mai.",
+    "en": "Right, if you follow the recipe you never go wrong."
+  },
+  "ep01.kitchen.s825": {
+    "it": "Sono, curioso. Cosa bolle in pentola?",
+    "en": "I'm curious. What's cooking?"
+  },
+  "ep01.kitchen.s826": {
+    "it": "Non lo so, seguo semplicemente la ricetta.",
+    "en": "I don't know, I simply follow the recipe."
+  },
+  "ep01.kitchen.s827": {
+    "it": "Non dovrebbe essere difficile far saltare le fascette.",
+    "en": "It should not be hard to blow up the clips."
+  },
+  "ep01.kitchen.s828": {
+    "it": "Due pesanti cilindri di ghisa.",
+    "en": "Two heavy cast iron cylinders."
+  },
+  "ep01.kitchen.s829": {
+    "it": "Una e due, perfetto.",
+    "en": "One and two, perfect."
+  },
+  "ep01.kitchen.s830": {
+    "it": "Barker, credo tu abbia lasciato il lavandino aperto.",
+    "en": "Barker, I think you have left the taps on."
+  },
+  "ep01.kitchen.s831": {
+    "it": "Dici?",
+    "en": "What are you saying?"
+  },
+  "ep01.kitchen.s832": {
+    "it": "La mano è più veloce dell'occhio.",
+    "en": "The hand is faster than eye."
+  },
+  "ep01.kitchen.s833": {
+    "it": "Non mi sembra.",
+    "en": "I don't think."
+  },
+  "ep01.kitchen.s834": {
+    "it": "Scusa, devo essermi sbagliato.",
+    "en": "Sorry, I must be wrong."
+  },
+  "ep01.kitchen.s835": {
+    "it": "Perchè dovrei farlo?",
+    "en": "Why should I do that?"
+  },
+  "ep01.kitchen.s836": {
+    "it": "Ehi! Quell'ingrediente non c'è nella ricetta.",
+    "en": "Hey! That ingredient is not in the recipe."
+  },
+  "ep01.kitchen.s837": {
+    "it": "A me sembra di sì.",
+    "en": "I think so."
+  },
+  "ep01.kitchen.s838": {
+    "it": "Fammi controllare.",
+    "en": "Let me check."
+  },
+  "ep01.kitchen.s839": {
+    "it": "Diavolo, hai ragione. Me ne stavo dimenticando.",
+    "en": "Hell, you're right. I've forgotten it."
+  },
+  "ep01.kitchen.s840": {
+    "it": "Grazie Winston.",
+    "en": "Thank you Winston."
+  },
+  "ep01.kitchen.s841": {
+    "it": "Dovere.",
+    "en": "Just doing my duty."
+  },
+  "ep01.kitchen.s842": {
+    "it": "Una tuta impermeabile.",
+    "en": "A Waterproof suit."
+  },
+  "ep01.kitchen.s843": {
+    "it": "Un filo d'olio e la tuta impermeabile 'fai da te' è servita.",
+    "en": "A little oil and the waterproof suit 'DIY' is served."
+  },
+  "ep01.kitchen.s844": {
+    "it": "Non lo assaggerei nemmeno sotto tortura.",
+    "en": "I'll never taste it, not even under torture."
+  },
+  "ep01.bridge.s900": {
+    "it": "Un macchinario di controllo del Leviathian presumo.",
+    "en": "A Leviathan control panel, I guess."
+  },
+  "ep01.bridge.s901": {
+    "it": "Un tecnico di cui non ricordo il nome.",
+    "en": "A technician...I can't remember his name."
+  },
+  "ep01.bridge.s902": {
+    "it": "Sembra molto occupato.",
+    "en": "He seems very busy."
+  },
+  "ep01.bridge.s903": {
+    "it": "La costa dista alcune centinaia di iarde.",
+    "en": "The coast is a few hundred yards away."
+  },
+  "ep01.bridge.s904": {
+    "it": "Un elegante tavolino.",
+    "en": "An elegant table."
+  },
+  "ep01.bridge.s905": {
+    "it": "'Ingegneria nautica Vol.2: Impermeabilità'. Interessante.",
+    "en": "'Marine Engineering Vol.2: Impermeability'. Interesting."
+  },
+  "ep01.bridge.s906": {
+    "it": "Il the di Lord Kelvin. So che darebbe di matto se non lo trovasse più.",
+    "en": "Lord Kelvin's tea. I think he would go crazy if he can't find it anymore."
+  },
+  "ep01.bridge.s907": {
+    "it": "Non credo riuscirei a prenderla senza farmi notare.",
+    "en": "I don't think I could take it without him finding me out."
+  },
+  "ep01.bridge.s908": {
+    "it": "Il cappello di Lord Kelvin.",
+    "en": "Lord Kelvin's hat."
+  },
+  "ep01.bridge.s909": {
+    "it": "Dopo tanta fatica perchè dovrei riprenderlo?",
+    "en": "After so much hard work why should I take it again?"
+  },
+  "ep01.bridge.s910": {
+    "it": "La postazione di comando del Leviathan.",
+    "en": "The Leviathan command console."
+  },
+  "ep01.bridge.s911": {
+    "it": "Lord Kelvin in persona.",
+    "en": "Lord Kelvin himself."
+  },
+  "ep01.bridge.s912": {
+    "it": "Perchè privare il mondo di un detestabile genio.",
+    "en": "Why should the world be deprived of an obnoxious genius?"
+  },
+  "ep01.bridge.s913": {
+    "it": "Uhm, sarebbe come una confessione di furto.",
+    "en": "Hum, it's like a confession of theft."
+  },
+  "ep01.bridge.s914": {
+    "it": "Non saprei chi chiamare.",
+    "en": "I don't know whom to call."
+  },
+  "ep01.bridge.s915": {
+    "it": "Una guardia.",
+    "en": "A guard."
+  },
+  "ep01.bridge.s916": {
+    "it": "Non posso, sono in servizio.",
+    "en": "I can't, I'm on duty."
+  },
+  "ep01.bridge.s917": {
+    "it": "Un tecnico, Moore mi pare, o Morris.",
+    "en": "A technician, Moore or Morris, I think."
+  },
+  "ep01.bridge.s918": {
+    "it": "Il timone del Leviathan.",
+    "en": "The Leviathan rudder."
+  },
+  "ep01.bridge.s919": {
+    "it": "Credo che quelle leve controllino i motori.",
+    "en": "I think those levers control the engines."
+  },
+  "ep01.bridge.s920": {
+    "it": "Le sembrerà strano, ma sono esattamente dove devono essere.",
+    "en": "It may seem strange, but they are exactly where they should be."
+  },
+  "ep01.bridge.s921": {
+    "it": "Il Capitano di vascello.",
+    "en": "The ship's Captain."
+  },
+  "ep01.bridge.s922": {
+    "it": "Buongiorno soldato.",
+    "en": "Good morning, soldier."
+  },
+  "ep01.bridge.s923": {
+    "it": "Guardiamarina specializzata Clarke ai suoi ordini, Signore.",
+    "en": "Specialized midshipman Clarke under your command, Sir."
+  },
+  "ep01.bridge.s924": {
+    "it": "Riposo soldato. Qual è la sua specializzazione Clarke?",
+    "en": "Rest soldier. What is your specialization Clarke?"
+  },
+  "ep01.bridge.s925": {
+    "it": "Far saltare le cervella ai mangia-lumache, Signore.",
+    "en": "Blowing up Froggies' brains."
+  },
+  "ep01.bridge.s926": {
+    "it": "Quanto amo il sottile umorismo inglese.",
+    "en": "I love the subtle British humor."
+  },
+  "ep01.bridge.s927": {
+    "it": "Quando un uomo con un'ascia...",
+    "en": "When a man with an axe..."
+  },
+  "ep01.bridge.s928": {
+    "it": "...incontra un uomo col fucile...",
+    "en": "...meets a man with a gun..."
+  },
+  "ep01.bridge.s929": {
+    "it": "...quello con l'ascia è un uomo morto.",
+    "en": "...the one with the axe is a dead man."
+  },
+  "ep01.bridge.s930": {
+    "it": "Buongiorno Capitano.",
+    "en": "Good morning Captain."
+  },
+  "ep01.bridge.s931": {
+    "it": "Vedo terra all'orizzonte, Capitano.",
+    "en": "I see the land on the horizon, Captain."
+  },
+  "ep01.bridge.s932": {
+    "it": "Come lei sicuramente saprà, avendo letto il documento missione, si tratta di Algeri.",
+    "en": "If you have read the mission briefing, you would surely know that is Algiers."
+  },
+  "ep01.bridge.s933": {
+    "it": "Oh sì certo, volevo solamente una conferma.",
+    "en": "Oh yeah sure, I just wanted a confirmation."
+  },
+  "ep01.bridge.s934": {
+    "it": "Professor Kelvin.",
+    "en": "Professor Kelvin."
+  },
+  "ep01.bridge.s935": {
+    "it": "Il grande Winston Churchill ci onora con la sua presenza.",
+    "en": "The great Winston Churchill honors us with his presence."
+  },
+  "ep01.bridge.s936": {
+    "it": "Lei è troppo buono, signore.",
+    "en": "You're too good, Lord."
+  },
+  "ep01.bridge.s937": {
+    "it": "Io sono sarcastico e lei è in ritardo, Winston.",
+    "en": "I am sarcastic and you are late, Winston."
+  },
+  "ep01.bridge.s938": {
+    "it": "D'altra parte, conoscendola, la cosa non mi stupisce.",
+    "en": "On the other hand, knowing you, it doesn't surprise me."
+  },
+  "ep01.bridge.s939": {
+    "it": "Ma lasciamo da parte le ovvietà.",
+    "en": "But leaving aside the obvious."
+  },
+  "ep01.bridge.s940": {
+    "it": "Il dottor Cook la sta aspettando in sala missioni.",
+    "en": "Dr. Cook is waiting for you in the mission room."
+  },
+  "ep01.bridge.s941": {
+    "it": "Al contrario di lei è una persona molto scrupolosa, le mostri questo pass.",
+    "en": "Unlike you, he's very scrupulous, show him this pass."
+  },
+  "ep01.bridge.s942": {
+    "it": "Ricevuto.",
+    "en": "Ok."
+  },
+  "ep01.bridge.s943": {
+    "it": "Il documento di missione.",
+    "en": "The mission briefing."
+  },
+  "ep01.bridge.s944": {
+    "it": "E' inutile che le ricordi l'importanza di questa missione.",
+    "en": "It's useless to remind you of the importance of this mission."
+  },
+  "ep01.bridge.s945": {
+    "it": "Sua Eccellenza la Regina Vittoria in persona si è raccomandata.",
+    "en": "Her Excellency, Queen Victoria herself is concerned about it."
+  },
+  "ep01.bridge.s946": {
+    "it": "La Regina e tutta la corte possono dormire sonni tranquilli.",
+    "en": "The Queen and her court can sleep soundly."
+  },
+  "ep01.bridge.s947": {
+    "it": "Vorrei poterlo credere.",
+    "en": "I wish I could believe that."
+  },
+  "ep01.bridge.s948": {
+    "it": "Raggiunga Algeri e trovi il nostro contatto sul posto.",
+    "en": "Go to Algiers and find our contact there."
+  },
+  "ep01.bridge.s949": {
+    "it": "Il tutto deve svolgersi nella più totale segretezza.",
+    "en": "Everything that takes place is for your eyes only."
+  },
+  "ep01.bridge.s950": {
+    "it": "Nulla deve intaccare i nostri rapporti diplomatici con la Francia.",
+    "en": "Nothing should undermine our diplomatic relations with France."
+  },
+  "ep01.bridge.s951": {
+    "it": "E che Dio salvi la regina!",
+    "en": "And may God save the Queen!"
+  },
+  "ep01.bridge.s952": {
+    "it": "Churchill! Cosa vuole ancora?",
+    "en": "Churchill! What do you want?"
+  },
+  "ep01.bridge.s953": {
+    "it": "Sto bevendo il mio the e niente deve infastidirmi.",
+    "en": "I'm drinking my tea and nothing should bother me."
+  },
+  "ep01.bridge.s954": {
+    "it": "Non mi annoi oltremodo con la sua presenza.",
+    "en": "Don't keep on bothering me with your presence."
+  },
+  "ep01.bridge.s955": {
+    "it": "Meglio lasciarlo alle sue disquisizioni.",
+    "en": "Better leave him to his disquisitions."
+  },
+  "ep01.bridge.s956": {
+    "it": "E' troppo rischioso: potrebbe girarsi da un momento all'altro.",
+    "en": "It's too risky: he could turn at any moment."
+  },
+  "ep01.bridge.s957": {
+    "it": "Churchill! Crede forse di poter prendere le mie cose?",
+    "en": "Churchill! Do you think you can take my stuff?"
+  },
+  "ep01.bridge.s958": {
+    "it": "E' solamente un prestito.",
+    "en": "It's only a loan."
+  },
+  "ep01.bridge.s959": {
+    "it": "Non se ne parla. E ad ogni modo dubito che ne capirebbe qualcosa.",
+    "en": "No way. However I doubt you can understand anything."
+  },
+  "ep01.bridge.s960": {
+    "it": "Quel libro mi serve. Devo trovare un modo per distrarlo.",
+    "en": "I need that book. I must find a way to distract him."
+  },
+  "ep01.bridge.s961": {
+    "it": "Ok, adesso posso prendermela con comodo.",
+    "en": "Ok, now I can take it easily."
+  },
+  "ep01.bridge.s962": {
+    "it": "Vediamo...",
+    "en": "Let's see..."
+  },
+  "ep01.bridge.s963": {
+    "it": "Questo no...",
+    "en": "This no..."
+  },
+  "ep01.bridge.s964": {
+    "it": "Questo neppure..",
+    "en": "This even..."
+  },
+  "ep01.bridge.s965": {
+    "it": "Ecco: 'Tessuti impermeabili e loro realizzazione'.",
+    "en": "Here, 'Waterproof fabrics and their implementation'."
+  },
+  "ep01.bridge.s966": {
+    "it": "...blabla... tuta ...blabla... bitume ...blabla... calore...",
+    "en": "...blah...suit...blah... bitumen...blah...heat..."
+  },
+  "ep01.bridge.s967": {
+    "it": "Prenderò solamente questa pagina.",
+    "en": "I'll take only this page."
+  },
+  "ep01.bridge.s968": {
+    "it": "Lord Kelvin non si accorgerà di nulla.",
+    "en": "Lord Kelvin will not notice anything."
+  },
+  "ep01.bridge.s969": {
+    "it": "La pagina descrive come impermeabilizzare i tessuti.",
+    "en": "The page describes how to waterproof fabrics."
+  },
+  "ep01.bridge.s970": {
+    "it": "Ho già preso quello che mi serviva.",
+    "en": "I already got what I needed."
+  },
+  "ep01.bridge.s971": {
+    "it": "Uhm no, in questo momento mi vedrebbe.",
+    "en": "Hum no, now he can see me."
+  },
+  "ep01.bridge.s972": {
+    "it": "Nascondiamo il the e vediamo cosa succede.",
+    "en": "Let's hide the tea and see what happens."
+  },
+  "ep01.bridge.s973": {
+    "it": "Mah?",
+    "en": "What?"
+  },
+  "ep01.bridge.s974": {
+    "it": "Per tutti gli illustri membri della Royal Navy!",
+    "en": "To all the distinguished members of the Royal Navy!"
+  },
+  "ep01.bridge.s975": {
+    "it": "Ero convinto di stare bevendo dell'ottimo the.",
+    "en": "I was sure I was drinking some excellent tea."
+  },
+  "ep01.bridge.s976": {
+    "it": "Eppure qui davanti vedo solamente il mio cappello...",
+    "en": "Yet here I see only my hat ..."
+  },
+  "ep01.bridge.s977": {
+    "it": "Tutto questo è oltraggioso, nonchè alquanto strano.",
+    "en": "This is outrageous, as well as a bit weird."
+  },
+  "ep01.bridge.s978": {
+    "it": "Signor Barker!",
+    "en": "Mr Barker!"
+  },
+  "ep01.bridge.s979": {
+    "it": "Lord Kelvin, comandi.",
+    "en": "Command from Lord Kelvin."
+  },
+  "ep01.bridge.s980": {
+    "it": "La pregherei gentilmente di prepararmi un the caldo.",
+    "en": "Could you make some hot tea, please."
+  },
+  "ep01.bridge.s981": {
+    "it": "Come desidera Lord Kelvin, ma mi servirebbe una ricetta da seguire.",
+    "en": "As you wish Lord Kelvin, but I need a recipe to follow."
+  },
+  "ep01.bridge.s982": {
+    "it": "Una ricetta? Per preparare un the?",
+    "en": "A recipe? To make tea?"
+  },
+  "ep01.bridge.s983": {
+    "it": "Esatto signore.",
+    "en": "That's right sir."
+  },
+  "ep01.bridge.s984": {
+    "it": "Bene, facciamo così: segua attentamente le mie istruzioni.",
+    "en": "Well, follow my instructions carefully."
+  },
+  "ep01.bridge.s985": {
+    "it": "Sono pronto signore.",
+    "en": "I'm ready sir."
+  },
+  "ep01.bridge.s986": {
+    "it": "Prenda un pentolino.",
+    "en": "Take a small saucepan."
+  },
+  "ep01.bridge.s987": {
+    "it": "Di che dimensione signore?",
+    "en": "What size sir?"
+  },
+  "ep01.bridge.s988": {
+    "it": "Circa 10 cm.",
+    "en": "About a hand."
+  },
+  "ep01.bridge.s989": {
+    "it": "...bla...bla...",
+    "en": "...blah...blah..."
+  },
+  "ep01.bridge.s990": {
+    "it": "Credo che rimarrà occupato per un po'.",
+    "en": "I think he will be busy for a while."
+  },
+  "ep01.finale.s1000": {
+    "it": "Peccato essersi addormentato leggendo il documento di missione.",
+    "en": "A pity I fell asleep reading the mission report."
+  },
+  "ep01.finale.s1001": {
+    "it": "Se ben ricordo una volta raggiunto il porto devo trovare il nostro infiltrato.",
+    "en": "If I remember correctly once I reach the harbour I have to find our infiltrator."
+  },
+  "ep01.finale.s1002": {
+    "it": "Probabilmente si sarà mimetizzato fra la gente del posto per non dare nell'occhio.",
+    "en": "Probably he disguised himself as a local not to attract attention."
+  },
+  "ep01.finale.s1003": {
+    "it": "Devo fare molta attenzione, Algeri è una roccaforte dell'esercito francese.",
+    "en": "I have to be very careful, Algiers is a stronghold of the French army."
+  },
+  "ep01.finale.s1004": {
+    "it": "Non credo mi accoglieranno a braccia aperte.",
+    "en": "I don't think I'll be welcomed with open arms."
+  },
+  "ep01.extra.0": {
+    "it": "zzz...",
+    "en": "zzz..."
+  },
+  "ep01.extra.1": {
+    "it": "Harris!",
+    "en": "Harris!"
+  },
+  "ep01.extra.2": {
+    "it": "......",
+    "en": "......"
+  },
+  "ep01.extra.3": {
+    "it": "...ronf...",
+    "en": "...snore..."
+  },
+  "ep01.extra.4": {
+    "it": "Click",
+    "en": "Click"
+  },
+  "ep01.extra.5": {
+    "it": "Churchill.",
+    "en": "Churchill."
+  },
+  "ep01.extra.6": {
+    "it": "Amen.",
+    "en": "Amen."
+  },
+  "ep01.extra.7": {
+    "it": "Professor Kelvin.",
+    "en": "Professor Kelvin."
+  },
+  "ep01.extra.8": {
+    "it": "Coppia!",
+    "en": "One pair!"
+  },
+  "ep01.extra.9": {
+    "it": "Doppia coppia!",
+    "en": "Two pairs!"
+  },
+  "ep01.extra.10": {
+    "it": "Tris!",
+    "en": "Three of a kind!"
+  },
+  "ep01.extra.11": {
+    "it": "Scala!",
+    "en": "Straight!"
+  },
+  "ep01.extra.12": {
+    "it": "Colore!",
+    "en": "Flush!"
+  },
+  "ep01.extra.13": {
+    "it": "Full!",
+    "en": "Full house!"
+  },
+  "ep01.extra.14": {
+    "it": "Poker!",
+    "en": "Four of a kind!"
+  },
+  "ep01.extra.15": {
+    "it": "Scala Reale!",
+    "en": "Royal flush!"
+  },
+  "ep01.inventory.cigarette.name": {
+    "it": "Sigaretta",
+    "en": "Cigarette"
+  },
+  "ep01.inventory.ax.name": {
+    "it": "Ascia",
+    "en": "Axe"
+  },
+  "ep01.inventory.helmet.name": {
+    "it": "Elmo da palombaro",
+    "en": "Diving helmet"
+  },
+  "ep01.inventory.cabinet_key_down.name": {
+    "it": "Chiave dell’armadietto",
+    "en": "Locker key"
+  },
+  "ep01.inventory.boots.name": {
+    "it": "Stivali",
+    "en": "Boots"
+  },
+  "ep01.inventory.suit.name": {
+    "it": "Tuta",
+    "en": "Suit"
+  },
+  "ep01.inventory.match_box.name": {
+    "it": "Fiammiferi",
+    "en": "Matches"
+  },
+  "ep01.inventory.mirror.name": {
+    "it": "Specchio",
+    "en": "Mirror"
+  },
+  "ep01.inventory.bitume.name": {
+    "it": "Bitume",
+    "en": "Bitumen"
+  },
+  "ep01.inventory.kelvin_hat.name": {
+    "it": "Cappello di Kelvin",
+    "en": "Kelvin’s hat"
+  },
+  "ep01.inventory.weights.name": {
+    "it": "Pesi",
+    "en": "Weights"
+  },
+  "ep01.inventory.heavy_boots.name": {
+    "it": "Stivali zavorrati",
+    "en": "Weighted boots"
+  },
+  "ep01.inventory.suit_waterproof.name": {
+    "it": "Tuta impermeabile",
+    "en": "Waterproof suit"
+  },
+  "ep01.inventory.mission_doc.name": {
+    "it": "Documento di missione",
+    "en": "Mission briefing"
+  },
+  "ep01.inventory.book_page.name": {
+    "it": "Pagina del libro",
+    "en": "Book page"
   }
 }

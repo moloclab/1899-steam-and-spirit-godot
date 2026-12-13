@@ -42,7 +42,52 @@ static func normalize(data: Variant) -> Dictionary:
 
 ## Dati degli enigmi dichiarati per ambito e campo. Le stanze future aggiungeranno qui i propri schemi.
 ## Ogni campo dichiara type, default e, per i numeri, min/max; enum limita le stringhe quando presente.
-const DATA := {}
+const DATA := {
+	"ep01_corridor": {
+		"case_open": {"type": "bool", "default": false},
+		"cut": {"type": "bool", "default": false},
+		"helmet_taken": {"type": "bool", "default": false}
+	},
+	"ep01_barracks": {
+		"talked": {"type": "bool", "default": false},
+		"won": {"type": "bool", "default": false},
+		"lost": {"type": "bool", "default": false},
+		"dropped": {"type": "bool", "default": false},
+		"unlocked": {"type": "bool", "default": false},
+		"mirror": {"type": "bool", "default": false},
+		"vent": {"type": "bool", "default": false}
+	},
+	"ep01_study": {
+		"open": {"type": "bool", "default": false},
+		"x": {"type": "int", "default": 548, "min": 508, "max": 676},
+		"y": {"type": "int", "default": 64, "min": 44, "max": 120}
+	},
+	"ep01_laboratory": {
+		"delivered": {"type": "bool", "default": false},
+		"searching": {"type": "bool", "default": false},
+		"helmet": {"type": "bool", "default": false},
+		"boots": {"type": "bool", "default": false},
+		"suit": {"type": "bool", "default": false},
+		"water1": {"type": "int", "default": 8, "min": 0, "max": 27},
+		"water2": {"type": "int", "default": 3, "min": 0, "max": 27},
+		"water3": {"type": "int", "default": 15, "min": 0, "max": 27},
+		"water4": {"type": "int", "default": 1, "min": 0, "max": 27},
+		"water5": {"type": "int", "default": 0, "min": 0, "max": 27}
+	},
+	"ep01_kitchen": {
+		"broken": {"type": "bool", "default": false},
+		"recipe": {"type": "bool", "default": false},
+		"bitumen": {"type": "bool", "default": false},
+		"suit": {"type": "bool", "default": false},
+		"finished": {"type": "bool", "default": false}
+	},
+	"ep01_bridge": {
+		"talked": {"type": "bool", "default": false},
+		"distracted": {"type": "bool", "default": false},
+		"page": {"type": "bool", "default": false},
+		"warned": {"type": "bool", "default": false}
+	}
+}
 
 ## Ogni partita riceve valori iniziali indipendenti dalle risorse condivise.
 static func data_defaults(schema: Dictionary = DATA) -> Dictionary:

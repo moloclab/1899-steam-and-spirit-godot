@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scenes/episodes/ep01/combo.gd" id="combo_script"]
 [ext_resource type="Script" path="res://scripts/data/combination_definition.gd" id="combination_recipe"]
@@ -11,6 +11,43 @@ consumed = Array[String](["ep01_cabin_feather", "ep01_cabin_magnet"])
 results = Array[String](["ep01_cabin_magnet_feather"])
 response_key = "ep01.inventory.magnet_feather.combine"
 
+[sub_resource type="Resource" id="recipe_10052"]
+script = ExtResource("combination_recipe")
+ingredients = Array[String](["ep01_corridor_cigarette", "ep01_barracks_match_box"])
+response_key = "ep01.combo.s10052"
+
+[sub_resource type="Resource" id="recipe_10053"]
+script = ExtResource("combination_recipe")
+ingredients = Array[String](["ep01_study_bitume", "ep01_study_kelvin_hat"])
+response_key = "ep01.combo.s10053"
+
+[sub_resource type="Resource" id="recipe_10054"]
+script = ExtResource("combination_recipe")
+ingredients = Array[String](["ep01_study_bitume", "ep01_barracks_boots"])
+response_key = "ep01.combo.s10054"
+
+[sub_resource type="Resource" id="recipe_10055"]
+script = ExtResource("combination_recipe")
+ingredients = Array[String](["ep01_study_bitume", "ep01_barracks_suit"])
+response_key = "ep01.combo.s10055"
+
+[sub_resource type="Resource" id="recipe_10056"]
+script = ExtResource("combination_recipe")
+ingredients = Array[String](["ep01_study_bitume", "ep01_barracks_match_box"])
+response_key = "ep01.combo.s10056"
+
+[sub_resource type="Resource" id="recipe_10057"]
+script = ExtResource("combination_recipe")
+ingredients = Array[String](["ep01_bridge_mission_doc", "ep01_barracks_match_box"])
+response_key = "ep01.combo.s10057"
+
+[sub_resource type="Resource" id="recipe_10059"]
+script = ExtResource("combination_recipe")
+ingredients = Array[String](["ep01_barracks_boots", "ep01_kitchen_weights"])
+consumed = Array[String](["ep01_barracks_boots", "ep01_kitchen_weights"])
+results = Array[String](["ep01_kitchen_heavy_boots"])
+response_key = "ep01.combo.s10059"
+
 [node name="COMBO" type="Node"]
 script = ExtResource("combo_script")
-combination_definitions = Array[ExtResource("combination_recipe")]([SubResource("magnet_feather_combination")])
+combination_definitions = Array[ExtResource("combination_recipe")]([SubResource("magnet_feather_combination"), SubResource("recipe_10052"), SubResource("recipe_10053"), SubResource("recipe_10054"), SubResource("recipe_10055"), SubResource("recipe_10056"), SubResource("recipe_10057"), SubResource("recipe_10059")])

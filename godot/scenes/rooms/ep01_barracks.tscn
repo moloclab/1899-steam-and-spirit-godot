@@ -1,0 +1,305 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="res_0"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/o_cabinet_key_down.png" id="res_1"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/o_boots.png" id="res_2"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/o_suit.png" id="res_3"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/o_match_box.png" id="res_4"]
+[ext_resource type="Script" path="res://scripts/data/room_definition.gd" id="res_5"]
+[ext_resource type="Script" path="res://scenes/rooms/ep01_barracks.gd" id="res_6"]
+[ext_resource type="Texture2D" uid="uid://cy14jfd1nm7vy" path="res://assets/graphics/ep01_cabin/background-room-wall-2.png" id="res_7"]
+[ext_resource type="Script" path="res://scripts/hotspots/hotspot.gd" id="res_8"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/vent.png" id="res_9"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/cabinet.png" id="res_10"]
+[ext_resource type="Script" path="res://scripts/hotspots/collectible.gd" id="res_11"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/boots.png" id="res_12"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/castle_bed.png" id="res_13"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/suit.png" id="res_14"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/mirror_trick.png" id="res_15"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/sleeper1.png" id="res_16"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/cabinet_key_down.png" id="res_17"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/sleeper2.png" id="res_18"]
+[ext_resource type="Script" path="res://scripts/hotspots/room_exit.gd" id="res_19"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_cabin/door_sub.png" id="res_20"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/game_table.png" id="res_21"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ep01_barracks/harris.png" id="res_22"]
+
+[sub_resource type="Resource" id="ep01_barracks_cabinet_key_down"]
+script = ExtResource("res_0")
+item_id = "ep01_barracks_cabinet_key_down"
+name_key = "ep01.inventory.cabinet_key_down.name"
+description_key = "ep01.barracks.s313"
+icon = ExtResource("res_1")
+collectible = true
+
+[sub_resource type="Resource" id="ep01_barracks_boots"]
+script = ExtResource("res_0")
+item_id = "ep01_barracks_boots"
+name_key = "ep01.inventory.boots.name"
+description_key = "ep01.barracks.s304"
+icon = ExtResource("res_2")
+collectible = true
+
+[sub_resource type="Resource" id="ep01_barracks_suit"]
+script = ExtResource("res_0")
+item_id = "ep01_barracks_suit"
+name_key = "ep01.inventory.suit.name"
+description_key = "ep01.barracks.s308"
+icon = ExtResource("res_3")
+collectible = true
+
+[sub_resource type="Resource" id="ep01_barracks_match_box"]
+script = ExtResource("res_0")
+item_id = "ep01_barracks_match_box"
+name_key = "ep01.inventory.match_box.name"
+description_key = "ep01.barracks.s329"
+icon = ExtResource("res_4")
+collectible = false
+
+[sub_resource type="Resource" id="definition"]
+script = ExtResource("res_5")
+room_id = "ep01_barracks"
+episode_id = "ep01"
+scene_path = "res://scenes/rooms/ep01_barracks.tscn"
+width = 980.0
+camera_top = 11.333333
+entries = Dictionary[String, Dictionary]({"default": {"x": 918.0, "flip_h": true}, "from_corridor": {"x": 918.0, "flip_h": true}, "from_bathroom": {"x": 62.0, "flip_h": false}})
+
+[node name="BARRACKS" type="Node2D"]
+script = ExtResource("res_6")
+definition = SubResource("definition")
+inventory_definitions = Array[ExtResource("res_0")]([SubResource("ep01_barracks_cabinet_key_down"), SubResource("ep01_barracks_boots"), SubResource("ep01_barracks_suit"), SubResource("ep01_barracks_match_box")])
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(0, 11.333333)
+centered = false
+texture = ExtResource("res_7")
+region_enabled = true
+region_rect = Rect2(0, 0, 980, 192)
+
+[node name="vent" type="Node2D" parent="."]
+position = Vector2(40, 32)
+script = ExtResource("res_8")
+hotspot_id = "vent"
+hit_size = Vector2(32, 32)
+interaction_kind = "hand"
+examine_response = "ep01.barracks.s300"
+interaction_response = "ep01.barracks.s301"
+
+[node name="Visual" type="Sprite2D" parent="vent"]
+texture = ExtResource("res_9")
+centered = false
+
+[node name="cabinet1" type="Node2D" parent="."]
+position = Vector2(40, 88)
+script = ExtResource("res_8")
+hotspot_id = "cabinet1"
+hit_size = Vector2(32, 112)
+interaction_kind = "hand"
+examine_response = "ep01.barracks.s302"
+interaction_response = "ep01.barracks.s303"
+
+[node name="Visual" type="Sprite2D" parent="cabinet1"]
+texture = ExtResource("res_10")
+centered = false
+
+[node name="boots" type="Node2D" parent="."]
+position = Vector2(48, 176)
+visible = false
+script = ExtResource("res_11")
+hotspot_id = "boots"
+hit_size = Vector2(20, 20)
+interaction_kind = "hand"
+examine_response = "ep01.barracks.s304"
+pickup_response = ""
+item_id = "ep01_barracks_boots"
+
+[node name="Visual" type="Sprite2D" parent="boots"]
+texture = ExtResource("res_12")
+centered = false
+
+[node name="cabinet2" type="Node2D" parent="."]
+position = Vector2(76, 88)
+script = ExtResource("res_8")
+hotspot_id = "cabinet2"
+hit_size = Vector2(32, 112)
+interaction_kind = "hand"
+examine_response = "ep01.barracks.s302"
+interaction_response = "ep01.barracks.s303"
+
+[node name="Visual" type="Sprite2D" parent="cabinet2"]
+texture = ExtResource("res_10")
+centered = false
+
+[node name="cabinet3" type="Node2D" parent="."]
+position = Vector2(112, 88)
+script = ExtResource("res_8")
+hotspot_id = "cabinet3"
+hit_size = Vector2(32, 112)
+interaction_kind = "hand"
+examine_response = "ep01.barracks.s302"
+interaction_response = "ep01.barracks.s303"
+
+[node name="Visual" type="Sprite2D" parent="cabinet3"]
+texture = ExtResource("res_10")
+centered = false
+
+[node name="castello1" type="Node2D" parent="."]
+position = Vector2(184, 84)
+script = ExtResource("res_8")
+hotspot_id = "castello1"
+hit_size = Vector2(140, 116)
+interaction_kind = "hand"
+examine_response = "ep01.barracks.s305"
+
+[node name="Visual" type="Sprite2D" parent="castello1"]
+texture = ExtResource("res_13")
+centered = false
+
+[node name="suit" type="Node2D" parent="."]
+position = Vector2(260, 100)
+script = ExtResource("res_11")
+hotspot_id = "suit"
+hit_size = Vector2(36, 20)
+interaction_kind = "hand"
+examine_response = "ep01.barracks.s306"
+pickup_response = "ep01.barracks.s307"
+item_id = "ep01_barracks_suit"
+
+[node name="Visual" type="Sprite2D" parent="suit"]
+texture = ExtResource("res_14")
+centered = false
+
+[node name="castello2" type="Node2D" parent="."]
+position = Vector2(532, 84)
+script = ExtResource("res_8")
+hotspot_id = "castello2"
+hit_size = Vector2(140, 116)
+interaction_kind = "hand"
+examine_response = "ep01.barracks.s305"
+
+[node name="Visual" type="Sprite2D" parent="castello2"]
+texture = ExtResource("res_13")
+centered = false
+
+[node name="mirrorTrick" type="Node2D" parent="."]
+position = Vector2(528, 88)
+visible = false
+script = ExtResource("res_8")
+hotspot_id = "mirrorTrick"
+hit_size = Vector2(8, 48)
+interaction_kind = "hand"
+examine_response = "ep01.barracks.s309"
+
+[node name="Visual" type="Sprite2D" parent="mirrorTrick"]
+texture = ExtResource("res_15")
+centered = false
+
+[node name="sleeper1" type="Node2D" parent="."]
+position = Vector2(556, 80)
+script = ExtResource("res_8")
+hotspot_id = "sleeper1"
+hit_size = Vector2(84, 40)
+interaction_kind = "hand"
+speaker_key = "common.speaker.sleeper1"
+examine_response = "ep01.extra.0"
+interaction_response = "ep01.barracks.s310"
+
+[node name="Visual" type="Sprite2D" parent="sleeper1"]
+texture = ExtResource("res_16")
+centered = false
+
+[node name="cabinetKey" type="Node2D" parent="."]
+position = Vector2(596, 112)
+script = ExtResource("res_8")
+hotspot_id = "cabinetKey"
+hit_size = Vector2(12, 16)
+interaction_kind = "hand"
+examine_response = "ep01.barracks.s311"
+interaction_response = "ep01.barracks.s312"
+
+[node name="Visual" type="Sprite2D" parent="cabinetKey"]
+texture = ExtResource("res_17")
+centered = false
+
+[node name="cabinetKeyDown" type="Node2D" parent="."]
+position = Vector2(596, 188)
+visible = false
+script = ExtResource("res_11")
+hotspot_id = "cabinetKeyDown"
+hit_size = Vector2(12, 16)
+interaction_kind = "hand"
+examine_response = "ep01.barracks.s313"
+pickup_response = "ep01.barracks.s314"
+item_id = "ep01_barracks_cabinet_key_down"
+
+[node name="Visual" type="Sprite2D" parent="cabinetKeyDown"]
+texture = ExtResource("res_17")
+centered = false
+
+[node name="castello3" type="Node2D" parent="."]
+position = Vector2(692, 84)
+script = ExtResource("res_8")
+hotspot_id = "castello3"
+hit_size = Vector2(140, 116)
+interaction_kind = "hand"
+examine_response = "ep01.barracks.s305"
+
+[node name="Visual" type="Sprite2D" parent="castello3"]
+texture = ExtResource("res_13")
+centered = false
+
+[node name="sleeper2" type="Node2D" parent="."]
+position = Vector2(716, 152)
+script = ExtResource("res_8")
+hotspot_id = "sleeper2"
+hit_size = Vector2(96, 16)
+interaction_kind = "hand"
+examine_response = "ep01.extra.0"
+interaction_response = "ep01.barracks.s310"
+
+[node name="Visual" type="Sprite2D" parent="sleeper2"]
+texture = ExtResource("res_18")
+centered = false
+
+[node name="door" type="Node2D" parent="."]
+position = Vector2(880, 84)
+script = ExtResource("res_19")
+hotspot_id = "door"
+hit_size = Vector2(76, 116)
+interaction_kind = "exit"
+destination_room = "ep01_corridor"
+destination_entry = "from_barracks"
+interaction_response = ""
+
+[node name="Visual" type="Sprite2D" parent="door"]
+texture = ExtResource("res_20")
+centered = false
+
+[node name="gameTable" type="Node2D" parent="."]
+position = Vector2(372, 160)
+z_index = 2
+script = ExtResource("res_8")
+hotspot_id = "gameTable"
+hit_size = Vector2(112, 40)
+interaction_kind = "hand"
+examine_response = "ep01.barracks.s315"
+interaction_response = "ep01.barracks.s316"
+
+[node name="Visual" type="Sprite2D" parent="gameTable"]
+texture = ExtResource("res_21")
+centered = false
+
+[node name="Harris" type="Node2D" parent="."]
+position = Vector2(456, 120)
+z_index = 2
+script = ExtResource("res_8")
+hotspot_id = "Harris"
+hit_size = Vector2(28, 80)
+interaction_kind = "mouth"
+speaker_key = "common.speaker.harris"
+examine_response = "ep01.barracks.s317"
+
+[node name="Visual" type="Sprite2D" parent="Harris"]
+texture = ExtResource("res_22")
+centered = false
