@@ -1,0 +1,148 @@
+﻿{
+    "assets/graphics/ep01_cabin/bottle.png":  [
+                                                  "scenes/rooms/ep01_cabin.tscn"
+                                              ],
+    "assets/graphics/ep01_corridor/man_hole.png":  [
+                                                       "scenes/rooms/ep01_corridor.tscn"
+                                                   ],
+    "assets/graphics/ep01_cabin/como-closed.png":  [
+                                                       "scenes/rooms/ep01_cabin.tscn"
+                                                   ],
+    "assets/graphics/ui/hover.png":  [
+                                         "scripts/game_ui.gd",
+                                         "scripts/world/room_manager.gd"
+                                     ],
+    "assets/graphics/ep01_corridor/wire_v.png":  [
+                                                     "scenes/rooms/ep01_corridor.tscn"
+                                                 ],
+    "assets/graphics/characters/churchill/churchill-standing-up.png":  [
+                                                                           "scenes/characters/churchill.tscn"
+                                                                       ],
+    "assets/graphics/ep01_cabin/map.png":  [
+                                               "scenes/rooms/ep01_cabin.tscn"
+                                           ],
+    "assets/graphics/ep01_corridor/lamp.png":  [
+                                                   "scenes/rooms/ep01_corridor.tscn"
+                                               ],
+    "assets/graphics/ui/cursors/cursor_magnifier_x2.png":  [
+                                                               "scripts/main.gd"
+                                                           ],
+    "assets/graphics/characters/churchill/churchill-back.png":  [
+                                                                    "scenes/characters/churchill.tscn"
+                                                                ],
+    "assets/graphics/ui/cursors/cursor_normal_x2.png":  [
+                                                            "scripts/main.gd"
+                                                        ],
+    "assets/graphics/ep01_cabin/oblo.png":  [
+                                                "scenes/rooms/ep01_cabin.tscn"
+                                            ],
+    "assets/graphics/ui/logo.png":  [
+                                        "scenes/start_screen.tscn"
+                                    ],
+    "assets/graphics/ep01_cabin/bed.png":  [
+                                               "scenes/rooms/ep01_cabin.tscn"
+                                           ],
+    "assets/graphics/ep01_corridor/label.png":  [
+                                                    "scenes/rooms/ep01_corridor.tscn"
+                                                ],
+    "assets/graphics/ep01_corridor/ax_box.png":  [
+                                                     "scenes/rooms/ep01_corridor.tscn"
+                                                 ],
+    "assets/graphics/ep01_corridor/stair.png":  [
+                                                    "scenes/rooms/ep01_corridor.tscn"
+                                                ],
+    "assets/graphics/ep01_cabin/inventory_bottle.png":  [
+                                                            "scenes/rooms/ep01_cabin.tscn"
+                                                        ],
+    "assets/graphics/characters/churchill/churchill-sit.png":  [
+                                                                   "scenes/characters/churchill.tscn"
+                                                               ],
+    "assets/graphics/ep01_cabin/como-opened.png":  [
+                                                       "scenes/rooms/ep01_cabin.tscn"
+                                                   ],
+    "assets/graphics/ep01_cabin/interphone.png":  [
+                                                      "scenes/rooms/ep01_cabin.tscn"
+                                                  ],
+    "assets/graphics/ui/option.png":  [
+                                          "scripts/game_ui.gd"
+                                      ],
+    "assets/graphics/ep01_corridor/corridor_background.png":  [
+                                                                  "scenes/rooms/ep01_corridor.tscn"
+                                                              ],
+    "assets/graphics/ui/inventory_frame-selected.png":  [
+                                                            "scripts/game_ui.gd"
+                                                        ],
+    "assets/graphics/ep01_cabin/interphone_tube.png":  [
+                                                           "scenes/rooms/ep01_cabin.tscn"
+                                                       ],
+    "assets/graphics/ep01_cabin/inventory_key.png":  [
+                                                         "scenes/rooms/ep01_cabin.tscn"
+                                                     ],
+    "assets/graphics/ep01_cabin/background-room-wall-2.png":  [
+                                                                  "scenes/rooms/ep01_cabin.tscn"
+                                                              ],
+    "assets/graphics/ui/panel_exit.png":  [
+                                              "scripts/action_menu.gd"
+                                          ],
+    "assets/graphics/ui/panel_mouth.png":  [
+                                               "scripts/action_menu.gd"
+                                           ],
+    "assets/graphics/ep01_cabin/feather.png":  [
+                                                   "scenes/rooms/ep01_cabin.tscn"
+                                               ],
+    "assets/graphics/ui/inventory_frame.png":  [
+                                                   "scripts/game_ui.gd"
+                                               ],
+    "assets/graphics/ep01_cabin/door_sub.png":  [
+                                                    "scenes/rooms/ep01_cabin.tscn",
+                                                    "scenes/rooms/ep01_corridor.tscn"
+                                                ],
+    "assets/graphics/ep01_cabin/map_magnet.png":  [
+                                                      "scenes/rooms/ep01_cabin.tscn"
+                                                  ],
+    "assets/graphics/characters/churchill/churchill-up.png":  [
+                                                                  "scenes/characters/churchill.tscn"
+                                                              ],
+    "assets/graphics/ep01_cabin/inventory_feather.png":  [
+                                                             "scenes/rooms/ep01_cabin.tscn"
+                                                         ],
+    "assets/graphics/ep01_corridor/r2_wire_h.png":  [
+                                                        "scenes/rooms/ep01_corridor.tscn"
+                                                    ],
+    "assets/graphics/ui/panel_combine.png":  [
+                                                 "scripts/action_menu.gd"
+                                             ],
+    "assets/graphics/ep01_cabin/inventory_magnet_feather.png":  [
+                                                                    "scenes/rooms/ep01_cabin.tscn"
+                                                                ],
+    "assets/graphics/characters/churchill/idle-1.png":  [
+                                                            "scenes/characters/churchill.tscn"
+                                                        ],
+    "assets/graphics/characters/churchill/churchill-walk.png":  [
+                                                                    "scenes/characters/churchill.tscn"
+                                                                ],
+    "assets/graphics/ep01_corridor/smoker.png":  [
+                                                     "scenes/rooms/ep01_corridor.tscn"
+                                                 ],
+    "assets/graphics/ep01_cabin/inventory_magnet.png":  [
+                                                            "scenes/rooms/ep01_cabin.tscn"
+                                                        ],
+    "assets/graphics/ep01_cabin/feather-empty.png":  [
+                                                         "scenes/rooms/ep01_cabin.tscn"
+                                                     ],
+    "assets/graphics/ui/coin.png":  [
+                                        "scenes/episodes/ep01/ep01.tscn"
+                                    ],
+    "assets/graphics/characters/churchill/idle-2.png":  [
+                                                            "scenes/characters/churchill.tscn"
+                                                        ],
+    "assets/graphics/ep01_cabin/sink.png":  [
+                                                "scenes/rooms/ep01_cabin.tscn"
+                                            ],
+    "assets/graphics/ui/panel_hand.png":  [
+                                              "scripts/action_menu.gd"
+                                          ],
+    "assets/graphics/characters/churchill/churchill-down.png":  [
+                                                                    "scenes/characters/churchill.tscn"
+                                                                ]
+}

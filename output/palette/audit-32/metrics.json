@@ -1,0 +1,1015 @@
+﻿[
+    {
+        "Path":  "assets/graphics/characters/churchill/churchill-back.png",
+        "Width":  54,
+        "Height":  100,
+        "UniqueColors":  38,
+        "VisibleWeight":  1657,
+        "ExactPercent":  0.060350030175015092,
+        "ClosePercent":  100,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  3.6615444231820722,
+        "MaxDelta":  9.7680201982827537,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/characters/churchill/churchill-down.png",
+        "Width":  54,
+        "Height":  100,
+        "UniqueColors":  45,
+        "VisibleWeight":  1589,
+        "ExactPercent":  0.25173064820641916,
+        "ClosePercent":  100.00000000000003,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  3.5836927966873229,
+        "MaxDelta":  9.6330820143589442,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/characters/churchill/churchill-sit.png",
+        "Width":  54,
+        "Height":  100,
+        "UniqueColors":  40,
+        "VisibleWeight":  1959,
+        "ExactPercent":  0,
+        "ClosePercent":  98.0602348136804,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.9197660664629641,
+        "MaxDelta":  10.349767242004798,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/characters/churchill/churchill-standing-up.png",
+        "Width":  324,
+        "Height":  100,
+        "UniqueColors":  64,
+        "VisibleWeight":  11501,
+        "ExactPercent":  0,
+        "ClosePercent":  98.017563690113846,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.6949085894091507,
+        "MaxDelta":  10.576373009721294,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/characters/churchill/churchill-up.png",
+        "Width":  54,
+        "Height":  100,
+        "UniqueColors":  37,
+        "VisibleWeight":  1785,
+        "ExactPercent":  0.056022408963585429,
+        "ClosePercent":  99.999999999999972,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  3.6606230019065475,
+        "MaxDelta":  9.7680201982827537,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/characters/churchill/churchill-walk.png",
+        "Width":  432,
+        "Height":  100,
+        "UniqueColors":  41,
+        "VisibleWeight":  13875.819607843137,
+        "ExactPercent":  0,
+        "ClosePercent":  98.673952204625138,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.1002267855929,
+        "MaxDelta":  10.576373009721294,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/characters/churchill/idle-1.png",
+        "Width":  270,
+        "Height":  100,
+        "UniqueColors":  46,
+        "VisibleWeight":  9476,
+        "ExactPercent":  0,
+        "ClosePercent":  95.356690586745486,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  3.964503169876477,
+        "MaxDelta":  10.576373009721294,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/characters/churchill/idle-2.png",
+        "Width":  270,
+        "Height":  100,
+        "UniqueColors":  52,
+        "VisibleWeight":  9456,
+        "ExactPercent":  0,
+        "ClosePercent":  95.346869712351975,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.0586907106619368,
+        "MaxDelta":  10.576373009721294,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/background-room-wall-2.png",
+        "Width":  1018,
+        "Height":  192,
+        "UniqueColors":  25,
+        "VisibleWeight":  195456,
+        "ExactPercent":  0.0071627373935821883,
+        "ClosePercent":  100,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.7463307006212689,
+        "MaxDelta":  8.3713303705965156,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/bed.png",
+        "Width":  140,
+        "Height":  39,
+        "UniqueColors":  29,
+        "VisibleWeight":  4436,
+        "ExactPercent":  6.4021641118124428,
+        "ClosePercent":  99.391343552750257,
+        "Over15Percent":  0.022542831379621278,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.62530438484496,
+        "MaxDelta":  19.101096311172981,
+        "DistantColors":  [
+                              {
+                                  "Hex":  "#B84C70",
+                                  "Nearest":  "#AA2123",
+                                  "Percent":  0.022542831379621278,
+                                  "Delta":  19.101096311172981
+                              }
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/bottle.png",
+        "Width":  28,
+        "Height":  11,
+        "UniqueColors":  17,
+        "VisibleWeight":  240,
+        "ExactPercent":  27.083333333333332,
+        "ClosePercent":  100,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.0979921254428451,
+        "MaxDelta":  9.5430755457132612,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/como-closed.png",
+        "Width":  40,
+        "Height":  37,
+        "UniqueColors":  12,
+        "VisibleWeight":  1256,
+        "ExactPercent":  26.035031847133759,
+        "ClosePercent":  99.999999999999986,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.7972913499539462,
+        "MaxDelta":  9.3523316407007862,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/como-opened.png",
+        "Width":  40,
+        "Height":  37,
+        "UniqueColors":  55,
+        "VisibleWeight":  1291,
+        "ExactPercent":  16.963594113090625,
+        "ClosePercent":  100.00000000000009,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  3.9136647090967287,
+        "MaxDelta":  9.3523316407007862,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/door_sub.png",
+        "Width":  76,
+        "Height":  116,
+        "UniqueColors":  33,
+        "VisibleWeight":  8618,
+        "ExactPercent":  10.884195869111164,
+        "ClosePercent":  99.999999999999986,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.5326872445006954,
+        "MaxDelta":  8.867427469810476,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/feather.png",
+        "Width":  20,
+        "Height":  28,
+        "UniqueColors":  12,
+        "VisibleWeight":  223.4549019607843,
+        "ExactPercent":  34.662431336761379,
+        "ClosePercent":  87.021989786069028,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  3.846712216207679,
+        "MaxDelta":  10.777503738930001,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/feather-empty.png",
+        "Width":  12,
+        "Height":  12,
+        "UniqueColors":  9,
+        "VisibleWeight":  112,
+        "ExactPercent":  35.714285714285715,
+        "ClosePercent":  74.107142857142861,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  5.6841190622653714,
+        "MaxDelta":  10.777503738930001,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/interphone.png",
+        "Width":  24,
+        "Height":  20,
+        "UniqueColors":  15,
+        "VisibleWeight":  245,
+        "ExactPercent":  0,
+        "ClosePercent":  100.00000000000003,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.8665141334093835,
+        "MaxDelta":  8.00091443797436,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/interphone_tube.png",
+        "Width":  24,
+        "Height":  95,
+        "UniqueColors":  19,
+        "VisibleWeight":  784,
+        "ExactPercent":  1.5306122448979591,
+        "ClosePercent":  99.999999999999957,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.5103599558343559,
+        "MaxDelta":  9.6140187654860547,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/inventory_bottle.png",
+        "Width":  50,
+        "Height":  50,
+        "UniqueColors":  14,
+        "VisibleWeight":  524,
+        "ExactPercent":  19.847328244274809,
+        "ClosePercent":  99.999999999999986,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.7156351308184705,
+        "MaxDelta":  8.6746447493443615,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/inventory_feather.png",
+        "Width":  50,
+        "Height":  50,
+        "UniqueColors":  17,
+        "VisibleWeight":  683,
+        "ExactPercent":  19.765739385065885,
+        "ClosePercent":  99.853587115666187,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.6111408487201784,
+        "MaxDelta":  12.135765069721765,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/inventory_key.png",
+        "Width":  50,
+        "Height":  50,
+        "UniqueColors":  7,
+        "VisibleWeight":  177,
+        "ExactPercent":  0,
+        "ClosePercent":  100,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  6.1076269568703081,
+        "MaxDelta":  7.4335397997418982,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/inventory_magnet.png",
+        "Width":  50,
+        "Height":  50,
+        "UniqueColors":  10,
+        "VisibleWeight":  233,
+        "ExactPercent":  27.038626609442062,
+        "ClosePercent":  89.27038626609442,
+        "Over15Percent":  2.1459227467811157,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  5.56879103631528,
+        "MaxDelta":  18.17424991583415,
+        "DistantColors":  [
+                              {
+                                  "Hex":  "#F28281",
+                                  "Nearest":  "#A47762",
+                                  "Percent":  2.1459227467811157,
+                                  "Delta":  18.17424991583415
+                              }
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/inventory_magnet_feather.png",
+        "Width":  50,
+        "Height":  50,
+        "UniqueColors":  31,
+        "VisibleWeight":  704,
+        "ExactPercent":  19.460227272727273,
+        "ClosePercent":  99.147727272727266,
+        "Over15Percent":  0.14204545454545456,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.6920200781411436,
+        "MaxDelta":  16.583053741169984,
+        "DistantColors":  [
+                              {
+                                  "Hex":  "#6E535C",
+                                  "Nearest":  "#444C5D",
+                                  "Percent":  0.14204545454545456,
+                                  "Delta":  16.583053741169984
+                              }
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/map.png",
+        "Width":  61,
+        "Height":  81,
+        "UniqueColors":  48,
+        "VisibleWeight":  4599.8705882352942,
+        "ExactPercent":  5.239277831345639,
+        "ClosePercent":  99.695643611457086,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.2584506859961158,
+        "MaxDelta":  12.355084952777336,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/map_magnet.png",
+        "Width":  61,
+        "Height":  81,
+        "UniqueColors":  50,
+        "VisibleWeight":  4599.8705882352942,
+        "ExactPercent":  5.239277831345639,
+        "ClosePercent":  99.695643611457072,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.25518746023708,
+        "MaxDelta":  12.355084952777336,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/oblo.png",
+        "Width":  516,
+        "Height":  43,
+        "UniqueColors":  29,
+        "VisibleWeight":  17772,
+        "ExactPercent":  12.491559756921,
+        "ClosePercent":  66.374071573261318,
+        "Over15Percent":  30.587440918298448,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  8.50033084193583,
+        "MaxDelta":  17.825567541709319,
+        "DistantColors":  [
+                              {
+                                  "Hex":  "#5E898F",
+                                  "Nearest":  "#9EB7B8",
+                                  "Percent":  11.534998874634256,
+                                  "Delta":  16.148979333860293
+                              },
+                              {
+                                  "Hex":  "#407176",
+                                  "Nearest":  "#71705F",
+                                  "Percent":  10.432140445644835,
+                                  "Delta":  17.825567541709319
+                              },
+                              {
+                                  "Hex":  "#37676C",
+                                  "Nearest":  "#444C5D",
+                                  "Percent":  3.6461850101282915,
+                                  "Delta":  17.442162280742291
+                              },
+                              {
+                                  "Hex":  "#4E8482",
+                                  "Nearest":  "#577A52",
+                                  "Percent":  2.8190411883862256,
+                                  "Delta":  15.545166502350387
+                              },
+                              {
+                                  "Hex":  "#437B7A",
+                                  "Nearest":  "#577A52",
+                                  "Percent":  2.1550753995048391,
+                                  "Delta":  15.57937979554133
+                              }
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_cabin/sink.png",
+        "Width":  36,
+        "Height":  62,
+        "UniqueColors":  24,
+        "VisibleWeight":  1720,
+        "ExactPercent":  20.755813953488371,
+        "ClosePercent":  100.00000000000001,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.5351862462620351,
+        "MaxDelta":  7.5573763446096018,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_corridor/ax_box.png",
+        "Width":  34,
+        "Height":  44,
+        "UniqueColors":  32,
+        "VisibleWeight":  1492,
+        "ExactPercent":  9.9195710455764079,
+        "ClosePercent":  98.860589812332478,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  5.3624552235848251,
+        "MaxDelta":  10.23390446626841,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_corridor/corridor_background.png",
+        "Width":  892,
+        "Height":  275,
+        "UniqueColors":  3368,
+        "VisibleWeight":  245300,
+        "ExactPercent":  0,
+        "ClosePercent":  99.8161434977562,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  7.3523955050957079,
+        "MaxDelta":  10.731092190020613,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_corridor/label.png",
+        "Width":  20,
+        "Height":  12,
+        "UniqueColors":  15,
+        "VisibleWeight":  240,
+        "ExactPercent":  0,
+        "ClosePercent":  100.00000000000001,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.6051552084757574,
+        "MaxDelta":  6.0913547200083489,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_corridor/lamp.png",
+        "Width":  208,
+        "Height":  64,
+        "UniqueColors":  177,
+        "VisibleWeight":  5920,
+        "ExactPercent":  0.54054054054054057,
+        "ClosePercent":  100.00000000000041,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.4101399254048941,
+        "MaxDelta":  9.47323877991944,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_corridor/man_hole.png",
+        "Width":  48,
+        "Height":  16,
+        "UniqueColors":  30,
+        "VisibleWeight":  480,
+        "ExactPercent":  0,
+        "ClosePercent":  99.999999999999972,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  5.378304916648295,
+        "MaxDelta":  7.3722150423581061,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_corridor/r2_wire_h.png",
+        "Width":  660,
+        "Height":  12,
+        "UniqueColors":  105,
+        "VisibleWeight":  2960,
+        "ExactPercent":  0,
+        "ClosePercent":  100.00000000000028,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  7.2492566842498354,
+        "MaxDelta":  9.8889371620953028,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_corridor/smoker.png",
+        "Width":  240,
+        "Height":  108,
+        "UniqueColors":  95,
+        "VisibleWeight":  8912,
+        "ExactPercent":  1.0771992818671454,
+        "ClosePercent":  100.00000000000018,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  2.9411849670404564,
+        "MaxDelta":  6.741589919431199,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_corridor/stair.png",
+        "Width":  36,
+        "Height":  196,
+        "UniqueColors":  128,
+        "VisibleWeight":  2624,
+        "ExactPercent":  0,
+        "ClosePercent":  99.999999999999957,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  5.7679113482608084,
+        "MaxDelta":  7.8190789627681188,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ep01_corridor/wire_v.png",
+        "Width":  88,
+        "Height":  100,
+        "UniqueColors":  37,
+        "VisibleWeight":  688,
+        "ExactPercent":  0,
+        "ClosePercent":  99.999999999999929,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  7.250688405102041,
+        "MaxDelta":  8.477753411291209,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ui/coin.png",
+        "Width":  42,
+        "Height":  41,
+        "UniqueColors":  88,
+        "VisibleWeight":  1352,
+        "ExactPercent":  0,
+        "ClosePercent":  54.14201183431954,
+        "Over15Percent":  10.946745562130179,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  9.7029917165850534,
+        "MaxDelta":  15.821094151092417,
+        "DistantColors":  [
+                              {
+                                  "Hex":  "#FAAA78",
+                                  "Nearest":  "#BC9555",
+                                  "Percent":  4.8816568047337281,
+                                  "Delta":  15.491951445369768
+                              },
+                              {
+                                  "Hex":  "#F7A674",
+                                  "Nearest":  "#BC9555",
+                                  "Percent":  4.2159763313609471,
+                                  "Delta":  15.157368973275519
+                              },
+                              {
+                                  "Hex":  "#FAAD7A",
+                                  "Nearest":  "#BC9555",
+                                  "Percent":  1.6272189349112427,
+                                  "Delta":  15.15290701968455
+                              },
+                              {
+                                  "Hex":  "#F29A6B",
+                                  "Nearest":  "#BC9555",
+                                  "Percent":  0.22189349112426035,
+                                  "Delta":  15.821094151092417
+                              }
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ui/cursors/cursor_magnifier_x2.png",
+        "Width":  20,
+        "Height":  28,
+        "UniqueColors":  20,
+        "VisibleWeight":  292,
+        "ExactPercent":  0,
+        "ClosePercent":  61.643835616438338,
+        "Over15Percent":  38.356164383561634,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  9.9303178424868666,
+        "MaxDelta":  17.826807806245903,
+        "DistantColors":  [
+                              {
+                                  "Hex":  "#FFD110",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  20.547945205479451,
+                                  "Delta":  17.826807806245903
+                              },
+                              {
+                                  "Hex":  "#F4C80F",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  2.73972602739726,
+                                  "Delta":  16.580074941809478
+                              },
+                              {
+                                  "Hex":  "#FDCF10",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  2.73972602739726,
+                                  "Delta":  17.552690784090974
+                              },
+                              {
+                                  "Hex":  "#F9CC10",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  2.73972602739726,
+                                  "Delta":  17.109129474178239
+                              },
+                              {
+                                  "Hex":  "#FBCE10",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  2.73972602739726,
+                                  "Delta":  17.374152347596862
+                              },
+                              {
+                                  "Hex":  "#F7CA0F",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  1.36986301369863,
+                                  "Delta":  16.871402072627848
+                              },
+                              {
+                                  "Hex":  "#FACD10",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  1.36986301369863,
+                                  "Delta":  17.240813584244272
+                              },
+                              {
+                                  "Hex":  "#FCCF10",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  1.36986301369863,
+                                  "Delta":  17.509068967568894
+                              },
+                              {
+                                  "Hex":  "#FED010",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  1.36986301369863,
+                                  "Delta":  17.689037440870038
+                              },
+                              {
+                                  "Hex":  "#F6CA0F",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  1.36986301369863,
+                                  "Delta":  16.82989721538533
+                              }
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ui/cursors/cursor_normal_x2.png",
+        "Width":  20,
+        "Height":  28,
+        "UniqueColors":  19,
+        "VisibleWeight":  292,
+        "ExactPercent":  20.547945205479451,
+        "ClosePercent":  80.821917808219155,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  3.3416863998532,
+        "MaxDelta":  10.579020558562069,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ui/hover.png",
+        "Width":  1920,
+        "Height":  1549,
+        "UniqueColors":  134935,
+        "VisibleWeight":  2974080,
+        "ExactPercent":  0.00026899074671831293,
+        "ClosePercent":  95.554389928739838,
+        "Over15Percent":  0.00063885302345599321,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  6.7727692467316079,
+        "MaxDelta":  17.297328370842884,
+        "DistantColors":  [
+                              {
+                                  "Hex":  "#FFF9B5",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  3.3623843339789109E-05,
+                                  "Delta":  15.812335713730194
+                              },
+                              {
+                                  "Hex":  "#FFCDBA",
+                                  "Nearest":  "#DED9CF",
+                                  "Percent":  3.3623843339789109E-05,
+                                  "Delta":  15.642169334468848
+                              },
+                              {
+                                  "Hex":  "#FFFFC7",
+                                  "Nearest":  "#DED9CF",
+                                  "Percent":  3.3623843339789109E-05,
+                                  "Delta":  15.860733585631662
+                              },
+                              {
+                                  "Hex":  "#FFCBAF",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  3.3623843339789109E-05,
+                                  "Delta":  15.478803986276146
+                              },
+                              {
+                                  "Hex":  "#FFF5AE",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  3.3623843339789109E-05,
+                                  "Delta":  15.002555427268007
+                              },
+                              {
+                                  "Hex":  "#EDAB89",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  3.3623843339789109E-05,
+                                  "Delta":  15.581274971884911
+                              },
+                              {
+                                  "Hex":  "#DBA78F",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  3.3623843339789109E-05,
+                                  "Delta":  15.259409591786225
+                              },
+                              {
+                                  "Hex":  "#FEF6B5",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  3.3623843339789109E-05,
+                                  "Delta":  15.0334505848045
+                              },
+                              {
+                                  "Hex":  "#F8C0AB",
+                                  "Nearest":  "#DED9CF",
+                                  "Percent":  3.3623843339789109E-05,
+                                  "Delta":  17.297328370842884
+                              },
+                              {
+                                  "Hex":  "#FEF9C1",
+                                  "Nearest":  "#DED9CF",
+                                  "Percent":  3.3623843339789109E-05,
+                                  "Delta":  15.107892659862109
+                              },
+                              {
+                                  "Hex":  "#FEFBC5",
+                                  "Nearest":  "#DED9CF",
+                                  "Percent":  3.3623843339789109E-05,
+                                  "Delta":  15.019764003764823
+                              },
+                              {
+                                  "Hex":  "#ECBCA7",
+                                  "Nearest":  "#CCB787",
+                                  "Percent":  3.3623843339789109E-05,
+                                  "Delta":  15.556612707761001
+                              }
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ui/inventory_frame.png",
+        "Width":  52,
+        "Height":  52,
+        "UniqueColors":  4,
+        "VisibleWeight":  2496,
+        "ExactPercent":  14.743589743589745,
+        "ClosePercent":  100,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  3.0071094340785081,
+        "MaxDelta":  7.3679541000943924,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ui/inventory_frame-selected.png",
+        "Width":  52,
+        "Height":  52,
+        "UniqueColors":  14,
+        "VisibleWeight":  2544,
+        "ExactPercent":  0,
+        "ClosePercent":  100,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  3.7041043928006796,
+        "MaxDelta":  8.861149226739844,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ui/logo.png",
+        "Width":  731,
+        "Height":  269,
+        "UniqueColors":  19223,
+        "VisibleWeight":  83971.549019606027,
+        "ExactPercent":  5.1618463676646984,
+        "ClosePercent":  99.971418890977773,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.1091053976229031,
+        "MaxDelta":  12.07282287113769,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ui/option.png",
+        "Width":  40,
+        "Height":  41,
+        "UniqueColors":  47,
+        "VisibleWeight":  1134,
+        "ExactPercent":  18.165784832451497,
+        "ClosePercent":  100.00000000000006,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  4.6609275330261806,
+        "MaxDelta":  9.6254718950421,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ui/panel_combine.png",
+        "Width":  50,
+        "Height":  36,
+        "UniqueColors":  45,
+        "VisibleWeight":  596,
+        "ExactPercent":  33.7248322147651,
+        "ClosePercent":  100,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  1.1287927691024484,
+        "MaxDelta":  7.5661252759252609,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ui/panel_exit.png",
+        "Width":  50,
+        "Height":  36,
+        "UniqueColors":  47,
+        "VisibleWeight":  636,
+        "ExactPercent":  29.088050314465409,
+        "ClosePercent":  100.00000000000009,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  1.4398964488339749,
+        "MaxDelta":  7.5661252759252609,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ui/panel_hand.png",
+        "Width":  50,
+        "Height":  36,
+        "UniqueColors":  55,
+        "VisibleWeight":  624,
+        "ExactPercent":  23.878205128205131,
+        "ClosePercent":  99.999999999999943,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  1.374196143808166,
+        "MaxDelta":  7.5661252759252609,
+        "DistantColors":  [
+
+                          ]
+    },
+    {
+        "Path":  "assets/graphics/ui/panel_mouth.png",
+        "Width":  50,
+        "Height":  36,
+        "UniqueColors":  57,
+        "VisibleWeight":  584,
+        "ExactPercent":  26.1986301369863,
+        "ClosePercent":  99.999999999999943,
+        "Over15Percent":  0,
+        "Over20Percent":  0,
+        "Over25Percent":  0,
+        "MeanDelta":  1.4414524469618293,
+        "MaxDelta":  8.5941183575844278,
+        "DistantColors":  [
+
+                          ]
+    }
+]

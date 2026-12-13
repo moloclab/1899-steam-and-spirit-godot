@@ -1,0 +1,35 @@
+﻿[
+    {
+        "Asset":  "ep01_cabin/oblo.png",
+        "BeforeMeanDelta":  8.50033084193583,
+        "AfterMeanDelta":  3.2747866816120155,
+        "BeforeOver15":  30.587440918298448,
+        "AfterOver15":  0,
+        "BeforeMaxDelta":  17.825567541709319,
+        "AfterMaxDelta":  7.3108520955608221,
+        "ExactBefore":  12.491559756921,
+        "ExactAfter":  40.333108260184559
+    },
+    {
+        "Asset":  "ui/cursors/cursor_magnifier_x2.png",
+        "BeforeMeanDelta":  9.9303178424868666,
+        "AfterMeanDelta":  1.9235590726013621,
+        "BeforeOver15":  38.356164383561634,
+        "AfterOver15":  0,
+        "BeforeMaxDelta":  17.826807806245903,
+        "AfterMaxDelta":  5.4236635251760319,
+        "ExactBefore":  0,
+        "ExactAfter":  26.027397260273972
+    },
+    {
+        "Asset":  "ui/coin.png",
+        "BeforeMeanDelta":  9.7029917165850534,
+        "AfterMeanDelta":  5.25451916164294,
+        "BeforeOver15":  10.946745562130179,
+        "AfterOver15":  0,
+        "BeforeMaxDelta":  15.821094151092417,
+        "AfterMaxDelta":  10.195020051142679,
+        "ExactBefore":  0,
+        "ExactAfter":  13.609467455621303
+    }
+]

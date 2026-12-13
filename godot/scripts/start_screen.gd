@@ -49,7 +49,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		button.pressed.emit()
 
-## Nasconde il menu prima della dissolvenza, così i pulsanti non possono essere riattivati.
+## Nasconde il menu e mantiene la mappa statica dietro la dissolvenza dei titoli dell'episodio.
 func _new_game() -> void:
 	if not _menu.visible:
 		return

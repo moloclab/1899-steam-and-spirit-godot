@@ -1,0 +1,17 @@
+﻿assets/graphics/characters/churchill/_old/churchill-back-2.png
+assets/graphics/characters/churchill/_old/churchill-right-side.png
+assets/graphics/characters/churchill/_old/churchill-sit-2.png
+assets/graphics/characters/churchill/_old/churchill-stand-2.png
+assets/graphics/characters/churchill/_old/churchill-stand.png
+assets/graphics/characters/churchill/_old/churchill-walk-originala.png
+assets/graphics/characters/churchill/_old/_churchill-sit.png
+assets/graphics/characters/churchill/_old/_churchill-standing-up.png
+assets/graphics/characters/churchill/_old/__churchill-standing-up.png
+assets/graphics/ep01_cabin/background-room-wall.png
+assets/graphics/ep01_cabin/queen.png
+assets/graphics/ep01_cabin/room.jpg
+assets/graphics/ui/cursors/cursor_hand.png
+assets/graphics/ui/cursors/cursor_magnifier_o.png
+assets/graphics/ui/cursors/cursor_normal.png
+assets/graphics/ui/cursors/cursor_normal_o.png
+assets/graphics/ui/cursors/_cursor_magnifier.png
